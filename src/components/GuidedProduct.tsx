@@ -1,5 +1,6 @@
-import { guides, type HomestaySlug } from '../data/homestay';
+import { guides, type GuideSlug } from '../data/productGuides';
 import type { Product } from '../data/products';
+import { AirbnbManagement } from './AirbnbManagement';
 import { StayPreview } from './StayPreview';
 import { DemoBanner } from './DemoBanner';
 import { Disclosure, ProductFaq, RelatedPages } from './ProductSections';
@@ -13,7 +14,7 @@ function Actions() {
 	);
 }
 
-function Walkthrough({ slug, steps, problems }: Pick<Product, 'steps' | 'problems'> & { slug: HomestaySlug }) {
+function Walkthrough({ slug, steps, problems }: Pick<Product, 'steps' | 'problems'> & { slug: GuideSlug }) {
 	const guide = guides[slug];
 	return (
 		<section className="bg-lilac" aria-labelledby="walkthrough">
@@ -44,10 +45,10 @@ function Walkthrough({ slug, steps, problems }: Pick<Product, 'steps' | 'problem
 	);
 }
 
-export function HomestayContent({ product }: { product: Product }) {
-	const slug = product.slug as HomestaySlug;
+function HomestaySections({ product }: { product: Product }) {
+	const slug = product.slug as GuideSlug;
 	const guide = guides[slug];
-	const { problems, steps, features, scenario, panel, comparison, faqs, alsoSee } = product;
+	const { problems, steps, features, scenario, panel, comparison } = product;
 	return (
 		<>
 			<Walkthrough slug={slug} problems={problems} steps={steps} />
@@ -107,11 +108,24 @@ export function HomestayContent({ product }: { product: Product }) {
 				</table>
 			</section>
 
+		</>
+	);
+}
+
+export function GuidedProduct({ product }: { product: Product }) {
+	const { faqs, alsoSee } = product;
+	return (
+		<>
+			{product.audience === 'Airbnb'
+				? <AirbnbManagement product={product} />
+				: <HomestaySections product={product} />}
 			<ProductFaq faqs={faqs} editorial />
-			<RelatedPages heading="More tools for homestay hosts" alsoSee={alsoSee} editorial />
+			<RelatedPages heading={`More tools for ${product.audience === 'Airbnb' ? 'Airbnb' : 'homestay'} hosts`} alsoSee={alsoSee} editorial />
 			<DemoBanner
 				topic={product.seoTitle.split('|')[0].trim()}
-				description="Tell us how many units you manage and which part of a stay you’d like to see."
+				description={product.audience === 'Airbnb'
+					? 'Tell us how many listings you manage and what you’d like to see in your demo.'
+					: 'Tell us how many units you manage and which part of a stay you’d like to see.'}
 			/>
 		</>
 	);

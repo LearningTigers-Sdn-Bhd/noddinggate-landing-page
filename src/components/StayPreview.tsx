@@ -1,6 +1,6 @@
 import { Wordmark } from './Wordmark';
 
-import { guides, type Example, type HomestaySlug } from '../data/homestay';
+import { guides, type Example, type GuideSlug } from '../data/productGuides';
 
 const icons = {
 	unit: 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
@@ -169,7 +169,7 @@ function Payment() {
 	);
 }
 
-export function StayPreview({ index, slug }: { index: number; slug: HomestaySlug }) {
+export function StayPreview({ index, slug }: { index: number; slug: GuideSlug }) {
 	const screens = guides[slug].screens ?? systemScreens;
 	const screen = screens[index];
 	return (

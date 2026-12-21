@@ -49,6 +49,16 @@ export type Product = {
 	alsoSee: ProductLink[];
 };
 
+const airbnbLinks: ProductLink[] = [
+	{ slug: 'airbnb-management-software', label: 'Management software' },
+	{ slug: 'airbnb-channel-manager', label: 'Channel manager' },
+	{ slug: 'airbnb-direct-booking-website', label: 'Direct booking website' },
+	{ slug: 'airbnb-self-check-in', label: 'Guest self check-in' },
+	{ slug: 'smart-lock-for-airbnb', label: 'Smart lock access' },
+	{ slug: 'airbnb-automated-messages', label: 'Automated guest messages' },
+	{ slug: 'airbnb-co-host-software', label: 'Co-host software' },
+];
+
 const homestayTools = {
 	'homestay-management-system': 'Homestay management system',
 	'homestay-channel-manager': 'Channel manager',
@@ -192,15 +202,16 @@ export const products: Record<ProductSlug, Product> = {
 		seoTitle: 'Airbnb Management Software for Hosts | Roommah',
 		metaDescription:
 			'Keep Airbnb listings, guest messages and payouts in one dashboard instead of separate apps. Book a demo.',
-		h1: 'Airbnb management software that keeps every listing, message and payout in one place',
+		heroPhoto: '/airbnb/hero.webp',
+		h1: 'Airbnb management software for hosts',
 		subhead:
-			'Run several listings without jumping between apps: one calendar, one inbox and one view of income.',
+			'Check arrivals, reply to guests and track payouts across all your Airbnb listings from one place.',
 		panel: {
 			title: 'This week',
 			rows: [
-				{ primary: 'Listing 1', secondary: 'Next stay Friday', status: 'Calendar clear', highlight: true },
-				{ primary: 'Listing 2', secondary: 'Guest message', status: 'Late checkout asked' },
-				{ primary: 'Listing 3', secondary: 'Payout', status: 'Logged for month end' },
+				{ primary: 'Old Town Loft', secondary: 'Next stay Friday', status: 'Arrival at 3 pm', highlight: true },
+				{ primary: 'Skyline Studio', secondary: 'Guest message', status: 'Late checkout requested' },
+				{ primary: 'Garden Flat', secondary: 'Payout', status: 'RM 640 pending' },
 			],
 			caption: 'Illustrative view. Replace these rows with your own listings.',
 		},
@@ -300,14 +311,7 @@ export const products: Record<ProductSlug, Product> = {
 					"Airbnb's own tools cover your Airbnb activity, while Roommah is meant to bring multiple listings and booking sources into one view. Confirm the channels and features you need during the demo.",
 			},
 		],
-		alsoSee: [
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for other channels' },
-			{ slug: 'airbnb-direct-booking-website', label: 'Direct booking website for Airbnb hosts' },
-			{ slug: 'airbnb-self-check-in', label: 'Airbnb self check-in for arrival steps' },
-			{ slug: 'airbnb-automated-messages', label: 'Airbnb automated messages for guests' },
-			{ slug: 'homestay-management-system', label: 'Homestay management system for single owners' },
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for growing portfolios' },
-		],
+		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-management-software'),
 	},
 	'homestay-channel-manager': {
 		slug: 'homestay-channel-manager',
@@ -431,12 +435,13 @@ export const products: Record<ProductSlug, Product> = {
 	'airbnb-channel-manager': {
 		slug: 'airbnb-channel-manager',
 		path: '/airbnb-channel-manager',
+		heroPhoto: '/airbnb/channel-hero.webp',
 		audience: 'Airbnb',
 		family: 'Channel manager',
 		seoTitle: 'Airbnb Channel Manager | Roommah',
 		metaDescription:
 			'Connect your Airbnb listings with the other channels you use and keep calendars aligned. Book a demo.',
-		h1: 'Airbnb channel manager: keep every calendar in step',
+		h1: 'Airbnb channel manager',
 		subhead:
 			'Connect the channels you use so bookings land on one calendar and rates stay aligned.',
 		panel: {
@@ -544,14 +549,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Disconnection is handled in your Roommah setup, and Airbnb access can be revoked from your Airbnb account as well. Ask the team to show the steps for your account during the demo.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'homestay-channel-manager', label: 'Homestay channel manager for local listings' },
-			{ slug: 'vacation-rental-channel-manager', label: 'Vacation rental channel manager for portfolios' },
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for listings and messages' },
-			{ slug: 'airbnb-direct-booking-website', label: 'Direct booking website for Airbnb hosts' },
-			{ slug: 'airbnb-co-host-software', label: 'Airbnb co-host software for shared portfolios' },
-			{ slug: 'airbnb-self-check-in', label: 'Airbnb self check-in for arrival steps' },
-		],
+		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-channel-manager'),
 	},
 	'homestay-booking-engine': {
 		slug: 'homestay-booking-engine',
@@ -675,6 +673,7 @@ export const products: Record<ProductSlug, Product> = {
 	'airbnb-direct-booking-website': {
 		slug: 'airbnb-direct-booking-website',
 		path: '/airbnb-direct-booking-website',
+		heroPhoto: '/airbnb/direct-hero.webp',
 		audience: 'Airbnb',
 		family: 'Booking',
 		seoTitle: 'Direct Booking Website for Airbnb Hosts | Roommah',
@@ -682,7 +681,7 @@ export const products: Record<ProductSlug, Product> = {
 			'Add a direct booking page for your own audience while keeping Airbnb and direct stays on one calendar. Book a demo.',
 		h1: 'Direct booking website for Airbnb hosts',
 		subhead:
-			'Give your own audience a place to book you directly, with one calendar shared with Airbnb so dates never clash.',
+			'Give your own audience a place to book directly and check availability alongside your Airbnb calendar.',
 		panel: {
 			title: 'Direct and Airbnb',
 			rows: [
@@ -793,14 +792,7 @@ export const products: Record<ProductSlug, Product> = {
 					"Airbnb restricts steering active bookings away from the platform and limits how you contact guests. Only reach out where Airbnb's current policies allow, and keep active Airbnb conversations on Airbnb.",
 			},
 		],
-		alsoSee: [
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for listings and messages' },
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for other channels' },
-			{ slug: 'airbnb-automated-messages', label: 'Airbnb automated messages for guests' },
-			{ slug: 'airbnb-self-check-in', label: 'Airbnb self check-in for arrival steps' },
-			{ slug: 'homestay-booking-engine', label: 'Homestay booking engine for your website and WhatsApp' },
-			{ slug: 'vacation-rental-website-builder', label: 'Vacation rental website builder for multiple properties' },
-		],
+		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-direct-booking-website'),
 	},
 	'vacation-rental-software': {
 		slug: 'vacation-rental-software',
@@ -1300,12 +1292,13 @@ export const products: Record<ProductSlug, Product> = {
 	'airbnb-self-check-in': {
 		slug: 'airbnb-self-check-in',
 		path: '/airbnb-self-check-in',
+		heroPhoto: '/airbnb/arrival-hero.webp',
 		audience: 'Airbnb',
 		family: 'Self check-in',
 		seoTitle: 'Airbnb Self Check-In | Roommah',
 		metaDescription:
 			'Set up self check-in for your Airbnb guests with arrival steps, entry method checks and backup plans. Book a demo.',
-		h1: 'Set up Airbnb self check-in that works every time',
+		h1: 'Airbnb self check-in',
 		subhead:
 			'Choose how guests enter, send the steps before arrival and keep a backup ready for the night something goes wrong.',
 		panel: {
@@ -1404,12 +1397,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Keep a backup entry method with a co-host or neighbour and add a support number to the arrival message. Confirm how your chosen lock handles low battery or offline states before you rely on it.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'smart-lock-for-airbnb', label: 'Smart lock for Airbnb bookings' },
-			{ slug: 'airbnb-automated-messages', label: 'Airbnb automated messages for arrival details' },
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for listings and guests' },
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for your calendar' },
-		],
+		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-self-check-in'),
 	},
 	'vacation-rental-self-check-in': {
 		slug: 'vacation-rental-self-check-in',
@@ -1632,12 +1620,13 @@ export const products: Record<ProductSlug, Product> = {
 	'smart-lock-for-airbnb': {
 		slug: 'smart-lock-for-airbnb',
 		path: '/smart-lock-for-airbnb',
+		heroPhoto: '/airbnb/lock-hero.webp',
 		audience: 'Airbnb',
 		family: 'Smart lock',
 		seoTitle: 'Smart Lock for Airbnb | Roommah',
 		metaDescription:
 			'Give each Airbnb booking its own door code, with separate access for cleaners and co-hosts. Book a demo.',
-		h1: 'Smart lock for Airbnb: a new door code for every booking',
+		h1: 'Smart locks for Airbnb stays',
 		subhead:
 			'Where your lock is supported, issue a code for each stay and set when it starts and ends around check-in and check-out.',
 		panel: {
@@ -1733,12 +1722,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Guests should not need a separate app to enter with a keypad code, where the lock supports keypad entry. Confirm guest entry steps for your chosen lock during the demo.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'airbnb-self-check-in', label: 'Airbnb self check-in for arrival steps' },
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for listings and guests' },
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for your calendar' },
-			{ slug: 'homestay-smart-lock', label: 'Homestay smart lock for single owners' },
-		],
+		alsoSee: airbnbLinks.filter(link => link.slug !== 'smart-lock-for-airbnb'),
 	},
 	'vacation-rental-smart-lock': {
 		slug: 'vacation-rental-smart-lock',
@@ -1961,12 +1945,13 @@ export const products: Record<ProductSlug, Product> = {
 	'airbnb-automated-messages': {
 		slug: 'airbnb-automated-messages',
 		path: '/airbnb-automated-messages',
+		heroPhoto: '/airbnb/messages-hero.webp',
 		audience: 'Airbnb',
 		family: 'Messaging',
 		seoTitle: 'Airbnb Automated Messages | Roommah',
 		metaDescription:
 			'Save replies for booking, check-in and checkout questions and send them from one Airbnb message inbox. Book a demo.',
-		h1: 'Airbnb automated messages that sound like you',
+		h1: 'Airbnb automated messages',
 		subhead:
 			'Prepare answers for the questions every guest asks, so check-in details and review requests go out without retyping them.',
 		panel: {
@@ -2062,12 +2047,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Timing follows the triggers and delays you choose for each template, where automated sending is enabled for your account. Confirm the available triggers during your demo.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for listings and messages' },
-			{ slug: 'airbnb-self-check-in', label: 'Airbnb self check-in for arrival steps' },
-			{ slug: 'airbnb-direct-booking-website', label: 'Direct booking website for Airbnb hosts' },
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for your calendar' },
-		],
+		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-automated-messages'),
 	},
 	'vacation-rental-guest-messaging': {
 		slug: 'vacation-rental-guest-messaging',
@@ -2289,12 +2269,13 @@ export const products: Record<ProductSlug, Product> = {
 	'airbnb-co-host-software': {
 		slug: 'airbnb-co-host-software',
 		path: '/airbnb-co-host-software',
+		heroPhoto: '/airbnb/cohost-hero.webp',
 		audience: 'Airbnb',
 		family: 'Property manager',
 		seoTitle: 'Airbnb Co-Host Software | Roommah',
 		metaDescription:
 			"Software for co-hosts managing other owners' Airbnb listings with roles, calendars and payout records. Book a demo.",
-		h1: "Airbnb co-host software for managing other owners' listings",
+		h1: "Airbnb co-host software",
 		subhead:
 			'Keep the listings you manage for different owners in one dashboard, with clear roles and a record of what each owner is owed.',
 		panel: {
@@ -2390,12 +2371,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Owner access depends on the roles available for your account, and the team can show the options during your demo. Some co-hosts start with shared reports and add logins later.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for listings and guests' },
-			{ slug: 'homestay-management-company-software', label: 'Homestay management company software' },
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for your calendar' },
-			{ slug: 'airbnb-automated-messages', label: 'Airbnb automated messages for hosts' },
-		],
+		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-co-host-software'),
 	},
 	'vacation-rental-property-management-software': {
 		slug: 'vacation-rental-property-management-software',

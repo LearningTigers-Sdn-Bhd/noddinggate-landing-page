@@ -1,6 +1,6 @@
 import type { ProductSlug } from './products';
 
-export type HomestaySlug = Extract<ProductSlug, `homestay-${string}`>;
+export type GuideSlug = Extract<ProductSlug, `homestay-${string}`>;
 
 export type Example = {
 	label: string;
@@ -20,7 +20,7 @@ type Guide = {
 	screens?: [Example, Example, Example, Example];
 };
 
-export const guides: Record<HomestaySlug, Guide> = {
+export const guides: Record<GuideSlug, Guide> = {
 	'homestay-management-system': {
 		title: 'Follow a stay from your phone',
 		features: 'Inside a booking',

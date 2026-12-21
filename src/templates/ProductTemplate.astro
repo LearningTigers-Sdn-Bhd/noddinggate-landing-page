@@ -1,8 +1,9 @@
 ---
+import { guides } from '../data/productGuides';
 import Layout from '../layouts/Layout.astro';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
-import { HomestayContent } from '../components/HomestayContent';
+import { GuidedProduct } from '../components/GuidedProduct';
 import { ProductHero, ProductContent } from '../components/ProductContent';
 import { DemoIntro } from '../components/DemoIntro';
 import { DemoContact } from '../components/DemoContact';
@@ -13,14 +14,15 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const guided = product.audience === 'Airbnb' || product.slug in guides;
 ---
 
 <Layout title={product.seoTitle} description={product.metaDescription} jsonLd={faqPageJsonLd(product.faqs)}>
-	{product.audience === 'Homestay' && <SiteHeader />}
+	{guided && <SiteHeader />}
 	<main id="main">
 		<ProductHero product={product} />
-		{product.audience === 'Homestay' ? (
-			<HomestayContent product={product} />
+		{guided ? (
+			<GuidedProduct product={product} />
 		) : (
 			<>
 				<ProductContent product={product} />
