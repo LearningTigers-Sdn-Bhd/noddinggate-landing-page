@@ -35,7 +35,9 @@
 	}
 	[data-enter="right"] { --photo-start: translateX(100%); }
 	[data-enter="left"] { --photo-start: translateX(-100%); }
-	[data-sketch][data-visible] > div { animation: sketch-rise .85s var(--ease-out) backwards; }
+	/* Hidden while offscreen so it never paints before it rises. No attribute without scripts. */
+	[data-sketch][data-visible="false"] > div { opacity: 0; }
+	[data-sketch][data-visible="true"] > div { animation: sketch-rise .85s var(--ease-out) backwards; }
 
 	/* Native disclosures, selection panels and contact dialog. */
 	header details[open] > div > div { animation: menu-in .17s var(--ease-out); transform-origin: top; }

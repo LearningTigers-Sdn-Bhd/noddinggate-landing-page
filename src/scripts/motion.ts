@@ -69,7 +69,7 @@ function startMotion() {
 	// Observe the stationary wrapper at the viewport edge so the artwork can replay.
 	const sketch = document.querySelector('[data-sketch]');
 	const sketchObserver = new IntersectionObserver(entries => {
-		for (const entry of entries) entry.target.toggleAttribute('data-visible', entry.isIntersecting);
+		for (const entry of entries) entry.target.setAttribute('data-visible', String(entry.isIntersecting));
 	});
 	if (sketch) sketchObserver.observe(sketch);
 
