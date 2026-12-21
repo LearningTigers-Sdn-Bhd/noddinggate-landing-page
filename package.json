@@ -9,6 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "worker:preview": "bun run build && wrangler dev --local",
+    "worker:check": "bun run build && wrangler deploy --dry-run",
+    "deploy": "bun run build && wrangler deploy",
     "astro": "astro"
   },
   "dependencies": {
@@ -21,5 +24,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
   }
 }

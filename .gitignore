@@ -1,6 +1,11 @@
 # build output
 dist/
 
+# Cloudflare Workers local state and secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+
 # generated types
 .astro/
 

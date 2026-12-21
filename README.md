@@ -91,7 +91,35 @@ The dynamic route in `src/pages/[slug].astro` builds a page for every record in 
 
 ## Deployment
 
-Use a static host with the repository root as the working directory.
+### Cloudflare Workers
+
+Deploy the static Astro output using [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/). [wrangler.jsonc](wrangler.jsonc) publishes only `dist/`. Astro generates directory indexes, so `/pricing` redirects to `/pricing/`. Unknown URLs return HTTP 404.
+
+Run `bun install --frozen-lockfile` from the repository root. The following scripts rebuild before invoking the locally installed Wrangler CLI.
+
+| Command | Purpose |
+| --- | --- |
+| `bun run worker:preview` | Preview the production build locally through Wrangler. |
+| `bun run worker:check` | Validate the build and run a deploy dry run without uploading. |
+| `bun run deploy` | Publish to Cloudflare using the authenticated account. Run `bunx wrangler login` first for interactive authentication. |
+
+For Git deployments, connect the repository in Workers Builds and use these settings.
+
+| Setting | Value |
+| --- | --- |
+| Worker name | `roommah-landing-page` (must match `wrangler.jsonc`) |
+| Production branch | `main` |
+| Root directory | Repository root |
+| Build command | `bun run build` |
+| Deploy command | `bunx wrangler deploy` |
+
+Add `PUBLIC_DEMO_WHATSAPP` or `PUBLIC_DEMO_EMAIL` to the **build variables** when available. Rebuild and deploy after changes. Runtime variables cannot change the generated contact links. See [Demo enquiries](#demo-enquiries).
+
+Check the Worker preview URL before attaching `roommah.com` as a custom domain in Cloudflare. The repository does not change DNS or bind production routes.
+
+### Other static hosts
+
+Use the repository root as the working directory.
 
 | Setting | Value |
 | --- | --- |
@@ -103,7 +131,7 @@ Use a static host with the repository root as the working directory.
 Before publishing, run a production build and preview it locally. Check the following items.
 
 - Open the homepage, pricing, demo and one page per audience on desktop and mobile.
-- Use the keyboard to navigate the Property menu, booking calendar, walkthrough, FAQs and contact dialog.
+- Use the keyboard to navigate the Solutions menu, booking calendar, walkthrough, FAQs and contact dialog.
 - Verify internal links, page titles, canonical URLs and FAQ structured data against the visible content.
 - Confirm the public enquiry destinations and review the generated message drafts.
 - Confirm product availability, pricing language and business contact details before launch.
