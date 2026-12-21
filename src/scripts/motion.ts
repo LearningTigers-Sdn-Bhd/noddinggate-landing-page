@@ -6,48 +6,63 @@ function startMotion() {
 	const { signal } = controller;
 	const compact = matchMedia('(max-width: 47.99rem)');
 	const running = new Map<Element, Animation>();
+	const seen = new WeakSet<Element>();
+
+	// Built paused while still offscreen, so content is never painted, hidden, then shown again.
+	const prepare = (el: Element) => {
+		let transform = 'translateY(22px)';
+		let duration = 600;
+		if (el.matches('h2')) {
+			transform = 'translateY(36px)';
+			duration = 720;
+		} else if (el.matches('img, article')) {
+			transform = 'translateY(32px) scale(.95)';
+			duration = 800;
+		} else if (el.matches('#modules button, main nav li, main details')) {
+			transform = 'translateX(-20px)';
+		} else if (el.matches('[role="radiogroup"], #modules figcaption, main table')) {
+			transform = 'translateY(24px) scale(.975)';
+			duration = 740;
+		}
+
+		const animation = el.animate([
+			{ opacity: 0, transform },
+			{ opacity: 1, transform: 'none' },
+		], {
+			duration: compact.matches ? duration * .8 : duration,
+			easing: 'cubic-bezier(.2,.75,.2,1)',
+			fill: 'backwards',
+		});
+		animation.pause();
+		running.set(el, animation);
+		animation.onfinish = animation.oncancel = () => running.delete(el);
+	};
+
 	const observer = new IntersectionObserver(entries => {
 		const delays = new Map<Element, number>();
 		for (const entry of entries) {
 			const el = entry.target;
-			// Replay on downward entry, without restarting when a transform crosses the edge.
+			const first = !seen.has(el);
+			seen.add(el);
 			if (!entry.isIntersecting) {
-				if (entry.boundingClientRect.bottom <= 0) running.get(el)?.cancel();
+				if (first && entry.boundingClientRect.top > 0) prepare(el);
 				continue;
 			}
-			if (entry.boundingClientRect.top < 0 || running.has(el) || el.matches(':focus-within')) continue;
+			// Each element reveals once. Anything already on screen or scrolled past stays as is.
+			observer.unobserve(el);
+			const animation = running.get(el);
+			if (!animation) continue;
+			if (entry.boundingClientRect.top < 0 || el.matches(':focus-within')) {
+				animation.cancel();
+				continue;
+			}
 
 			const section = el.closest('section, nav, footer') ?? document.body;
 			const delay = delays.get(section) ?? 0;
 			const interval = compact.matches ? 40 : 65;
 			delays.set(section, Math.min(delay + interval, interval * 3));
-
-			let transform = 'translateY(22px)';
-			let duration = 600;
-			if (el.matches('h2')) {
-				transform = 'translateY(36px)';
-				duration = 720;
-			} else if (el.matches('img, article')) {
-				transform = 'translateY(32px) scale(.95)';
-				duration = 800;
-			} else if (el.matches('#modules button, main nav li, main details')) {
-				transform = 'translateX(-20px)';
-			} else if (el.matches('[role="radiogroup"], #modules figcaption, main table')) {
-				transform = 'translateY(24px) scale(.975)';
-				duration = 740;
-			}
-
-			const animation = el.animate([
-				{ opacity: 0, transform },
-				{ opacity: 1, transform: 'none' },
-			], {
-				duration: compact.matches ? duration * .8 : duration,
-				delay,
-				easing: 'cubic-bezier(.2,.75,.2,1)',
-				fill: 'backwards',
-			});
-			running.set(el, animation);
-			animation.onfinish = animation.oncancel = () => running.delete(el);
+			animation.effect?.updateTiming({ delay });
+			animation.play();
 		}
 	});
 
@@ -82,6 +97,9 @@ function startMotion() {
 			const effect = animation.effect;
 			if (effect instanceof KeyframeEffect && effect.target?.contains(event.target)) animation.cancel();
 		}
+	}, { signal });
+	window.addEventListener('beforeprint', () => {
+		for (const animation of running.values()) animation.cancel();
 	}, { signal });
 
 	const banner = document.querySelector<HTMLElement>('#demo.bg-action');
