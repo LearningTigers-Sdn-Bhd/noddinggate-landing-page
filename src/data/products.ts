@@ -72,9 +72,8 @@ export const products: Record<ProductSlug, Product> = {
 			caption: 'Illustrative view. Replace these rows with your own units.',
 		},
 		problems: [
-			'Bookings are buried in chat threads.',
-			'The calendar lives in a notebook or a spreadsheet.',
-			'Chasing deposits and sending receipts by hand.',
+			'When a guest asks about their stay, skip the search through chats and notebooks.',
+			'Open their booking to check the dates, deposit and arrival instructions.',
 		],
 		steps: [
 			{

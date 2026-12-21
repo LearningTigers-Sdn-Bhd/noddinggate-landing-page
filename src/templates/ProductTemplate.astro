@@ -2,7 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
-import { ProductContent } from '../components/ProductContent';
+import { HomestaySystem } from '../components/HomestaySystem';
+import { ProductHero, ProductContent } from '../components/ProductContent';
 import { DemoIntro } from '../components/DemoIntro';
 import { DemoContact } from '../components/DemoContact';
 import { faqPageJsonLd, type Product } from '../data/products';
@@ -17,15 +18,22 @@ const { product } = Astro.props;
 <Layout title={product.seoTitle} description={product.metaDescription} jsonLd={faqPageJsonLd(product.faqs)}>
 	{product.audience === 'Homestay' && <SiteHeader />}
 	<main id="main">
-		<ProductContent product={product} />
-		<section id="demo" aria-labelledby="demo-title" class="bg-lilac">
-			<div
-				class="mx-auto grid max-w-[1160px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:py-20"
-			>
-				<DemoIntro />
-				<DemoContact topic={product.seoTitle.split('|')[0].trim()} />
-			</div>
-		</section>
+		<ProductHero product={product} />
+		{product.slug === 'homestay-management-system' ? (
+			<HomestaySystem product={product} />
+		) : (
+			<>
+				<ProductContent product={product} />
+				<section id="demo" aria-labelledby="demo-title" class="bg-lilac">
+					<div
+						class="mx-auto grid max-w-[1160px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:py-20"
+					>
+						<DemoIntro />
+						<DemoContact topic={product.seoTitle.split('|')[0].trim()} />
+					</div>
+				</section>
+			</>
+		)}
 	</main>
 	<SiteFooter />
 </Layout>

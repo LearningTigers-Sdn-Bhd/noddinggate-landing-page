@@ -1,0 +1,114 @@
+import type { Product } from '../data/products';
+import { StayPreview } from './StayPreview';
+import { DemoBanner } from './DemoBanner';
+import { Disclosure, ProductFaq, RelatedPages } from './ProductSections';
+
+const units = ['/roommah-terrace.webp', '/roommah-apartment.webp', '/roommah-courtyard.webp'];
+
+function Actions() {
+	return (
+		<div className="mt-8 flex flex-wrap items-center gap-6 text-sm font-medium">
+			<a href="/demo" className="rounded-full bg-action px-5 py-3 hover:bg-action-deep">Book a demo ↗</a>
+			<a href="/pricing" className="underline underline-offset-4">See pricing</a>
+		</div>
+	);
+}
+
+function Walkthrough({ steps, problems }: Pick<Product, 'steps' | 'problems'>) {
+	return (
+		<section className="bg-lilac" aria-labelledby="walkthrough">
+			<div className="wrap py-16 lg:py-24">
+				<div className="mb-10 grid items-end gap-5 md:grid-cols-2 md:gap-16 lg:mb-14">
+					<h2 id="walkthrough" className="editorial">Follow a stay from your phone</h2>
+					<p className="max-w-[44ch] text-base leading-relaxed text-ink-muted lg:text-lg">
+						{problems.join(' ')}
+					</p>
+				</div>
+				<div role="radiogroup" aria-labelledby="walkthrough" className="grid md:grid-cols-2 md:gap-x-16">
+					{steps.map(({ title, body }, index) => (
+						<div key={title} className="group contents">
+							<label className="col-start-1 md:col-start-2 grid cursor-pointer grid-cols-[2.5rem_1fr] content-center border-t border-ink/20 py-3 md:py-5 hover:text-action has-checked:text-action has-focus-visible:outline-2 lg:grid-cols-[4rem_1fr]">
+								<input id={`stay-step-${index}`} type="radio" name="stay" defaultChecked={index === 0} aria-controls={`stay-${index}`} className="sr-only" />
+								<span className="pt-1 text-sm tabular-nums">0{index + 1}</span>
+								<span className="text-lg font-medium tracking-tight md:text-xl lg:text-2xl">{title}</span>
+								<span className="col-start-2 mt-2 hidden max-w-md group-has-checked:block md:block text-[15px] leading-relaxed text-ink-muted">{body}</span>
+							</label>
+							<div id={`stay-${index}`} className="row-start-5 hidden pt-6 group-has-checked:grid md:col-start-1 md:row-start-1 md:row-end-5 md:pt-0">
+								<StayPreview index={index} />
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+	);
+}
+
+export function HomestaySystem({ product }: { product: Product }) {
+	const { problems, steps, features, scenario, panel, comparison, faqs, alsoSee } = product;
+	return (
+		<>
+			<Walkthrough problems={problems} steps={steps} />
+
+			<section className="wrap grid items-center gap-10 py-16 md:grid-cols-2 lg:gap-24 lg:py-28" aria-labelledby="features-title">
+				<div>
+					<h2 id="features-title" className="editorial mb-8">Inside a booking</h2>
+					{features.map(({ title, body }, i) => <Disclosure key={title} title={title} body={body} expanded={i === 0} />)}
+					<Actions />
+				</div>
+				<img src="/roommah-host-homestay.webp" alt="" loading="lazy" width="1448" height="1086" className="aspect-[4/3] w-full object-cover md:aspect-[4/5]" />
+			</section>
+
+			<section className="bg-ink text-paper" aria-labelledby="scenario-title">
+				<div className="wrap grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-24 lg:py-24">
+					<div>
+						<p className="mb-5 text-sm text-lilac">{scenario.label}</p>
+						<h2 id="scenario-title" className="editorial mb-7">{scenario.heading}</h2>
+						{scenario.paragraphs.map(text => <p key={text} className="mt-4 max-w-xl leading-relaxed text-paper/85">{text}</p>)}
+					</div>
+					<figure>
+						<figcaption className="mb-4 text-2xl font-medium tracking-tight">{panel.title}</figcaption>
+						<ul className="border-b border-white/20">
+							{panel.rows.map((row, i) => (
+								<li key={row.primary} className="grid grid-cols-[auto_1fr] items-center gap-x-5 border-t border-white/20 py-5 sm:grid-cols-[auto_1fr_auto]">
+									<img src={units[i]} alt="" loading="lazy" className="row-span-2 size-16 rounded-md object-cover sm:row-span-1 sm:h-16 sm:w-24" />
+									<div><p className="font-medium">{row.primary}</p><p className="text-sm text-white/70">{row.secondary}</p></div>
+									<span className="text-sm text-lilac">{row.status}</span>
+								</li>
+							))}
+						</ul>
+					</figure>
+				</div>
+			</section>
+
+			<section className="wrap py-16 lg:py-24" aria-labelledby="comparison-title">
+				<h2 id="comparison-title" className="editorial mb-10 max-w-3xl">{comparison.heading}</h2>
+				<table className="w-full table-fixed text-left text-sm leading-relaxed sm:text-base lg:text-lg">
+					<thead>
+						<tr>
+							<th scope="col" className="hidden w-1/5 text-base font-medium md:table-cell">Task</th>
+							<th scope="col" className="py-4 pr-3 font-medium">Without Roommah</th>
+							<th scope="col" className="bg-lilac p-4 font-medium text-action sm:px-8">With Roommah</th>
+						</tr>
+					</thead>
+					<tbody>
+						{comparison.rows.map(row => (
+							<tr key={row.topic} className="border-t border-ink/15 align-top">
+								<th scope="row" className="hidden py-6 font-medium md:table-cell">{row.topic}</th>
+								<td className="py-6 pr-4 text-ink-muted sm:pr-8">{row.without}</td>
+								<td className="bg-lilac px-4 py-6 sm:px-8">{row.withRoommah}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</section>
+
+			<ProductFaq faqs={faqs} editorial />
+			<RelatedPages alsoSee={alsoSee} editorial />
+			<DemoBanner
+				topic={product.seoTitle.split('|')[0].trim()}
+				description="Tell us how many units you manage and which part of a stay you’d like to see."
+			/>
+		</>
+	);
+}

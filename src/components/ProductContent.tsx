@@ -1,3 +1,4 @@
+import { ProductFaq, RelatedPages } from './ProductSections';
 import { PageHero } from './PageHero';
 import type { Product } from '../data/products';
 
@@ -20,39 +21,8 @@ function ActionLinks() {
 	);
 }
 
-export function ProductContent({ product }: { product: Product }) {
+export function ProductHero({ product }: { product: Product }) {
 	const panoramic = product.audience === 'Homestay';
-	const showPanel = product.audience !== 'Vacation rental';
-	const panel = (
-		<figure>
-			<div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-[0_30px_60px_-42px_rgba(30,27,75,0.45)] sm:p-6">
-				<div className="flex items-baseline justify-between gap-3">
-					<span className="font-display text-lg font-extrabold">{product.panel.title}</span>
-					<span className="text-sm font-medium text-ink-muted">Illustrative view</span>
-				</div>
-				<ul className="mt-4 divide-y divide-ink/10 text-[15px]">
-					{product.panel.rows.map((row) => (
-						<li
-							key={`${row.primary}-${row.secondary}`}
-							className={
-								row.highlight
-									? '-mx-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-lilac px-3 py-3.5'
-									: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3.5'
-							}
-						>
-							<div>
-								<p className="font-semibold">{row.primary}</p>
-								<p className="text-sm text-ink-muted">{row.secondary}</p>
-							</div>
-							<span className="text-sm font-semibold">{row.status}</span>
-						</li>
-					))}
-				</ul>
-			</div>
-			<figcaption className="mt-3 text-sm text-ink-muted">{product.panel.caption}</figcaption>
-		</figure>
-	);
-
 	return (
 		<>
 			{panoramic ? (
@@ -90,7 +60,44 @@ export function ProductContent({ product }: { product: Product }) {
 					panel={product.panel}
 				/>
 			)}
+		</>
+	);
+}
 
+export function ProductContent({ product }: { product: Product }) {
+	const showPanel = product.audience !== 'Vacation rental';
+	const panel = (
+		<figure>
+			<div className="rounded-[24px] border border-ink/10 bg-white p-5 shadow-[0_30px_60px_-42px_rgba(30,27,75,0.45)] sm:p-6">
+				<div className="flex items-baseline justify-between gap-3">
+					<span className="font-display text-lg font-extrabold">{product.panel.title}</span>
+					<span className="text-sm font-medium text-ink-muted">Illustrative view</span>
+				</div>
+				<ul className="mt-4 divide-y divide-ink/10 text-[15px]">
+					{product.panel.rows.map((row) => (
+						<li
+							key={`${row.primary}-${row.secondary}`}
+							className={
+								row.highlight
+									? '-mx-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl bg-lilac px-3 py-3.5'
+									: 'flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3.5'
+							}
+						>
+							<div>
+								<p className="font-semibold">{row.primary}</p>
+								<p className="text-sm text-ink-muted">{row.secondary}</p>
+							</div>
+							<span className="text-sm font-semibold">{row.status}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+			<figcaption className="mt-3 text-sm text-ink-muted">{product.panel.caption}</figcaption>
+		</figure>
+	);
+
+	return (
+		<>
 			<section aria-labelledby="problems-title" className="border-t border-ink/10 bg-white">
 				<div className="mx-auto grid max-w-[1160px] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12 lg:py-16">
 					<div className={showPanel ? 'self-center space-y-6' : 'contents'}>
@@ -213,54 +220,10 @@ export function ProductContent({ product }: { product: Product }) {
 				</div>
 			</section>
 
-			<section aria-labelledby="faq-title" className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16">
-				<h2
-					id="faq-title"
-					className="font-display text-[clamp(1.8rem,3.2vw,2.4rem)] font-extrabold leading-tight tracking-[-0.02em]"
-				>
-					Questions hosts ask
-				</h2>
-				<div className="mt-6 max-w-[72ch] border-t border-ink/10">
-					{product.faqs.map((faq) => (
-						<details key={faq.question} className="group border-b border-ink/10">
-							<summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 font-display text-lg font-bold [&::-webkit-details-marker]:hidden">
-								<span>{faq.question}</span>
-								<span
-									aria-hidden="true"
-									className="shrink-0 text-2xl font-normal leading-none text-ink-muted transition-transform group-open:rotate-45"
-								>
-									+
-								</span>
-							</summary>
-							<p className="pb-4 text-[16px] leading-[1.65] text-ink-muted">{faq.answer}</p>
-						</details>
-					))}
-				</div>
-			</section>
-
-			<section aria-labelledby="also-see-title" className="border-t border-ink/10 bg-white">
-				<div className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16">
-					<h2
-						id="also-see-title"
-						className="font-display text-[clamp(1.8rem,3.2vw,2.4rem)] font-extrabold leading-tight tracking-[-0.02em]"
-					>
-						Also see
-					</h2>
-					<ul className="mt-5 grid gap-x-10 border-t border-ink/10 md:grid-cols-2">
-						{product.alsoSee.map((link) => (
-							<li key={link.slug} className="border-b border-ink/10">
-								<a
-									href={`/${link.slug}`}
-									className="inline-flex min-h-11 items-center py-2 text-base font-bold underline underline-offset-4"
-								>
-									{link.label}
-								</a>
-							</li>
-						))}
-					</ul>
-					<ActionLinks />
-				</div>
-			</section>
+			<ProductFaq faqs={product.faqs} />
+			<RelatedPages alsoSee={product.alsoSee}>
+				<ActionLinks />
+			</RelatedPages>
 		</>
 	);
 }

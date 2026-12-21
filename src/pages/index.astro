@@ -6,7 +6,7 @@ import { ModulesSection } from '../components/ModulesSection';
 import { ModulesIntro } from '../components/ModulesIntro';
 import { HowItWorks } from '../components/HowItWorks';
 import { Setups } from '../components/Setups';
-import { DemoContact } from '../components/DemoContact';
+import { DemoBanner } from '../components/DemoBanner';
 import { SiteFooter } from '../components/SiteFooter';
 ---
 
@@ -23,16 +23,7 @@ import { SiteFooter } from '../components/SiteFooter';
 		</div>
 		<HowItWorks />
 		<Setups />
-		<section id="demo" aria-labelledby="demo-title" class="bg-action text-center text-white">
-			<div class="wrap py-16 lg:py-24">
-				<h2 id="demo-title" class="editorial">Book a demo</h2>
-				<p class="mx-auto mt-5 mb-8 max-w-[48ch] text-lg leading-relaxed">
-					Tell us how many units you run and what takes up most of your day.
-					We’ll walk you through Roommah using your setup.
-				</p>
-				<DemoContact banner />
-			</div>
-		</section>
+		<DemoBanner description="Tell us how many units you run and what takes up most of your day. We’ll walk you through Roommah using your setup." />
 	</main>
 	<SiteFooter home />
 </Layout>
