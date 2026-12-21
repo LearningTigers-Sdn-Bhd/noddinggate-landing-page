@@ -46,7 +46,7 @@ function Portfolio({ scenario, view }: Pick<Product, 'scenario'> & { view: Renta
 		: optionsFor(view);
 	return (
 		<section aria-labelledby="portfolio-title" className="bg-ink text-paper">
-			<div className="wrap py-16 lg:py-24">
+			<div className="wrap py-12 md:py-16 lg:py-24">
 				<div className="grid items-end gap-6 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
 					<div>
 						<p className="mb-5 text-sm text-lilac">{scenario.label}</p>
@@ -83,7 +83,7 @@ export function VacationRental({ product }: { product: Product }) {
 	return (
 		<>
 			<section aria-labelledby="setup-title" className="bg-lilac">
-				<div className="wrap py-16 lg:py-24">
+				<div className="wrap py-12 md:py-16 lg:py-24">
 					<div className="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
 						<h2 className="editorial" id="setup-title">{guide.setup}</h2>
 						<p className="max-w-lg text-lg leading-relaxed text-ink-muted">{guide.intro}</p>
@@ -100,8 +100,8 @@ export function VacationRental({ product }: { product: Product }) {
 				</div>
 			</section>
 			<section aria-labelledby="operations-title" className="bg-white">
-				<div className="wrap py-16 lg:py-24">
-					<h2 className="editorial mb-10 lg:mb-14" id="operations-title">{guide.title}</h2>
+				<div className="wrap py-12 md:py-16 lg:py-24">
+					<h2 className="editorial mb-7 md:mb-10 lg:mb-14" id="operations-title">{guide.title}</h2>
 					<div className="grid gap-12 md:grid-cols-3 md:gap-6 lg:gap-9">
 						{guide.chapters.map(([title, indices], index) => (
 							<article key={title}>
@@ -119,7 +119,7 @@ export function VacationRental({ product }: { product: Product }) {
 				</div>
 			</section>
 			<Portfolio view={guide.id} scenario={scenario} />
-			<section aria-labelledby="workflow-title" className="wrap grid gap-10 py-16 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:py-24">
+			<section aria-labelledby="workflow-title" className="wrap grid gap-10 py-12 md:py-16 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:py-24">
 				<h2 className="editorial" id="workflow-title">{comparison.heading}</h2>
 				<div>
 					{comparison.rows.map(row => (

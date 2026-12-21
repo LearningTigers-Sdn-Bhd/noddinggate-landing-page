@@ -27,16 +27,16 @@ export function DemoContact({ topic = 'Roommah', banner = false }: { topic?: str
 	] as const;
 	const available = channels.some(item => item.href);
 	return (
-		<div className={banner ? "flex flex-wrap justify-center gap-3" : "grid w-full gap-3 self-center"}>
+		<div className={banner ? "mx-auto grid max-w-xs gap-3 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center" : "grid w-full gap-3 self-center"}>
 			<p className={banner ? (available ? "sr-only" : "order-last w-full text-sm text-lilac") : "mb-2 text-lg font-medium"}>
 				{available ? 'How would you like to get in touch?' : 'Demo enquiries are temporarily unavailable.'}
 			</p>
 			{channels.map(({ channel, label, href }) => href ? (
-				<a key={label} href={href} className={banner ? "inline-flex min-h-14 items-center gap-3 rounded-full border border-white/60 px-6 font-medium first-of-type:bg-white first-of-type:text-ink hover:underline" : "flex min-h-14 items-center gap-3 rounded-xl bg-white px-5 font-medium text-ink first-of-type:bg-action first-of-type:text-white hover:underline"}>
+				<a key={label} href={href} className={banner ? "inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/60 px-6 font-medium first-of-type:bg-white first-of-type:text-ink hover:underline" : "flex min-h-14 items-center gap-3 rounded-xl bg-white px-5 font-medium text-ink first-of-type:bg-action first-of-type:text-white hover:underline"}>
 					<ContactIcon channel={channel} /> {label} <span className="ml-auto" aria-hidden="true">↗</span>
 				</a>
 			) : !available && (
-				<button key={label} disabled className={banner ? "inline-flex min-h-14 items-center gap-3 rounded-full border border-white/50 px-6 font-medium text-lilac" : "flex items-center gap-3 min-h-14 rounded-xl border border-ink/20 px-5 text-left font-medium text-ink-muted"}>
+				<button key={label} disabled className={banner ? "inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-white/50 px-6 font-medium text-lilac" : "flex items-center gap-3 min-h-14 rounded-xl border border-ink/20 px-5 text-left font-medium text-ink-muted"}>
 					<ContactIcon channel={channel} /> {label}
 				</button>
 			))}

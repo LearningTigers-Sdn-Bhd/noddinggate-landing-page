@@ -81,8 +81,8 @@ function Workspace({ index }: { index: number }) {
 function Dashboard({ steps, tool }: Pick<Product, 'steps'> & { tool?: AirbnbTool }) {
 	return (
 		<section aria-labelledby="workspace-title" className="bg-lilac">
-			<div className="wrap py-16 lg:py-24">
-				<div className="mb-10 grid items-end gap-5 md:grid-cols-[1.4fr_1fr] lg:gap-20">
+			<div className="wrap py-12 md:py-16 lg:py-24">
+				<div className="mb-7 md:mb-10 grid items-end gap-5 md:grid-cols-[1.4fr_1fr] lg:gap-20">
 					<h2 className="editorial" id="workspace-title">{tool?.title ?? 'One week across three listings'}</h2>
 					<p className="max-w-md leading-relaxed text-ink-muted lg:text-lg">{tool?.intro ?? 'Two guests ask about arriving early. Another wants a late checkout. Follow their stays from the calendar to the inbox, then check which payouts have arrived.'}</p>
 				</div>
@@ -158,8 +158,8 @@ function FeaturePreview({ index }: { index: number }) {
 
 function Features({ features, tool }: Pick<Product, 'features'> & { tool?: AirbnbTool }) {
 	return (
-		<section className="wrap py-16 lg:py-24" aria-labelledby="features-title">
-			<h2 className="editorial mb-10" id="features-title">{tool?.label ?? 'Tools for hosting'}</h2>
+		<section className="wrap py-12 md:py-16 lg:py-24" aria-labelledby="features-title">
+			<h2 className="editorial mb-7 md:mb-10" id="features-title">{tool?.label ?? 'Tools for hosting'}</h2>
 			<div className="grid gap-x-6 gap-y-10 md:grid-cols-6">
 				{features.map(({ title, body }, i) => (
 					<article key={title} className={i < 2 ? 'md:col-span-3' : 'md:col-span-2'}>
@@ -174,7 +174,7 @@ function Features({ features, tool }: Pick<Product, 'features'> & { tool?: Airbn
 			{tool?.id !== 'direct' && (
 				<div className="mt-10 flex items-center gap-6 text-sm font-medium">
 					<a href="#demo" className="rounded-full bg-action px-5 py-3 hover:bg-action-deep">Book a demo ↘</a>
-					<a href="/pricing" className="underline underline-offset-4">See pricing</a>
+					<a href="/pricing" className="inline-flex min-h-11 items-center underline underline-offset-4">See pricing</a>
 				</div>
 			)}
 		</section>
@@ -187,7 +187,7 @@ function Conversations({ scenario, tool }: Pick<Product, 'scenario'> & { tool?: 
 	})) ?? listings;
 	return (
 		<section className="bg-ink text-paper" aria-labelledby="scenario-title">
-			<div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-24">
+			<div className="wrap grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[2fr_3fr] lg:gap-16 lg:py-24">
 				<div>
 					<p className="mb-5 text-sm text-lilac">{scenario.label}</p>
 					<h2 className="editorial" id="scenario-title">{scenario.heading}</h2>
@@ -224,8 +224,8 @@ export function AirbnbManagement({ product }: { product: Product }) {
 			<Dashboard tool={tool} steps={product.steps} />
 			<Features tool={tool} features={product.features} />
 			<Conversations tool={tool} scenario={product.scenario} />
-			<section aria-labelledby="comparison-title" className="wrap py-16 lg:py-24">
-				<h2 id="comparison-title" className="editorial mb-10 max-w-3xl">{comparison.heading}</h2>
+			<section aria-labelledby="comparison-title" className="wrap py-12 md:py-16 lg:py-24">
+				<h2 id="comparison-title" className="editorial mb-7 md:mb-10 max-w-3xl">{comparison.heading}</h2>
 				<div className="grid gap-6 md:grid-cols-2">
 					{(['without', 'withRoommah'] as const).map(key => (
 						<div key={key} className={`p-6 lg:p-9 ${key === 'without' ? 'bg-white' : 'bg-lilac'}`}>

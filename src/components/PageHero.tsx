@@ -17,7 +17,7 @@ export function Dashboard({ panel }: { panel: Product['panel'] }) {
 				</div>
 				{panel.rows.map((row, i) => (
 					<div className="mt-4 flex items-center gap-3 border-t border-ink/10 pt-4" key={row.primary}>
-						<img src={'/roommah-' + ['courtyard', 'apartment', 'terrace'][i % 3] + '.webp'}
+						<img src={'/homestay/' + ['terrace', 'pool', 'timber'][i % 3] + '.webp'} loading="lazy"
 							width="64" height="48" alt="" className="h-10 w-12 rounded-lg object-cover sm:h-14 sm:w-20" />
 						<div className="text-xs sm:text-sm"><strong>{row.primary}</strong><p className="text-ink-muted">{row.secondary}</p></div>
 						<span className="ml-auto max-w-[42%] rounded-lg bg-lilac px-2 py-1 text-xs text-action sm:px-3 sm:py-2">{row.status}</span>

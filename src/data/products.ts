@@ -105,7 +105,7 @@ export const products: Record<ProductSlug, Product> = {
 				{ primary: 'Unit 2', secondary: 'Balance due', status: 'Deposit received' },
 				{ primary: 'Unit 3', secondary: 'Guest question', status: 'Answered in thread' },
 			],
-			caption: 'Illustrative view. Replace these rows with your own units.',
+			caption: 'Example arrivals for three homestay units.',
 		},
 		problems: [
 			'When a guest asks about their stay, skip the search through chats and notebooks.',

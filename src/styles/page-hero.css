@@ -3,7 +3,7 @@
 	isolation: isolate;
 	display: grid;
 	grid-template-rows: auto 1fr;
-	min-height: 100dvh;
+	min-height: 100svh;
 	overflow-wrap: anywhere;
 	--button: #2549d8;
 	--label: #fff;
@@ -20,13 +20,13 @@
 	border-radius: 99px;
 	padding-inline: 1.2rem;
 }
-.page-body { display: grid; padding-block: clamp(1rem, 5dvh, 4rem); }
+.page-body { display: grid; padding-block: clamp(1rem, 5svh, 4rem); }
 .page-label { font-size: .8rem; font-weight: 550; margin-bottom: 1.25rem; }
 .page-copy h1 { text-wrap: balance; line-height: .99; letter-spacing: -.055em; }
 .page-sub { margin-top: 1.4rem; max-width: 49ch; line-height: 1.6; font-size: clamp(1rem, 1.2vw, 1.125rem); }
 .page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: 1.6rem; font-size: .875rem; font-weight: 550; }
 .cinematic { background: #20231c; color: white; --button: #faf6ee; --label: #101b31; }
-.cinematic .page-body { align-items: end; padding-bottom: 8dvh; }
+.cinematic .page-body { align-items: end; padding-bottom: 8svh; }
 .cinematic .page-photo {
 	position: absolute;
 	inset: 0;
@@ -44,13 +44,13 @@
 .swiss .page-btn { border-radius: 3px; }
 .swiss .page-label { display: flex; align-items: center; gap: .7rem; }
 .swiss .page-label::before { content: ''; width: .75rem; height: .75rem; background: #2549d8; }
-.swiss h1 { font-size: clamp(2.65rem, min(5.55vw, 8.5dvh), 5.6rem); font-weight: 560; letter-spacing: -.07em; }
+.swiss h1 { font-size: clamp(2.65rem, min(5.55vw, 8.5svh), 5.6rem); font-weight: 560; letter-spacing: -.07em; }
 .swiss .page-photo { height: 0; min-height: 88%; width: 100%; object-fit: cover; align-self: end; }
 .product.page-hero { background: #eff3fb; grid-template-rows: auto 1fr; }
-.product .page-body { grid-template-rows: auto minmax(5rem,1fr); gap: 5dvh; padding-bottom: 0; }
+.product .page-body { grid-template-rows: auto minmax(5rem,1fr); gap: 5svh; padding-bottom: 0; }
 .product .page-copy { text-align: center; }
 .product .page-label { color: #2549d8; }
-.product h1 { max-width: 24ch; margin-inline: auto; font-size: clamp(2.3rem, min(5.1vw,8dvh), 5rem); font-weight: 550; }
+.product h1 { max-width: 24ch; margin-inline: auto; font-size: clamp(2.3rem, min(5.1vw,8svh), 5rem); font-weight: 550; }
 .product .page-sub { margin-inline: auto; color: #4e596e; max-width: 60ch; }
 .product .page-actions { justify-content: center; }
 .page-dashboard {
@@ -71,13 +71,23 @@
 @media (max-width: 767px) {
 	.page-hero header .page-btn { padding-inline: .75rem; white-space: nowrap; }
 	.page-dashboard aside { display: none; }
-	.swiss .page-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(12dvh, 1fr); gap: 1.25rem; }
+	.swiss .page-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(12svh, 1fr); gap: 1.25rem; }
 	.swiss .page-photo { min-height: 100%; object-position: center 58%; }
 	.page-copy h1 { font-size: clamp(2rem, 9vw, 3.6rem); }
 	.cinematic h1 { font-size: clamp(2.35rem, 11vw, 4rem); }
+	.home-hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(transparent 28%, rgb(16 27 49 / .55));
+	}
+	.home-hero .page-photo { z-index: -2; }
+	.home-hero .page-actions { gap: .75rem 1rem; }
+	.home-hero .page-actions .page-btn { padding-inline: .875rem; gap: .5rem; }
 	.page-label { margin-bottom: .85rem; }
 	.page-sub, .page-actions { margin-top: 1rem; }
-	.page-body { padding-top: 2.5dvh; }
+	.page-body { padding-top: 2.5svh; }
 }
 @media (max-height: 660px) {
 	.page-body { padding-block: 1rem; }
@@ -88,13 +98,10 @@
 
 .page-hero.home-hero { grid-template-rows: 1fr; padding-top: 5.25rem; }
 .home-nav:not([data-scrolled]) .bg-action { background: var(--color-paper); color: var(--color-ink); }
-@media (max-height: 660px) {
+@media (max-height: 660px) and (min-width: 768px) {
 	.demo-hero > div { padding-block: .5rem; gap: .75rem; }
 	.demo-hero h1 { font-size: 2rem; }
 	.demo-hero p { font-size: .9375rem; margin-top: .5rem; line-height: 1.4; }
-	.demo-hero form { padding: .75rem; }
-	.demo-hero form > div > div { margin-bottom: .5rem; }
-	.demo-hero button { margin-top: .5rem; }
 	.demo-preview { display: none; }
 }
 .demo-preview .page-dashboard { height: auto; border-radius: 1rem; }
@@ -102,5 +109,5 @@
 .demo-preview .page-dashboard > div { padding: 1rem; }
 .demo-preview .page-dashboard img { width: 3rem; height: 2.5rem; }
 @media (max-height: 740px) {
-	.product .page-body { gap: 2.5dvh; padding-top: 1rem; }
+	.product .page-body { gap: 2.5svh; padding-top: 1rem; }
 }

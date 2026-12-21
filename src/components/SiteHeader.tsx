@@ -2,7 +2,7 @@ import { productList } from '../data/products';
 import { Wordmark } from './Wordmark';
 
 const audiences = [...new Set(productList.map(product => product.audience))];
-const panel = 'grid max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-ink/10 bg-white p-2 text-sm font-semibold text-ink shadow-xl shadow-ink/15';
+const panel = 'grid max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-2xl border border-ink/10 bg-white p-2 text-sm font-semibold text-ink shadow-xl shadow-ink/15';
 
 const icons = {
 	System: 'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',
@@ -100,11 +100,12 @@ export function SiteHeader({ home = false, overlay = home, integrated = false, d
 						<SolutionsMenu />
 						{links}
 					</div>
-					<details className="relative lg:hidden" data-property-menu>
-						<summary className="flex size-11 list-none items-center justify-center [&::-webkit-details-marker]:hidden">
+					<details className="group/mobile relative lg:hidden" data-property-menu>
+						<summary className="flex size-11 list-none rounded-full items-center justify-center [&::-webkit-details-marker]:hidden">
 							<span className="sr-only">Menu</span>
 							<svg aria-hidden="true" className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
-								<path d="M3 6h18M3 12h18M3 18h18" />
+								<path className="group-open/mobile:hidden" d="M3 6h18M3 12h18M3 18h18" />
+								<path className="hidden group-open/mobile:block" d="m5 5 14 14M19 5 5 19" />
 							</svg>
 						</summary>
 						<div className="absolute right-0 top-full z-40 w-[min(19rem,calc(100vw-2.5rem))] pt-1">

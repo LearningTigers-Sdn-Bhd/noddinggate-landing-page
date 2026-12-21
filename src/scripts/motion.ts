@@ -4,6 +4,7 @@ let cleanup: (() => void) | undefined;
 function startMotion() {
 	const controller = new AbortController();
 	const { signal } = controller;
+	const compact = matchMedia('(max-width: 47.99rem)');
 	const running = new Map<Element, Animation>();
 	const observer = new IntersectionObserver(entries => {
 		const delays = new Map<Element, number>();
@@ -18,7 +19,8 @@ function startMotion() {
 
 			const section = el.closest('section, nav, footer') ?? document.body;
 			const delay = delays.get(section) ?? 0;
-			delays.set(section, Math.min(delay + 65, 195));
+			const interval = compact.matches ? 40 : 65;
+			delays.set(section, Math.min(delay + interval, interval * 3));
 
 			let transform = 'translateY(22px)';
 			let duration = 600;
@@ -39,7 +41,8 @@ function startMotion() {
 				{ opacity: 0, transform },
 				{ opacity: 1, transform: 'none' },
 			], {
-				duration, delay,
+				duration: compact.matches ? duration * .8 : duration,
+				delay,
 				easing: 'cubic-bezier(.2,.75,.2,1)',
 				fill: 'backwards',
 			});
@@ -59,8 +62,8 @@ function startMotion() {
 	const targets = [
 		'main h2', 'main h2 + p', 'main section:not(:has(h1)) img[width]:not([width="48"], article img)',
 		'main section:not(:has(h1)) article:not([id])', 'main ol > li', 'main nav li',
-		'main li:has(> a.group)', 'main details', 'main [role="radiogroup"]:not(#how-it-works *)',
-		'#how-it-works label', '#how-it-works [id^="step-"] > div',
+		'main li:has(> a.group)', 'main details', 'main [role="radiogroup"]:not(.walkthrough)',
+		'.walkthrough > .group > label', '.walkthrough > .group > div > :first-child',
 		'#modules button', '#modules figcaption', '#property-tools li', 'main h2 + ul > li', '#demo :is(a, button)', 'main table',
 		'[aria-labelledby="workflow-title"] div:has(> h3)',
 		'[aria-labelledby="comparison-title"] dl', '[aria-labelledby="scenario-title"] ul > li',
@@ -68,7 +71,7 @@ function startMotion() {
 	];
 	for (const el of document.querySelectorAll(targets.join(','))) {
 		if (el.closest('[role="radiogroup"] [id], .page-dashboard') &&
-			!el.matches('#property-tools li, #how-it-works [id^="step-"] > div')) continue;
+			!el.matches('#property-tools li, .walkthrough > .group > div > :first-child')) continue;
 		observer.observe(el);
 	}
 

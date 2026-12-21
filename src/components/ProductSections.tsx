@@ -12,7 +12,7 @@ export function Disclosure({ title, body, expanded = false, editorial = true }: 
 	return (
 		<details open={expanded} className={editorial ? "group border-b border-ink/15" : "group border-b border-ink/10"}>
 			<summary className={editorial
-				? "flex list-none items-center justify-between gap-5 py-5 text-lg font-medium tracking-tight hover:text-action group-open:text-action lg:text-xl [&::-webkit-details-marker]:hidden"
+				? "flex list-none items-center justify-between gap-5 py-4 text-base font-medium md:py-5 md:text-lg tracking-tight hover:text-action group-open:text-action lg:text-xl [&::-webkit-details-marker]:hidden"
 				: "flex min-h-11 list-none items-center justify-between gap-4 py-3 text-lg font-bold [&::-webkit-details-marker]:hidden"}>
 				{title}
 				{editorial ? (
@@ -31,7 +31,7 @@ export function Disclosure({ title, body, expanded = false, editorial = true }: 
 export function ProductFaq({ faqs, editorial = false }: Pick<Product, 'faqs'> & { editorial?: boolean }) {
 	return (
 		<section aria-labelledby="faq-title" className={editorial ? "bg-white" : undefined}>
-			<div className={editorial ? "wrap grid gap-8 py-16 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:py-24" : "mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16"}>
+			<div className={editorial ? "wrap grid gap-8 py-12 md:py-16 lg:grid-cols-[2fr_3fr] lg:gap-20 lg:py-24" : "mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16"}>
 				<h2 id="faq-title" className={editorial ? "editorial" : standardHeading}>
 					{editorial ? 'Questions from hosts' : 'Questions hosts ask'}
 				</h2>
@@ -53,8 +53,8 @@ export function RelatedPages({ alsoSee, heading = 'Also see', editorial = false,
 	const id = editorial ? 'related-title' : 'also-see-title';
 	return (
 		<nav aria-labelledby={id} className={editorial ? undefined : "border-t border-ink/10 bg-white"}>
-			<div className={editorial ? "wrap py-16 lg:py-24" : "mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16"}>
-				<h2 id={id} className={editorial ? "editorial mb-10" : standardHeading}>
+			<div className={editorial ? "wrap py-12 md:py-16 lg:py-24" : "mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16"}>
+				<h2 id={id} className={editorial ? "editorial mb-7 md:mb-10" : standardHeading}>
 					{heading}
 				</h2>
 				<ul className={editorial ? "grid gap-x-16 md:grid-cols-2" : "mt-5 grid gap-x-10 border-t border-ink/10 md:grid-cols-2"}>

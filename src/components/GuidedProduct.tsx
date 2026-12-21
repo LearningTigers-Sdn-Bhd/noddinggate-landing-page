@@ -10,7 +10,7 @@ function Actions() {
 	return (
 		<div className="mt-8 flex flex-wrap items-center gap-6 text-sm font-medium">
 			<a href="/demo" className="rounded-full bg-action px-5 py-3 hover:bg-action-deep">Book a demo ↗</a>
-			<a href="/pricing" className="underline underline-offset-4">See pricing</a>
+			<a href="/pricing" className="inline-flex min-h-11 items-center underline underline-offset-4">See pricing</a>
 		</div>
 	);
 }
@@ -19,23 +19,24 @@ function Walkthrough({ slug, steps, problems }: Pick<Product, 'steps' | 'problem
 	const guide = guides[slug];
 	return (
 		<section className="bg-lilac" aria-labelledby="walkthrough">
-			<div className="wrap py-16 lg:py-24">
-				<div className="mb-10 grid items-end gap-5 md:grid-cols-2 md:gap-16 lg:mb-14">
+			<div className="wrap py-12 md:py-16 lg:py-24">
+				<div className="mb-7 md:mb-10 grid items-end gap-5 md:grid-cols-2 md:gap-16 lg:mb-14">
 					<h2 id="walkthrough" className="editorial">{guide.title}</h2>
 					<p className="max-w-[44ch] text-base leading-relaxed text-ink-muted lg:text-lg">
 						{guide.intro ?? problems.join(' ')}
 					</p>
 				</div>
-				<div role="radiogroup" aria-labelledby="walkthrough" className="grid md:grid-cols-2 md:gap-x-16">
+				<div role="radiogroup" aria-labelledby="walkthrough" className="walkthrough grid md:grid-cols-2 md:gap-x-16">
 					{steps.map(({ title, body }, index) => (
 						<div key={title} className="group contents">
 							<label className="col-start-1 md:col-start-2 grid cursor-pointer grid-cols-[2.5rem_1fr] content-center border-t border-ink/20 py-3 md:py-5 hover:text-action has-checked:text-action has-focus-visible:outline-2 lg:grid-cols-[4rem_1fr]">
-								<input id={`stay-step-${index}`} type="radio" name="stay" defaultChecked={index === 0} aria-controls={`stay-${index}`} className="sr-only" />
-								<span className="pt-1 text-sm tabular-nums">0{index + 1}</span>
-								<span className="text-lg font-medium tracking-tight md:text-xl lg:text-2xl">{title}</span>
-								<span className="col-start-2 mt-2 hidden max-w-md group-has-checked:block md:block text-[15px] leading-relaxed text-ink-muted">{body}</span>
+								<input id={`stay-step-${index}`} type="radio" name="stay" aria-describedby={`stay-description-${index}`} defaultChecked={index === 0} aria-controls={`stay-${index}`} className="sr-only" />
+								<span className="step-number pt-1 text-sm tabular-nums">0{index + 1}</span>
+								<span className="step-title text-lg font-medium tracking-tight md:text-xl lg:text-2xl">{title}</span>
+								<span className="col-start-2 mt-2 hidden max-w-md md:block text-[15px] leading-relaxed text-ink-muted">{body}</span>
 							</label>
-							<div id={`stay-${index}`} className="row-start-5 hidden pt-6 group-has-checked:grid md:col-start-1 md:row-start-1 md:row-end-5 md:pt-0">
+							<p id={`stay-description-${index}`} className="col-span-full row-start-3 hidden text-[15px] leading-relaxed text-ink-muted max-md:group-has-checked:block">{body}</p>
+							<div id={`stay-${index}`} className="col-span-full row-start-4 hidden md:col-span-1 group-has-checked:grid md:col-start-1 md:row-start-1 md:row-end-5 md:pt-0">
 								<StayPreview slug={slug} index={index} />
 							</div>
 						</div>
@@ -54,7 +55,7 @@ function HomestaySections({ product }: { product: Product }) {
 		<>
 			<Walkthrough slug={slug} problems={problems} steps={steps} />
 
-			<section className="wrap grid items-center gap-10 py-16 md:grid-cols-2 lg:gap-24 lg:py-28" aria-labelledby="features-title">
+			<section className="wrap grid items-center gap-10 py-12 md:py-16 md:grid-cols-2 lg:gap-24 lg:py-28" aria-labelledby="features-title">
 				<div>
 					<h2 id="features-title" className="editorial mb-8">{guide.features}</h2>
 					{features.map(({ title, body }, i) => <Disclosure key={title} title={title} body={body} expanded={i === 0} />)}
@@ -64,7 +65,7 @@ function HomestaySections({ product }: { product: Product }) {
 			</section>
 
 			<section className="bg-ink text-paper" aria-labelledby="scenario-title">
-				<div className="wrap grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-24 lg:py-24">
+				<div className="wrap grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-24 lg:py-24">
 					<div>
 						<p className="mb-5 text-sm text-lilac">{scenario.label}</p>
 						<h2 id="scenario-title" className="editorial mb-7">{scenario.heading}</h2>
@@ -87,8 +88,8 @@ function HomestaySections({ product }: { product: Product }) {
 				</div>
 			</section>
 
-			<section className="wrap py-16 lg:py-24" aria-labelledby="comparison-title">
-				<h2 id="comparison-title" className="editorial mb-10 max-w-3xl">{comparison.heading}</h2>
+			<section className="wrap py-12 md:py-16 lg:py-24" aria-labelledby="comparison-title">
+				<h2 id="comparison-title" className="editorial mb-7 md:mb-10 max-w-3xl">{comparison.heading}</h2>
 				<table className="w-full table-fixed text-left text-sm leading-relaxed sm:text-base lg:text-lg">
 					<thead>
 						<tr>
@@ -101,8 +102,8 @@ function HomestaySections({ product }: { product: Product }) {
 						{comparison.rows.map(row => (
 							<tr key={row.topic} className="border-t border-ink/15 align-top">
 								<th scope="row" className="hidden py-6 font-medium md:table-cell">{row.topic}</th>
-								<td className="py-6 pr-4 text-ink-muted sm:pr-8">{row.without}</td>
-								<td className="bg-lilac px-4 py-6 sm:px-8">{row.withRoommah}</td>
+								<td className="py-5 pr-3 text-ink-muted md:py-6 sm:pr-8">{row.without}</td>
+								<td className="bg-lilac px-3 py-5 sm:px-8 md:py-6">{row.withRoommah}</td>
 							</tr>
 						))}
 					</tbody>

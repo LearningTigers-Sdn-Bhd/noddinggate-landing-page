@@ -137,26 +137,27 @@ function OwnerReport() {
 export function HowItWorks() {
 	return (
 		<section id="how-it-works" aria-labelledby="steps-title" className="wrap py-14 lg:py-24">
-			<div className="mb-10 grid items-end gap-5 lg:grid-cols-[2fr_1fr] lg:gap-16">
+			<div className="mb-7 grid md:mb-10 items-end gap-5 lg:grid-cols-[2fr_1fr] lg:gap-16">
 				<h2 id="steps-title" className="editorial">From the first enquiry to the monthly report</h2>
 				<p className="max-w-[35ch] text-lg leading-relaxed text-ink-muted">
 					Four steps cover the admin that repeats every week.
 				</p>
 			</div>
-			<div role="radiogroup" aria-label="Walkthrough step" className="grid md:grid-cols-[.9fr_1.1fr] md:gap-x-12 lg:gap-x-20">
+			<div role="radiogroup" aria-label="Walkthrough step" className="walkthrough grid md:grid-cols-[.9fr_1.1fr] md:gap-x-12 lg:gap-x-20">
 				{steps.map(({ title, description, Preview }, index) => (
 					<div className="group contents" key={title}>
 						<label className="col-start-1 flex cursor-pointer gap-4 border-t border-ink/15 py-4 hover:text-action has-focus-visible:outline-2 has-focus-visible:outline-action md:py-6">
-							<input type="radio" name="walkthrough" value={index} defaultChecked={index === 0}
+							<input type="radio" name="walkthrough" aria-describedby={`step-description-${index}`} value={index} defaultChecked={index === 0}
 								className="sr-only" aria-controls={'step-' + index} />
-							<span aria-hidden="true" className="mt-1 text-sm tabular-nums text-ink-muted group-has-checked:text-action">0{index + 1}</span>
+							<span aria-hidden="true" className="step-number mt-1 text-sm tabular-nums text-ink-muted group-has-checked:text-action">0{index + 1}</span>
 							<span className="flex-1">
-								<span className="block text-xl font-medium tracking-tight group-has-checked:text-action lg:text-2xl">{title}</span>
-								<span className="mt-2 hidden max-w-[39ch] leading-relaxed text-ink-muted group-has-checked:block">{description}</span>
+								<span className="step-title block text-xl font-medium tracking-tight group-has-checked:text-action lg:text-2xl">{title}</span>
+								<span className="mt-2 hidden max-w-[39ch] leading-relaxed text-ink-muted md:group-has-checked:block">{description}</span>
 							</span>
-							<span className="text-xl opacity-30 group-has-checked:text-action group-has-checked:opacity-100" aria-hidden="true">→</span>
+							<span className="hidden text-xl opacity-30 md:block group-has-checked:text-action group-has-checked:opacity-100" aria-hidden="true">→</span>
 						</label>
-						<div id={'step-' + index} className="row-start-5 mt-4 hidden place-items-center rounded-2xl bg-[#dce6fa] p-3 group-has-checked:grid sm:p-6 md:col-start-2 md:row-start-1 md:row-end-5 md:mt-0 lg:min-h-[34rem] lg:p-10">
+						<p id={`step-description-${index}`} className="col-span-full row-start-3 hidden text-[15px] leading-relaxed text-ink-muted max-md:group-has-checked:block">{description}</p>
+						<div id={'step-' + index} className="col-span-full row-start-4 hidden md:col-span-1 place-items-center rounded-2xl bg-[#dce6fa] p-3 group-has-checked:grid sm:p-6 md:col-start-2 md:row-start-1 md:row-end-5 md:mt-0 lg:min-h-[34rem] lg:p-10">
 							<div className="w-full max-w-[29rem] overflow-hidden rounded-xl bg-white text-sm leading-relaxed shadow-[0_16px_36px_-18px_#203b7755] ring-1 ring-ink/5">
 								<div className="flex items-center justify-between border-b border-ink/10 px-4 py-4 sm:px-6">
 									<div className="text-action [&>span]:w-24"><Wordmark /></div>

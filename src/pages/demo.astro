@@ -14,13 +14,13 @@ import { DemoContact } from '../components/DemoContact';
 >
 	<SiteHeader />
 	<main id="main">
-		<section id="demo" aria-labelledby="demo-title" class="demo-hero grid min-h-[calc(100dvh-4.25rem)] items-center bg-[#eff3fb] md:min-h-[calc(100dvh-5.25rem)]">
+		<section id="demo" aria-labelledby="demo-title" class="demo-hero grid items-center bg-lilac md:min-h-[calc(100svh-5.25rem)]">
 			<div
-				class="wrap grid gap-6 py-6 md:grid-cols-2 md:items-center lg:gap-16"
+				class="wrap grid gap-7 py-10 md:grid-cols-2 md:items-center md:gap-6 md:py-6 lg:gap-16"
 			>
-				<div>
+				<div class="contents md:block">
 					<DemoPageIntro />
-					<div class="demo-preview mt-8 hidden md:block">
+					<div class="demo-preview order-last md:mt-8">
 						<Dashboard panel={products['homestay-management-system'].panel} />
 					</div>
 				</div>
