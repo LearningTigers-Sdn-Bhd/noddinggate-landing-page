@@ -1,9 +1,8 @@
+import { guides, type HomestaySlug } from '../data/homestay';
 import type { Product } from '../data/products';
 import { StayPreview } from './StayPreview';
 import { DemoBanner } from './DemoBanner';
 import { Disclosure, ProductFaq, RelatedPages } from './ProductSections';
-
-const units = ['/roommah-terrace.webp', '/roommah-apartment.webp', '/roommah-courtyard.webp'];
 
 function Actions() {
 	return (
@@ -14,14 +13,15 @@ function Actions() {
 	);
 }
 
-function Walkthrough({ steps, problems }: Pick<Product, 'steps' | 'problems'>) {
+function Walkthrough({ slug, steps, problems }: Pick<Product, 'steps' | 'problems'> & { slug: HomestaySlug }) {
+	const guide = guides[slug];
 	return (
 		<section className="bg-lilac" aria-labelledby="walkthrough">
 			<div className="wrap py-16 lg:py-24">
 				<div className="mb-10 grid items-end gap-5 md:grid-cols-2 md:gap-16 lg:mb-14">
-					<h2 id="walkthrough" className="editorial">Follow a stay from your phone</h2>
+					<h2 id="walkthrough" className="editorial">{guide.title}</h2>
 					<p className="max-w-[44ch] text-base leading-relaxed text-ink-muted lg:text-lg">
-						{problems.join(' ')}
+						{guide.intro ?? problems.join(' ')}
 					</p>
 				</div>
 				<div role="radiogroup" aria-labelledby="walkthrough" className="grid md:grid-cols-2 md:gap-x-16">
@@ -34,7 +34,7 @@ function Walkthrough({ steps, problems }: Pick<Product, 'steps' | 'problems'>) {
 								<span className="col-start-2 mt-2 hidden max-w-md group-has-checked:block md:block text-[15px] leading-relaxed text-ink-muted">{body}</span>
 							</label>
 							<div id={`stay-${index}`} className="row-start-5 hidden pt-6 group-has-checked:grid md:col-start-1 md:row-start-1 md:row-end-5 md:pt-0">
-								<StayPreview index={index} />
+								<StayPreview slug={slug} index={index} />
 							</div>
 						</div>
 					))}
@@ -44,19 +44,21 @@ function Walkthrough({ steps, problems }: Pick<Product, 'steps' | 'problems'>) {
 	);
 }
 
-export function HomestaySystem({ product }: { product: Product }) {
+export function HomestayContent({ product }: { product: Product }) {
+	const slug = product.slug as HomestaySlug;
+	const guide = guides[slug];
 	const { problems, steps, features, scenario, panel, comparison, faqs, alsoSee } = product;
 	return (
 		<>
-			<Walkthrough problems={problems} steps={steps} />
+			<Walkthrough slug={slug} problems={problems} steps={steps} />
 
 			<section className="wrap grid items-center gap-10 py-16 md:grid-cols-2 lg:gap-24 lg:py-28" aria-labelledby="features-title">
 				<div>
-					<h2 id="features-title" className="editorial mb-8">Inside a booking</h2>
+					<h2 id="features-title" className="editorial mb-8">{guide.features}</h2>
 					{features.map(({ title, body }, i) => <Disclosure key={title} title={title} body={body} expanded={i === 0} />)}
 					<Actions />
 				</div>
-				<img src="/roommah-host-homestay.webp" alt="" loading="lazy" width="1448" height="1086" className="aspect-[4/3] w-full object-cover md:aspect-[4/5]" />
+				<img src={guide.photo} alt="" loading="lazy" width="614" height="614" className="aspect-[4/3] w-full object-cover md:aspect-[4/5]" />
 			</section>
 
 			<section className="bg-ink text-paper" aria-labelledby="scenario-title">
@@ -69,11 +71,13 @@ export function HomestaySystem({ product }: { product: Product }) {
 					<figure>
 						<figcaption className="mb-4 text-2xl font-medium tracking-tight">{panel.title}</figcaption>
 						<ul className="border-b border-white/20">
-							{panel.rows.map((row, i) => (
-								<li key={row.primary} className="grid grid-cols-[auto_1fr] items-center gap-x-5 border-t border-white/20 py-5 sm:grid-cols-[auto_1fr_auto]">
-									<img src={units[i]} alt="" loading="lazy" className="row-span-2 size-16 rounded-md object-cover sm:row-span-1 sm:h-16 sm:w-24" />
-									<div><p className="font-medium">{row.primary}</p><p className="text-sm text-white/70">{row.secondary}</p></div>
-									<span className="text-sm text-lilac">{row.status}</span>
+							{panel.rows.map((row, index) => (
+								<li key={`${row.primary}-${row.secondary}`} className="grid grid-cols-[auto_1fr] items-center border-t border-white/20 py-5 sm:grid-cols-[auto_1fr_auto]">
+									{guide.unitPhotos[index] && (
+										<img src={guide.unitPhotos[index] ?? undefined} alt="" loading="lazy" className="row-span-2 mr-5 size-16 rounded-md object-cover sm:row-span-1 sm:w-24" />
+									)}
+									<div className="col-start-2"><p className="font-medium">{row.primary}</p><p className="text-sm text-white/70">{row.secondary}</p></div>
+									<span className="col-start-2 text-sm text-lilac sm:col-start-3">{row.status}</span>
 								</li>
 							))}
 						</ul>
@@ -104,7 +108,7 @@ export function HomestaySystem({ product }: { product: Product }) {
 			</section>
 
 			<ProductFaq faqs={faqs} editorial />
-			<RelatedPages alsoSee={alsoSee} editorial />
+			<RelatedPages heading="More tools for homestay hosts" alsoSee={alsoSee} editorial />
 			<DemoBanner
 				topic={product.seoTitle.split('|')[0].trim()}
 				description="Tell us how many units you manage and which part of a stay you’d like to see."

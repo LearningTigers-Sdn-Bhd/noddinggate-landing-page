@@ -26,7 +26,7 @@ export function ProductHero({ product }: { product: Product }) {
 	return (
 		<>
 			{panoramic ? (
-				<section aria-labelledby="product-title" className="grid min-h-[calc(100dvh-4.25rem-1px)] grid-rows-[auto_1fr] md:min-h-[calc(100dvh-5.25rem-1px)]">
+				<section aria-labelledby="product-title" className="grid min-h-[calc(100dvh-4.25rem)] grid-rows-[auto_1fr] md:min-h-[calc(100dvh-5.25rem)]">
 					<div className="wrap grid items-end gap-5 py-[clamp(1.5rem,5dvh,5rem)] [@media(max-height:640px)]:py-3 md:grid-cols-[1.65fr_1fr] md:gap-10 lg:gap-20">
 						<div>
 							<p className="mb-4 text-sm font-medium text-action">{product.audience} / {product.family}</p>
@@ -47,8 +47,9 @@ export function ProductHero({ product }: { product: Product }) {
 						</div>
 					</div>
 					<div className="relative min-h-[min(8rem,15dvh)]">
-						<img src={product.heroPhoto ?? '/roommah-courtyard.webp'} alt="" width="1920" height="1280" fetchPriority="high"
-							className="absolute inset-0 size-full object-cover object-[65%_62%]" />
+						<img src={product.heroPhoto ?? '/roommah-courtyard.webp'} alt="" width="1242" height="615" fetchPriority="high"
+							className="absolute inset-0 size-full object-cover"
+							style={{ objectPosition: product.family === 'Smart lock' ? '68% 50%' : product.family === 'Messaging' ? '50% 78%' : 'center' }} />
 					</div>
 				</section>
 			) : (

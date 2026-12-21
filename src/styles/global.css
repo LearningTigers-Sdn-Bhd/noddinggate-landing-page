@@ -68,9 +68,7 @@ h2.editorial {
 	background: var(--color-paper);
 	color: var(--color-ink);
 }
-.home-nav[data-scrolled] > div {
-	min-height: 4rem;
-}
+
 html {
 	scroll-padding-top: 5.5rem;
 }

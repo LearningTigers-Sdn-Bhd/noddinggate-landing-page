@@ -1,16 +1,98 @@
 import { Wordmark } from './Wordmark';
 
-const screens = [
-	{ label: 'Units', icon: 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z', View: Unit },
-	{ label: 'Bookings', icon: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 8h3', View: Booking },
-	{ label: 'Inbox', icon: 'M3 4h18v13H9l-6 4zM8 9h8m-8 4h5', View: Inbox },
-	{ label: 'Payments', icon: 'M2 5h20v14H2zM2 10h20M6 15h4', View: Payment },
+import { guides, type Example, type HomestaySlug } from '../data/homestay';
+
+const icons = {
+	unit: 'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',
+	calendar: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 8h3',
+	chat: 'M3 4h18v13H9l-6 4zM8 9h8m-8 4h5',
+	card: 'M2 5h20v14H2zM2 10h20M6 15h4',
+	link: 'M9 15l6-6M8 10l-3 3a4 4 0 0 0 6 6l3-3m-4-8 3-3a4 4 0 0 1 6 6l-3 3',
+	lock: 'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+	list: 'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1',
+	person: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+	share: 'M12 15V3m-5 5 5-5 5 5M5 12v9h14v-9',
+};
+
+function ExampleArt({ example }: { example: Example }) {
+	const { visual, note } = example;
+	if (visual === 'message' || visual === 'reply') {
+		return (
+			<div className="flex h-40 flex-col justify-center gap-3">
+				<p className="text-center text-xs text-ink-muted">Maya Tan · Terrace suite</p>
+				<p className={visual === 'reply'
+					? 'ml-4 rounded-2xl rounded-br-sm bg-action p-3'
+					: 'mr-4 rounded-2xl rounded-bl-sm bg-ink/5 p-3'}>{note}</p>
+			</div>
+		);
+	}
+	if (typeof visual === 'object') {
+		const { month, start } = visual;
+		const monday = start - (start % 7); // Both months begin on a Tuesday
+		return (
+			<div className="h-40 rounded-2xl bg-lilac p-3">
+				<p className="mb-3 font-semibold">{month} 2026</p>
+				<div className="grid grid-cols-7 gap-y-2 text-center text-xs tabular-nums">
+					{['M','T','W','T','F','S','S'].map((day,i) => <span key={i}>{day}</span>)}
+					{Array.from({ length: 14 }, (_, i) => monday + i).map(day => (
+						<span key={day} className={`rounded-lg py-1.5 ${day >= start && day <= start + 2 ? 'bg-action font-semibold' : ''}`}>{day}</span>
+					))}
+				</div>
+			</div>
+		);
+	}
+	if (visual === 'split') {
+		return (
+			<div className="flex h-40 items-center justify-center gap-4 rounded-2xl bg-lilac">
+				<div className="grid size-24 place-items-center rounded-full bg-[conic-gradient(var(--color-action)_80%,white_0)]">
+					<span className="grid size-18 place-items-center rounded-full bg-lilac text-xl font-semibold">80%</span>
+				</div>
+				<p className="text-sm font-medium">Owner A<br />Unit 8</p>
+			</div>
+		);
+	}
+	if (visual === 'lock' || visual === 'channels') {
+		return (
+			<div className="grid h-40 place-content-center justify-items-center gap-4 rounded-2xl bg-ink text-white">
+				<svg aria-hidden="true" viewBox="0 0 24 24" className="size-12 text-lilac" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round">
+					<path d={visual === 'lock' ? icons.lock : icons.link} />
+				</svg>
+				<p className="text-base font-medium">{visual === 'lock' ? 'Unit 1 · Front door' : 'Channel A + Channel B'}</p>
+			</div>
+		);
+	}
+	return <img alt="" src={visual} loading="lazy" className="h-40 w-full rounded-2xl object-cover" />;
+}
+
+function ExampleScreen({ example }: { example: Example }) {
+	return (
+		<>
+			<p className="mb-4 text-xl font-semibold tracking-tight">{example.title}</p>
+			<ExampleArt example={example} />
+			<dl className="mt-3 divide-y divide-ink/10">
+				{example.rows.map(([name, value]) => (
+					<div key={name} className="flex justify-between gap-2 py-3">
+						<dt className="text-ink-muted">{name}</dt>
+						<dd className="text-right font-medium">{value}</dd>
+					</div>
+				))}
+			</dl>
+			{example.visual !== 'message' && example.visual !== 'reply' && <p className="mt-3 leading-relaxed text-ink-muted">{example.note}</p>}
+		</>
+	);
+}
+
+const systemScreens = [
+	{ label: 'Units', icon: 'unit' as const, View: Unit },
+	{ label: 'Bookings', icon: 'calendar' as const, View: Booking },
+	{ label: 'Inbox', icon: 'chat' as const, View: Inbox },
+	{ label: 'Payments', icon: 'card' as const, View: Payment },
 ];
 
 function Unit() {
 	return (
 		<>
-			<img src="/roommah-terrace.webp" loading="lazy" alt="" className="h-48 w-full rounded-2xl object-cover object-[50%_56%]" />
+			<img src="/homestay/suite.webp" loading="lazy" alt="" className="h-48 w-full rounded-2xl object-cover object-[50%_56%]" />
 			<p className="mt-4 text-2xl font-semibold tracking-tight">Terrace suite</p>
 			<p className="mt-1 text-ink-muted">Unit A · 2 guests · 1 bedroom</p>
 			<dl className="mt-4 grid grid-cols-2 divide-x divide-ink/10 rounded-xl bg-lilac py-3">
@@ -87,8 +169,9 @@ function Payment() {
 	);
 }
 
-export function StayPreview({ index }: { index: number }) {
-	const { View, label } = screens[index];
+export function StayPreview({ index, slug }: { index: number; slug: HomestaySlug }) {
+	const screens = guides[slug].screens ?? systemScreens;
+	const screen = screens[index];
 	return (
 		<figure className="mx-auto w-full max-w-[19rem] self-center">
 			<div className="relative rounded-[2.9rem] border-2 border-zinc-500 bg-black p-[7px] shadow-[inset_0_0_0_1px_#ccc,0_24px_36px_-16px_#101b3145,0_5px_10px_#101b311a]">
@@ -106,13 +189,13 @@ export function StayPreview({ index }: { index: number }) {
 					</div>
 					<div className="flex items-center justify-between px-5 pt-2 pb-4">
 						<span className="[&>span]:w-24"><Wordmark /></span>
-						<span className="text-xs font-medium text-ink-muted">{label}</span>
+						<span className="text-xs font-medium text-ink-muted">{screen.label}</span>
 					</div>
-					<div className="min-h-[27rem] px-4 pb-4"><View /></div>
+					<div className="min-h-[27rem] px-4 pb-4">{'View' in screen ? <screen.View /> : <ExampleScreen example={screen} />}</div>
 					<div aria-hidden="true" className="flex justify-around border-t border-ink/10 px-2 pt-3 text-[10px] font-medium">
 						{screens.map(({ label, icon }, i) => (
 							<label key={label} htmlFor={`stay-step-${i}`} className={`min-h-11 min-w-11 text-center hover:text-action ${i === index ? 'text-action' : 'text-ink-muted'}`}>
-								<svg viewBox="0 0 24 24" className="mx-auto mb-1 size-5" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round"><path d={icon} /></svg>
+								<svg viewBox="0 0 24 24" className="mx-auto mb-1 size-5" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinejoin="round" strokeLinecap="round"><path d={icons[icon]} /></svg>
 								{label}
 							</label>
 						))}
@@ -120,7 +203,7 @@ export function StayPreview({ index }: { index: number }) {
 					<div className="mx-auto mt-3 mb-2 h-1 w-24 rounded-full bg-black" />
 				</div>
 			</div>
-			<figcaption className="sr-only">Example booking · Terrace suite</figcaption>
+			<figcaption className="sr-only">Example · {screen.label}</figcaption>
 		</figure>
 	);
 }

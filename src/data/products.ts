@@ -49,11 +49,27 @@ export type Product = {
 	alsoSee: ProductLink[];
 };
 
+const homestayTools = {
+	'homestay-management-system': 'Homestay management system',
+	'homestay-channel-manager': 'Channel manager',
+	'homestay-booking-engine': 'Direct booking engine',
+	'homestay-self-check-in': 'Guest self check-in',
+	'homestay-smart-lock': 'Smart lock access',
+	'homestay-whatsapp-booking': 'WhatsApp booking',
+	'homestay-management-company-software': 'Management company software',
+} satisfies Record<Extract<ProductSlug, `homestay-${string}`>, string>;
+
+function otherHomestayTools(current: keyof typeof homestayTools): ProductLink[] {
+	return (Object.keys(homestayTools) as (keyof typeof homestayTools)[])
+		.filter(slug => slug !== current)
+		.map(slug => ({ slug, label: homestayTools[slug] }));
+}
+
 export const products: Record<ProductSlug, Product> = {
 	'homestay-management-system': {
 		slug: 'homestay-management-system',
 		path: '/homestay-management-system',
-		heroPhoto: '/roommah-courtyard.webp',
+		heroPhoto: '/homestay/system-hero.webp',
 		audience: 'Homestay',
 		family: 'System',
 		seoTitle: 'Homestay Management System | Roommah',
@@ -166,14 +182,7 @@ export const products: Record<ProductSlug, Product> = {
 					'E-invoicing depends on your market and is confirmed during the demo. Only rely on it once the team confirms it is live for your account.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'homestay-channel-manager', label: 'Homestay channel manager for your listings' },
-			{ slug: 'homestay-booking-engine', label: 'Homestay booking engine for your site and WhatsApp' },
-			{ slug: 'homestay-self-check-in', label: 'Self check-in for homestays' },
-			{ slug: 'homestay-whatsapp-booking', label: 'WhatsApp booking for homestays' },
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for multi-listing hosts' },
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for larger portfolios' },
-		],
+		alsoSee: otherHomestayTools('homestay-management-system'),
 	},
 	'airbnb-management-software': {
 		slug: 'airbnb-management-software',
@@ -303,6 +312,7 @@ export const products: Record<ProductSlug, Product> = {
 	'homestay-channel-manager': {
 		slug: 'homestay-channel-manager',
 		path: '/homestay-channel-manager',
+		heroPhoto: '/homestay/channel-hero.webp',
 		audience: 'Homestay',
 		family: 'Channel manager',
 		seoTitle: 'Homestay Channel Manager | Roommah',
@@ -416,14 +426,7 @@ export const products: Record<ProductSlug, Product> = {
 					'A channel manager still helps with two platforms if you take bookings on both, and the setup is simpler. Ask during the demo whether the channels you use are supported.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for Airbnb hosts' },
-			{ slug: 'vacation-rental-channel-manager', label: 'Vacation rental channel manager for many properties' },
-			{ slug: 'homestay-management-system', label: 'Homestay management system for bookings and guests' },
-			{ slug: 'homestay-booking-engine', label: 'Homestay booking engine for direct bookings' },
-			{ slug: 'homestay-management-company-software', label: 'Software for homestay management companies' },
-			{ slug: 'homestay-self-check-in', label: 'Self check-in for homestays' },
-		],
+		alsoSee: otherHomestayTools('homestay-channel-manager'),
 	},
 	'airbnb-channel-manager': {
 		slug: 'airbnb-channel-manager',
@@ -553,6 +556,7 @@ export const products: Record<ProductSlug, Product> = {
 	'homestay-booking-engine': {
 		slug: 'homestay-booking-engine',
 		path: '/homestay-booking-engine',
+		heroPhoto: '/homestay/booking-hero.webp',
 		audience: 'Homestay',
 		family: 'Booking',
 		seoTitle: 'Homestay Booking Engine | Roommah',
@@ -666,14 +670,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Google decides what it indexes, so no booking tool can promise rankings. A clear page with your unit details gives search engines something to read; ask what is included in the ready site during your demo.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'homestay-management-system', label: 'Homestay management system for bookings and guests' },
-			{ slug: 'homestay-channel-manager', label: 'Homestay channel manager for other listings' },
-			{ slug: 'homestay-whatsapp-booking', label: 'WhatsApp booking for homestays' },
-			{ slug: 'homestay-self-check-in', label: 'Self check-in for homestays' },
-			{ slug: 'airbnb-direct-booking-website', label: 'Direct booking website for Airbnb hosts' },
-			{ slug: 'vacation-rental-website-builder', label: 'Vacation rental website builder for portfolios' },
-		],
+		alsoSee: otherHomestayTools('homestay-booking-engine'),
 	},
 	'airbnb-direct-booking-website': {
 		slug: 'airbnb-direct-booking-website',
@@ -1187,6 +1184,7 @@ export const products: Record<ProductSlug, Product> = {
 	'homestay-self-check-in': {
 		slug: 'homestay-self-check-in',
 		path: '/homestay-self-check-in',
+		heroPhoto: '/homestay/arrival-hero.webp',
 		audience: 'Homestay',
 		family: 'Self check-in',
 		seoTitle: 'Homestay Self Check-In | Roommah',
@@ -1297,12 +1295,7 @@ export const products: Record<ProductSlug, Product> = {
 					'No, self check-in can start with instructions and a key handover plan. A smart lock can remove the handover later if a supported model is confirmed for your unit.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'homestay-smart-lock', label: 'Homestay smart lock for booking-based entry' },
-			{ slug: 'homestay-whatsapp-booking', label: 'WhatsApp booking for homestays' },
-			{ slug: 'homestay-management-system', label: 'Homestay management system for bookings and guests' },
-			{ slug: 'homestay-channel-manager', label: 'Homestay channel manager for your listings' },
-		],
+		alsoSee: otherHomestayTools('homestay-self-check-in'),
 	},
 	'airbnb-self-check-in': {
 		slug: 'airbnb-self-check-in',
@@ -1532,6 +1525,7 @@ export const products: Record<ProductSlug, Product> = {
 	'homestay-smart-lock': {
 		slug: 'homestay-smart-lock',
 		path: '/homestay-smart-lock',
+		heroPhoto: '/homestay/lock-hero.webp',
 		audience: 'Homestay',
 		family: 'Smart lock',
 		seoTitle: 'Homestay Smart Lock | Roommah',
@@ -1633,12 +1627,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Yes, keep a physical backup route for staff and a plan for guests if a lock fails. Record who holds the spare and how guests reach help after hours.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'homestay-self-check-in', label: 'Self check-in for homestays' },
-			{ slug: 'homestay-management-system', label: 'Homestay management system for bookings and guests' },
-			{ slug: 'homestay-whatsapp-booking', label: 'WhatsApp booking for homestays' },
-			{ slug: 'smart-lock-for-airbnb', label: 'Smart lock for Airbnb bookings' },
-		],
+		alsoSee: otherHomestayTools('homestay-smart-lock'),
 	},
 	'smart-lock-for-airbnb': {
 		slug: 'smart-lock-for-airbnb',
@@ -1865,6 +1854,7 @@ export const products: Record<ProductSlug, Product> = {
 	'homestay-whatsapp-booking': {
 		slug: 'homestay-whatsapp-booking',
 		path: '/homestay-whatsapp-booking',
+		heroPhoto: '/homestay/chat-hero.webp',
 		audience: 'Homestay',
 		family: 'Messaging',
 		seoTitle: 'WhatsApp for Homestay | Roommah',
@@ -1966,12 +1956,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Guests message the WhatsApp number you connect to Roommah, where WhatsApp booking is available for your account. Confirm the number and setup during your demo.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'homestay-management-system', label: 'Homestay management system for bookings and guests' },
-			{ slug: 'homestay-self-check-in', label: 'Self check-in for homestays' },
-			{ slug: 'homestay-booking-engine', label: 'Homestay booking engine for your website' },
-			{ slug: 'airbnb-automated-messages', label: 'Airbnb automated messages for hosts' },
-		],
+		alsoSee: otherHomestayTools('homestay-whatsapp-booking'),
 	},
 	'airbnb-automated-messages': {
 		slug: 'airbnb-automated-messages',
@@ -2197,6 +2182,7 @@ export const products: Record<ProductSlug, Product> = {
 	'homestay-management-company-software': {
 		slug: 'homestay-management-company-software',
 		path: '/homestay-management-company-software',
+		heroPhoto: '/homestay/owners-hero.webp',
 		audience: 'Homestay',
 		family: 'Property manager',
 		seoTitle: 'Homestay Management Company Software | Roommah',
@@ -2298,12 +2284,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Each unit can belong to its owner while the statement rolls up everything that owner holds. Review one owner with multiple units during setup to confirm the totals.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'homestay-management-system', label: 'Homestay management system for bookings and guests' },
-			{ slug: 'homestay-channel-manager', label: 'Homestay channel manager for your listings' },
-			{ slug: 'airbnb-co-host-software', label: 'Airbnb co-host software for managing listings' },
-			{ slug: 'vacation-rental-property-management-software', label: 'Property management software for vacation rental companies' },
-		],
+		alsoSee: otherHomestayTools('homestay-management-company-software'),
 	},
 	'airbnb-co-host-software': {
 		slug: 'airbnb-co-host-software',

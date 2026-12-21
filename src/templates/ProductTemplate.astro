@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
-import { HomestaySystem } from '../components/HomestaySystem';
+import { HomestayContent } from '../components/HomestayContent';
 import { ProductHero, ProductContent } from '../components/ProductContent';
 import { DemoIntro } from '../components/DemoIntro';
 import { DemoContact } from '../components/DemoContact';
@@ -19,8 +19,8 @@ const { product } = Astro.props;
 	{product.audience === 'Homestay' && <SiteHeader />}
 	<main id="main">
 		<ProductHero product={product} />
-		{product.slug === 'homestay-management-system' ? (
-			<HomestaySystem product={product} />
+		{product.audience === 'Homestay' ? (
+			<HomestayContent product={product} />
 		) : (
 			<>
 				<ProductContent product={product} />

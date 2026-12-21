@@ -16,8 +16,8 @@ export function SiteHeader({ home = false, integrated = false, demoHref = '#demo
 		</>
 	);
 	return (
-		<header className={home ? "home-nav fixed inset-x-0 top-0 z-30" : integrated ? undefined : "border-b border-ink/10"}>
-			<div className={`wrap flex min-h-17 items-center justify-between gap-2 md:min-h-21 ${home || integrated ? '' : 'border-b border-current/25'}`}>
+		<header className={home ? "home-nav fixed inset-x-0 top-0 z-30" : integrated ? undefined : "sticky top-0 z-30 bg-paper"}>
+			<div className="wrap flex min-h-17 items-center justify-between gap-2 md:min-h-21">
 				<a href="/" aria-label="Roommah home" className="inline-flex min-h-11 items-center rounded-lg max-[390px]:[&>span]:w-24">
 					<Wordmark />
 				</a>

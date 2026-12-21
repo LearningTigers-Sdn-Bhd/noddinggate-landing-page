@@ -45,7 +45,8 @@ export function ProductFaq({ faqs, editorial = false }: Pick<Product, 'faqs'> & 
 	);
 }
 
-export function RelatedPages({ alsoSee, editorial = false, children }: Pick<Product, 'alsoSee'> & {
+export function RelatedPages({ alsoSee, heading = 'Also see', editorial = false, children }: Pick<Product, 'alsoSee'> & {
+	heading?: string;
 	editorial?: boolean;
 	children?: ReactNode;
 }) {
@@ -54,7 +55,7 @@ export function RelatedPages({ alsoSee, editorial = false, children }: Pick<Prod
 		<nav aria-labelledby={id} className={editorial ? undefined : "border-t border-ink/10 bg-white"}>
 			<div className={editorial ? "wrap py-16 lg:py-24" : "mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16"}>
 				<h2 id={id} className={editorial ? "editorial mb-10" : standardHeading}>
-					{editorial ? 'Explore Roommah' : 'Also see'}
+					{heading}
 				</h2>
 				<ul className={editorial ? "grid gap-x-16 md:grid-cols-2" : "mt-5 grid gap-x-10 border-t border-ink/10 md:grid-cols-2"}>
 					{alsoSee.map(link => (
