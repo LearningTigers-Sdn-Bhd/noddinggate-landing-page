@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@font-face {
+	font-family: Geist;
+	src: url('/fonts/Geist.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+}
+
+@theme {
+	--font-sans: Geist, system-ui, sans-serif;
+	--font-display: Geist, ui-sans-serif, system-ui, sans-serif;
+	--color-ink: #101b31;
+	--color-ink-muted: #4e596e;
+	--color-action: #2549d8;
+	--color-action-deep: #1935ab;
+	--color-lilac: #eaf0ff;
+	--color-paper: #faf6ee;
+	--color-line: #8c88ae;
+	--color-success: #1f6b45;
+	--color-error: #b42318;
+	--radius-card: 12px;
+}
+
+@layer base {
+	button:not(:disabled),
+	summary,
+	label[for] {
+		cursor: pointer;
+	}
+
+	button:disabled {
+		cursor: not-allowed;
+	}
+
+	:where(a, button, input, select, summary, textarea):focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+.wrap {
+	width: min(76rem, 100% - 2.5rem);
+	margin-inline: auto;
+}
+
+.editorial {
+	font-family: "Iowan Old Style", Georgia, serif;
+	font-weight: 400;
+	line-height: .98;
+	letter-spacing: -.055em;
+	text-wrap: balance;
+}
+
+h2.editorial {
+	font-size: clamp(2.35rem, 5.1vw, 5.1rem);
+}
+
+.bg-action:not(:disabled) {
+	color: white;
+}
+
+.home-nav {
+	color: var(--color-paper);
+}
+
+.home-nav[data-scrolled] {
+	background: var(--color-paper);
+	color: var(--color-ink);
+}
+.home-nav[data-scrolled] > div {
+	min-height: 4rem;
+}
+html {
+	scroll-padding-top: 5.5rem;
+}

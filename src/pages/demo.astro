@@ -1,0 +1,35 @@
+---
+import { Dashboard } from '../components/PageHero';
+import { products } from '../data/products';
+import Layout from '../layouts/Layout.astro';
+import { SiteHeader } from '../components/SiteHeader';
+import { SiteFooter } from '../components/SiteFooter';
+import { DemoPageIntro, DemoDetails } from '../components/DemoPageIntro';
+import { DemoContact } from '../components/DemoContact';
+---
+
+<Layout
+	title="Book a Demo | Roommah"
+	description="Book a Roommah walkthrough for your homestay, Airbnb or vacation rental. Enquire by WhatsApp or email."
+>
+	<SiteHeader />
+	<main id="main">
+		<section id="demo" aria-labelledby="demo-title" class="demo-hero grid min-h-[calc(100dvh-4.25rem-1px)] items-center bg-[#eff3fb] md:min-h-[calc(100dvh-5.25rem-1px)]">
+			<div
+				class="wrap grid gap-6 py-6 md:grid-cols-2 md:items-center lg:gap-16"
+			>
+				<div>
+					<DemoPageIntro />
+					<div class="demo-preview mt-8 hidden md:block">
+						<Dashboard panel={products['homestay-management-system'].panel} />
+					</div>
+				</div>
+				<DemoContact />
+			</div>
+		</section>
+		<div class="wrap py-14">
+			<DemoDetails />
+		</div>
+	</main>
+	<SiteFooter />
+</Layout>

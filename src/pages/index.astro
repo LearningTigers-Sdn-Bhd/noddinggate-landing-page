@@ -1,11 +1,47 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { SiteHeader } from '../components/SiteHeader';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { Hero } from '../components/Hero';
+import { ModulesSection } from '../components/ModulesSection';
+import { ModulesIntro } from '../components/ModulesIntro';
+import { HowItWorks } from '../components/HowItWorks';
+import { Setups } from '../components/Setups';
+import { DemoContact } from '../components/DemoContact';
+import { SiteFooter } from '../components/SiteFooter';
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title="Roommah | Homestay, Airbnb & Vacation Rental Software"
+	description="Bookings, channels, check-in, messaging and payments for homestay and Airbnb operators. Book a demo."
+>
+	<SiteHeader home />
+	<main id="main">
+		<Hero />
+		<div class="bg-lilac">
+			<ModulesIntro client:load />
+			<ModulesSection />
+		</div>
+		<HowItWorks />
+		<Setups />
+		<section id="demo" aria-labelledby="demo-title" class="bg-action text-center text-white">
+			<div class="wrap py-16 lg:py-24">
+				<h2 id="demo-title" class="editorial">Book a demo</h2>
+				<p class="mx-auto mt-5 mb-8 max-w-[48ch] text-lg leading-relaxed">
+					Tell us how many units you run and what takes up most of your day.
+					We’ll walk you through Roommah using your setup.
+				</p>
+				<DemoContact banner />
+			</div>
+		</section>
+	</main>
+	<SiteFooter home />
 </Layout>
+
+<script>
+	const header = document.querySelector('.home-nav');
+	function updateHeader() {
+		header?.toggleAttribute('data-scrolled', window.scrollY > 24);
+	}
+	updateHeader();
+	window.addEventListener('scroll', updateHeader, { passive: true });
+</script>
