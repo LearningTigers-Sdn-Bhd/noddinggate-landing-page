@@ -86,7 +86,7 @@ const modules = [
 
 export function ModulesSection() {
 	return (
-		<section id="property-tools" aria-labelledby="tools-title" className="wrap border-b border-ink/15 py-14 lg:py-20">
+		<section id="property-tools" aria-labelledby="tools-title" className="wrap py-14 lg:py-20">
 			<div className="grid grid-cols-[auto_auto_auto] items-end gap-x-3 sm:gap-x-8 lg:grid-cols-[1fr_auto_auto_auto]">
 				<h2 id="tools-title" className="col-span-full mb-5 text-3xl font-medium tracking-tight lg:col-span-1 lg:mb-4 lg:text-4xl">
 					Explore by property

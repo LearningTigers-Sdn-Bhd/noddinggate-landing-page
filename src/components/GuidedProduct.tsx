@@ -1,5 +1,6 @@
 import { guides, type GuideSlug } from '../data/productGuides';
 import type { Product } from '../data/products';
+import { VacationRental } from './VacationRental';
 import { AirbnbManagement } from './AirbnbManagement';
 import { StayPreview } from './StayPreview';
 import { DemoBanner } from './DemoBanner';
@@ -114,16 +115,16 @@ function HomestaySections({ product }: { product: Product }) {
 
 export function GuidedProduct({ product }: { product: Product }) {
 	const { faqs, alsoSee } = product;
+	const portfolio = product.audience === 'Vacation rental';
+	const Sections = portfolio ? VacationRental : product.audience === 'Airbnb' ? AirbnbManagement : HomestaySections;
 	return (
 		<>
-			{product.audience === 'Airbnb'
-				? <AirbnbManagement product={product} />
-				: <HomestaySections product={product} />}
+			<Sections product={product} />
 			<ProductFaq faqs={faqs} editorial />
-			<RelatedPages heading={`More tools for ${product.audience === 'Airbnb' ? 'Airbnb' : 'homestay'} hosts`} alsoSee={alsoSee} editorial />
+			<RelatedPages heading={portfolio ? "More tools for vacation rentals" : `More tools for ${product.audience === 'Airbnb' ? 'Airbnb' : 'homestay'} hosts`} alsoSee={alsoSee} editorial />
 			<DemoBanner
 				topic={product.seoTitle.split('|')[0].trim()}
-				description={product.audience === 'Airbnb'
+				description={portfolio ? 'Tell us how many properties you manage and which part of your team’s day you’d like to explore.' : product.audience === 'Airbnb'
 					? 'Tell us how many listings you manage and what you’d like to see in your demo.'
 					: 'Tell us how many units you manage and which part of a stay you’d like to see.'}
 			/>

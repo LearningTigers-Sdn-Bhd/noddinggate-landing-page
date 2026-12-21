@@ -49,6 +49,16 @@ export type Product = {
 	alsoSee: ProductLink[];
 };
 
+const vacationLinks: ProductLink[] = [
+	{ slug: 'vacation-rental-software', label: 'Vacation rental software' },
+	{ slug: 'vacation-rental-channel-manager', label: 'Channel manager' },
+	{ slug: 'vacation-rental-website-builder', label: 'Direct booking website builder' },
+	{ slug: 'vacation-rental-self-check-in', label: 'Guest self check-in' },
+	{ slug: 'vacation-rental-smart-lock', label: 'Smart lock access' },
+	{ slug: 'vacation-rental-guest-messaging', label: 'Guest messaging' },
+	{ slug: 'vacation-rental-property-management-software', label: 'Property management software' },
+];
+
 const airbnbLinks: ProductLink[] = [
 	{ slug: 'airbnb-management-software', label: 'Management software' },
 	{ slug: 'airbnb-channel-manager', label: 'Channel manager' },
@@ -797,6 +807,7 @@ export const products: Record<ProductSlug, Product> = {
 	'vacation-rental-software': {
 		slug: 'vacation-rental-software',
 		path: '/vacation-rental-software',
+		heroPhoto: '/vacation/coast.webp',
 		audience: 'Vacation rental',
 		family: 'System',
 		seoTitle: 'Vacation Rental Software for Property Managers | Roommah',
@@ -804,7 +815,7 @@ export const products: Record<ProductSlug, Product> = {
 			'Reservations, channels, guest messaging and owner reporting for vacation rental operators. Book a demo.',
 		h1: 'Vacation rental software built for growing portfolios',
 		subhead:
-			'Manage reservations, channels, guest messages and owner reporting across every property, without stitching spreadsheets together.',
+			'Bring reservations, guest messages and owner reports together across every property your team manages.',
 		panel: {
 			title: 'Portfolio today',
 			rows: [
@@ -864,10 +875,10 @@ export const products: Record<ProductSlug, Product> = {
 			},
 		],
 		scenario: {
-			label: 'Example setup: 25-unit operator with several owners',
-			heading: 'Month end without the spreadsheet scramble',
+			label: 'Example portfolio · 25 units · 4 owners',
+			heading: 'Four owners, one portfolio',
 			paragraphs: [
-				'Three team members handle arrivals across 25 units for four owners. The portfolio calendar shows which units need cleaning, which guests have asked a question and which booking still needs a payment checked.',
+				'Three team members coordinate arrivals and cleaning across 25 units. Select an owner to see their properties, today’s tasks and the number of stays this month.',
 				'At month end each owner report is filtered by property, so the team reviews numbers in one place instead of copying rows between spreadsheets. Guest conversations remain linked to their bookings for next month.',
 			],
 		},
@@ -914,24 +925,18 @@ export const products: Record<ProductSlug, Product> = {
 					'Connection options depend on your markets and listings, and the live list is confirmed during your demo. Only channels verified for your account are set up.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'vacation-rental-channel-manager', label: 'Vacation rental channel manager for distribution' },
-			{ slug: 'vacation-rental-website-builder', label: 'Vacation rental website builder for direct bookings' },
-			{ slug: 'vacation-rental-property-management-software', label: 'Property management software for vacation rental companies' },
-			{ slug: 'vacation-rental-guest-messaging', label: 'Guest messaging software for vacation rental teams' },
-			{ slug: 'homestay-management-system', label: 'Homestay management system for single owners' },
-			{ slug: 'airbnb-management-software', label: 'Airbnb management software for multi-listing hosts' },
-		],
+		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-software'),
 	},
 	'vacation-rental-channel-manager': {
 		slug: 'vacation-rental-channel-manager',
 		path: '/vacation-rental-channel-manager',
+		heroPhoto: '/vacation/channels-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Channel manager',
 		seoTitle: 'Vacation Rental Channel Manager | Roommah',
 		metaDescription:
 			'Keep availability, rates and content aligned across the channels you connect for every property. Book a demo.',
-		h1: 'Vacation rental channel manager for every property you distribute',
+		h1: 'Vacation rental channel manager',
 		subhead:
 			'Share one calendar across the channels you connect, apply rates per channel and update many properties in one pass.',
 		panel: {
@@ -1039,18 +1044,12 @@ export const products: Record<ProductSlug, Product> = {
 					'You can rebuild your property and channel setup in Roommah, and the team can walk through the steps during your demo. Plan the switch for a quiet period so calendars are checked before peak dates.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for the whole portfolio' },
-			{ slug: 'vacation-rental-website-builder', label: 'Vacation rental website builder for direct bookings' },
-			{ slug: 'vacation-rental-property-management-software', label: 'Property management software for vacation rental companies' },
-			{ slug: 'vacation-rental-self-check-in', label: 'Self check-in software for vacation rental portfolios' },
-			{ slug: 'homestay-channel-manager', label: 'Homestay channel manager for single owners' },
-			{ slug: 'airbnb-channel-manager', label: 'Airbnb channel manager for Airbnb hosts' },
-		],
+		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-channel-manager'),
 	},
 	'vacation-rental-website-builder': {
 		slug: 'vacation-rental-website-builder',
 		path: '/vacation-rental-website-builder',
+		heroPhoto: '/vacation/website-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Booking',
 		seoTitle: 'Vacation Rental Website Builder | Roommah',
@@ -1164,14 +1163,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Setup time depends on how many properties and photos you are adding, so the team can outline it during your demo. Gather your copy, images and rates first to keep it short.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for the whole portfolio' },
-			{ slug: 'vacation-rental-channel-manager', label: 'Vacation rental channel manager for distribution' },
-			{ slug: 'vacation-rental-guest-messaging', label: 'Guest messaging software for vacation rental teams' },
-			{ slug: 'vacation-rental-self-check-in', label: 'Self check-in software for vacation rental portfolios' },
-			{ slug: 'homestay-booking-engine', label: 'Homestay booking engine for single owners' },
-			{ slug: 'airbnb-direct-booking-website', label: 'Direct booking website for Airbnb hosts' },
-		],
+		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-website-builder'),
 	},
 	'homestay-self-check-in': {
 		slug: 'homestay-self-check-in',
@@ -1402,12 +1394,13 @@ export const products: Record<ProductSlug, Product> = {
 	'vacation-rental-self-check-in': {
 		slug: 'vacation-rental-self-check-in',
 		path: '/vacation-rental-self-check-in',
+		heroPhoto: '/vacation/checkin-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Self check-in',
 		seoTitle: 'Vacation Rental Self Check-In Software | Roommah',
 		metaDescription:
 			'Manage self check-in across every property with guest guides, arrival status and team alerts. Book a demo.',
-		h1: 'Self check-in software for vacation rental portfolios',
+		h1: 'Self check-in for vacation rentals',
 		subhead:
 			'Give every property a digital guest guide and one place to see who has arrived, who is due and which unit needs attention.',
 		panel: {
@@ -1503,12 +1496,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Access can be scoped by role, and the team confirms the roles available during your demo. Decide who needs arrival alerts and who only needs the cleaning list.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for the whole portfolio' },
-			{ slug: 'vacation-rental-smart-lock', label: 'Vacation rental smart lock for portfolio access' },
-			{ slug: 'vacation-rental-property-management-software', label: 'Property management software for vacation rental companies' },
-			{ slug: 'vacation-rental-guest-messaging', label: 'Guest messaging software for vacation rental teams' },
-		],
+		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-self-check-in'),
 	},
 	'homestay-smart-lock': {
 		slug: 'homestay-smart-lock',
@@ -1727,12 +1715,13 @@ export const products: Record<ProductSlug, Product> = {
 	'vacation-rental-smart-lock': {
 		slug: 'vacation-rental-smart-lock',
 		path: '/vacation-rental-smart-lock',
+		heroPhoto: '/vacation/locks-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Smart lock',
 		seoTitle: 'Vacation Rental Smart Lock | Roommah',
 		metaDescription:
 			'Manage smart lock access across vacation rental properties with booking-based codes and audit trails. Book a demo.',
-		h1: 'Vacation rental smart lock integration for your portfolio',
+		h1: 'Smart lock integration for vacation rentals',
 		subhead:
 			'Connect supported locks across your properties so each booking gets the right access window and your team can see who entered what.',
 		panel: {
@@ -1828,12 +1817,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Some lock integrations report access events, but the detail depends on the brand. Confirm what history your chosen locks provide before you rely on it for disputes.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for the whole portfolio' },
-			{ slug: 'vacation-rental-self-check-in', label: 'Self check-in software for vacation rental portfolios' },
-			{ slug: 'vacation-rental-property-management-software', label: 'Property management software for vacation rental companies' },
-			{ slug: 'vacation-rental-channel-manager', label: 'Vacation rental channel manager for distribution' },
-		],
+		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-smart-lock'),
 	},
 	'homestay-whatsapp-booking': {
 		slug: 'homestay-whatsapp-booking',
@@ -2052,12 +2036,13 @@ export const products: Record<ProductSlug, Product> = {
 	'vacation-rental-guest-messaging': {
 		slug: 'vacation-rental-guest-messaging',
 		path: '/vacation-rental-guest-messaging',
+		heroPhoto: '/vacation/messaging-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Messaging',
 		seoTitle: 'Vacation Rental Guest Messaging Software | Roommah',
 		metaDescription:
 			'Bring guest messages from your channels into one shared inbox with saved replies and team access. Book a demo.',
-		h1: 'Vacation rental guest messaging software for busy teams',
+		h1: 'Guest messaging for vacation rentals',
 		subhead: 'Read every guest conversation in one shared inbox, with saved replies and AI drafts where enabled.',
 		panel: {
 			title: 'Shared inbox',
@@ -2152,12 +2137,7 @@ export const products: Record<ProductSlug, Product> = {
 					'Conversations stay attached to the booking and guest record so your team can look back at what was promised. Confirm retention and export options during your demo.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for the whole portfolio' },
-			{ slug: 'vacation-rental-property-management-software', label: 'Property management software for vacation rental companies' },
-			{ slug: 'vacation-rental-self-check-in', label: 'Self check-in software for vacation rental portfolios' },
-			{ slug: 'homestay-whatsapp-booking', label: 'WhatsApp booking for homestays' },
-		],
+		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-guest-messaging'),
 	},
 	'homestay-management-company-software': {
 		slug: 'homestay-management-company-software',
@@ -2376,12 +2356,13 @@ export const products: Record<ProductSlug, Product> = {
 	'vacation-rental-property-management-software': {
 		slug: 'vacation-rental-property-management-software',
 		path: '/vacation-rental-property-management-software',
+		heroPhoto: '/vacation/operations-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Property manager',
 		seoTitle: 'Vacation Rental Property Management Software | Roommah',
 		metaDescription:
 			'Property management software for vacation rental companies with owner portals, team roles and portfolio reporting. Book a demo.',
-		h1: 'Vacation rental property management software for growing teams',
+		h1: 'Vacation rental property management software',
 		subhead:
 			'Run a portfolio for multiple owners with clear team roles, live booking views and owner reporting that does not need a spreadsheet.',
 		panel: {
@@ -2477,12 +2458,7 @@ export const products: Record<ProductSlug, Product> = {
 					'You can set up properties, owners and channel mappings in Roommah, and the team can outline the process during your demo. Plan the move for a quieter period so calendars are checked first.',
 			},
 		],
-		alsoSee: [
-			{ slug: 'vacation-rental-software', label: 'Vacation rental software for the whole portfolio' },
-			{ slug: 'vacation-rental-channel-manager', label: 'Vacation rental channel manager for distribution' },
-			{ slug: 'vacation-rental-guest-messaging', label: 'Guest messaging software for vacation rental teams' },
-			{ slug: 'homestay-management-company-software', label: 'Homestay management company software' },
-		],
+		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-property-management-software'),
 	},
 };
 

@@ -47,6 +47,13 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		<script>
 			import '../scripts/property-menu';
 
+			const header = document.querySelector('.home-nav');
+			if (header) {
+				const updateHeader = () => header.toggleAttribute('data-scrolled', window.scrollY > 24);
+				updateHeader();
+				window.addEventListener('scroll', updateHeader, { passive: true });
+			}
+
 			const dialog = document.querySelector<HTMLDialogElement>('#demo-contact')!;
 			dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
 			dialog.addEventListener('click', event => {

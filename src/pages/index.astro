@@ -27,12 +27,3 @@ import { SiteFooter } from '../components/SiteFooter';
 	</main>
 	<SiteFooter home />
 </Layout>
-
-<script>
-	const header = document.querySelector('.home-nav');
-	function updateHeader() {
-		header?.toggleAttribute('data-scrolled', window.scrollY > 24);
-	}
-	updateHeader();
-	window.addEventListener('scroll', updateHeader, { passive: true });
-</script>

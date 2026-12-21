@@ -1,12 +1,9 @@
 ---
-import { guides } from '../data/productGuides';
 import Layout from '../layouts/Layout.astro';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { GuidedProduct } from '../components/GuidedProduct';
-import { ProductHero, ProductContent } from '../components/ProductContent';
-import { DemoIntro } from '../components/DemoIntro';
-import { DemoContact } from '../components/DemoContact';
+import { ProductHero } from '../components/ProductContent';
 import { faqPageJsonLd, type Product } from '../data/products';
 
 interface Props {
@@ -14,28 +11,14 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const guided = product.audience === 'Airbnb' || product.slug in guides;
+const portfolio = product.audience === 'Vacation rental';
 ---
 
 <Layout title={product.seoTitle} description={product.metaDescription} jsonLd={faqPageJsonLd(product.faqs)}>
-	{guided && <SiteHeader />}
+	<SiteHeader overlay={portfolio} />
 	<main id="main">
 		<ProductHero product={product} />
-		{guided ? (
-			<GuidedProduct product={product} />
-		) : (
-			<>
-				<ProductContent product={product} />
-				<section id="demo" aria-labelledby="demo-title" class="bg-lilac">
-					<div
-						class="mx-auto grid max-w-[1160px] gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:py-20"
-					>
-						<DemoIntro />
-						<DemoContact topic={product.seoTitle.split('|')[0].trim()} />
-					</div>
-				</section>
-			</>
-		)}
+		<GuidedProduct product={product} />
 	</main>
 	<SiteFooter />
 </Layout>

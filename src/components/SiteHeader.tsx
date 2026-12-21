@@ -6,7 +6,7 @@ const properties = productList.filter(product => product.family === 'System');
 const navLink =
 	'inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline';
 
-export function SiteHeader({ home = false, integrated = false, demoHref = '#demo' }: { home?: boolean; integrated?: boolean; demoHref?: string }) {
+export function SiteHeader({ home = false, overlay = home, integrated = false, demoHref = '#demo' }: { home?: boolean; overlay?: boolean; integrated?: boolean; demoHref?: string }) {
 	const base = home ? '' : '/';
 	const links = (
 		<>
@@ -16,7 +16,7 @@ export function SiteHeader({ home = false, integrated = false, demoHref = '#demo
 		</>
 	);
 	return (
-		<header className={home ? "home-nav fixed inset-x-0 top-0 z-30" : integrated ? undefined : "sticky top-0 z-30 bg-paper"}>
+		<header className={overlay ? "home-nav fixed inset-x-0 top-0 z-30" : integrated ? undefined : "sticky top-0 z-30 bg-paper"}>
 			<div className="wrap flex min-h-17 items-center justify-between gap-2 md:min-h-21">
 				<a href="/" aria-label="Roommah home" className="inline-flex min-h-11 items-center rounded-lg max-[390px]:[&>span]:w-24">
 					<Wordmark />
