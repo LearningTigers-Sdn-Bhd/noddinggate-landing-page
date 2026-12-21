@@ -15,6 +15,13 @@ import { SiteFooter } from '../components/SiteFooter';
 <Layout
 	title="Roommah | Homestay, Airbnb & Vacation Rental Software"
 	description="Bookings, channels, check-in, messaging and payments for homestay and Airbnb operators. Book a demo."
+	jsonLd={{
+		'@context': 'https://schema.org',
+		'@type': 'Organization',
+		name: 'Roommah',
+		url: Astro.site!.href,
+		logo: new URL('/apple-touch-icon.png', Astro.site).href,
+	}}
 >
 	<Welcome />
 	<script is:inline>

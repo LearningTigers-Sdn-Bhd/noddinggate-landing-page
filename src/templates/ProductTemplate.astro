@@ -12,9 +12,18 @@ interface Props {
 
 const { product } = Astro.props;
 const portfolio = product.audience === 'Vacation rental';
+const softwareJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareApplication',
+	name: 'Roommah',
+	applicationCategory: 'BusinessApplication',
+	description: product.metaDescription,
+	url: new URL(`/${product.slug}`, Astro.site).href,
+	publisher: { '@type': 'Organization', name: 'Roommah', url: Astro.site!.href },
+};
 ---
 
-<Layout title={product.seoTitle} description={product.metaDescription} jsonLd={faqPageJsonLd(product.faqs)}>
+<Layout title={product.seoTitle} description={product.metaDescription} jsonLd={[faqPageJsonLd(product.faqs), softwareJsonLd]}>
 	<SiteHeader overlay={portfolio} />
 	<main id="main">
 		<ProductHero product={product} />
