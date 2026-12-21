@@ -34,9 +34,11 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 					© {new Date().getFullYear()} Roommah. All rights reserved.
 				</p>
 			</div>
-			<div className="bg-[#143883] mix-blend-multiply [mask-image:linear-gradient(transparent,black_7%)]">
-				<img src="/roommah-marina.webp" alt="" width="2172" height="724" loading="lazy"
-					className="block h-auto min-h-40 w-full object-cover object-[30%_center] mix-blend-screen" />
+			<div data-sketch className="overflow-clip">
+				<div className="bg-[#143883] mix-blend-multiply [mask-image:linear-gradient(transparent,black_7%)]">
+					<img src="/roommah-marina.webp" alt="" width="2172" height="724" loading="lazy"
+						className="block h-auto min-h-40 w-full object-cover object-[30%_center] mix-blend-screen" />
+				</div>
 			</div>
 		</footer>
 	);

@@ -50,7 +50,7 @@ export function ProductHero({ product }: { product: Product }) {
 						<a href="/pricing" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">See pricing</a>
 					</div>
 				</div>
-				<div className="relative min-h-[min(8rem,17dvh)]">
+				<div data-enter="right" className="relative min-h-[min(8rem,17dvh)]">
 					<img src={product.heroPhoto} alt="" width="615" height="1242" fetchPriority="high"
 						className="absolute inset-0 size-full object-cover object-[50%_65%]" />
 				</div>

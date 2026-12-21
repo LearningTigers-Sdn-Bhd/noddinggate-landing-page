@@ -8,7 +8,7 @@ export function PricingContent() {
 	return (
 		<>
 			<section aria-labelledby="pricing-title" className="grid min-h-[calc(100dvh-4.25rem)] grid-rows-[1fr_auto] md:min-h-[calc(100dvh-5.25rem)] md:grid-cols-[48%_52%] md:grid-rows-1">
-				<div className="relative min-h-24 md:min-h-32">
+				<div data-enter="left" className="relative min-h-24 md:min-h-32">
 					<img src="/roommah-blue-hour.webp" width="1920" height="1280" alt="" fetchPriority="high"
 						className="absolute inset-0 size-full object-cover object-[87%_62%]" />
 				</div>

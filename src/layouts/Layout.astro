@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/motion.css';
 import { DemoContact } from '../components/DemoContact';
 
 interface Props {
@@ -48,6 +49,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 		</dialog>
 		<script>
 			import '../scripts/property-menu';
+			import '../scripts/motion';
 
 			const header = document.querySelector('.home-nav');
 			if (header) {

@@ -12,6 +12,10 @@ All 24 routes from `SEO.md` are built: home, `/pricing`, `/demo` and 21 product 
 
 ## Layout and interactions
 
+On the first homepage visit per tab and on homepage reloads, the house mark’s cobalt door swings open onto the courtyard. Pair the mark with a randomly chosen short greeting, avoiding consecutive repeats. Skip the entrance for section links, reduced motion and user input. Keep the page accessible without scripts or storage.
+
+Motion follows the reading order. Airbnb photos enter from the right and pricing from the left. Hero photos settle within 850 ms and stay still. Reveal content on viewport entry using opacity and transforms, staggering groups by up to 195 ms. In-page links jump directly to their targets. The footer sketch rises each time it re-enters the viewport. Section headings and booking rows replay on downward entry, and changing a walkthrough or stay animates its new content. The demo banner responds to mouse movement. Keep content visible without scripts and skip these effects when reduced motion is requested.
+
 All seven links in each group use the same styling and cobalt line icons. Highlight a row only on hover or keyboard focus. Open it on hover or by keyboard. On mobile, the menu button also exposes the section links and pricing.
 
 - **Home** opens with a short promise and three visible choices ordered Homestay owner, Airbnb host, Property manager. Each link describes a different task. Group the interactive booking calendar and property directory on one full-width pale blue background. Follow with a four-step walkthrough showing the same suite in a unit profile, monthly calendar, guest thread and owner report, three selectable host scenarios with photography and a cobalt enquiry banner. Use native radio groups for both selectors and keep example data clearly labelled. Until international pages launch, offer a clearly labelled demo link for that audience.

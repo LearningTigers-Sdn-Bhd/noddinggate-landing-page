@@ -1,4 +1,6 @@
 ---
+import '../styles/welcome.css';
+import { Welcome } from '../components/Welcome';
 import { SiteHeader } from '../components/SiteHeader';
 import Layout from '../layouts/Layout.astro';
 import { Hero } from '../components/Hero';
@@ -14,6 +16,40 @@ import { SiteFooter } from '../components/SiteFooter';
 	title="Roommah | Homestay, Airbnb & Vacation Rental Software"
 	description="Bookings, channels, check-in, messaging and payments for homestay and Airbnb operators. Book a demo."
 >
+	<Welcome />
+	<script is:inline>
+		(() => {
+			if (location.hash || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+			try {
+				const navigation = performance.getEntriesByType('navigation')[0];
+				const previous = sessionStorage.getItem('roommah-welcome');
+				if (navigation?.type !== 'reload' && previous) return;
+
+				const greetings = [
+					'Come on in.',
+					'Make yourself at home.',
+					'Glad you’re here.',
+					'Our door is open.',
+					'So nice to see you.',
+				].filter(message => message !== previous);
+				const greeting = greetings[Math.floor(Math.random() * greetings.length)];
+				document.querySelector('[data-greeting]').textContent = greeting;
+				sessionStorage.setItem('roommah-welcome', greeting);
+			} catch { return; }
+
+			const root = document.documentElement;
+			const controller = new AbortController();
+			const finish = () => {
+				root.removeAttribute('data-welcome');
+				controller.abort();
+			};
+			root.setAttribute('data-welcome', '');
+			for (const event of ['pointerdown', 'keydown', 'scroll', 'pagehide']) {
+				window.addEventListener(event, finish, { passive: true, signal: controller.signal });
+			}
+			window.setTimeout(finish, 1800);
+		})();
+	</script>
 	<SiteHeader home />
 	<main id="main">
 		<Hero />

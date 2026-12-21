@@ -1,0 +1,109 @@
+/* Keep the rendered HTML usable before scripts load and without motion. */
+@keyframes rise-in {
+	from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes arrive {
+	from { transform: var(--photo-start, scale(1.05)); }
+}
+@keyframes sketch-rise {
+	from { translate: 0 48%; opacity: 0; }
+	to { translate: 0 0; opacity: 1; }
+}
+@keyframes preview-in {
+	from { opacity: .25; transform: translateY(8px) scale(.99); }
+}
+@keyframes menu-in {
+	from { opacity: 0; translate: 0 -6px; scale: .985; }
+}
+@keyframes veil {
+	from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	:root { --ease-out: cubic-bezier(.2,.75,.2,1); }
+	.home-nav { transition: background-color .32s, color .32s; }
+
+	/* Establish the photograph first, then headline, supporting line and actions. */
+	main h1 { animation: rise-in .55s var(--ease-out) backwards; }
+	main section:has(h1) p:not(.page-dashboard *) { animation: rise-in .44s var(--ease-out) .06s backwards; }
+	main section:has(h1) :is(.page-actions, div:has(> a.rounded-full), .demo-preview) {
+		animation: rise-in .44s var(--ease-out) .12s backwards;
+	}
+	.home-hero, main section:has(h1) div:has(> img.absolute) { overflow: clip; }
+	.home-hero .page-photo, main section:has(h1) img.absolute {
+		animation: arrive .85s var(--ease-out) backwards;
+	}
+	[data-enter="right"] { --photo-start: translateX(100%); }
+	[data-enter="left"] { --photo-start: translateX(-100%); }
+	[data-sketch][data-visible] > div { animation: sketch-rise .85s var(--ease-out) backwards; }
+
+	/* Native disclosures, selection panels and contact dialog. */
+	header details[open] > div > div { animation: menu-in .17s var(--ease-out); transform-origin: top; }
+	main details[open] > :not(summary), #modules figcaption > :last-child {
+		animation: rise-in .35s var(--ease-out);
+	}
+	[role="radiogroup"] .group:has(input:checked) > :is(div, article, ul)[id],
+	#demo-contact[open] { animation: preview-in .3s var(--ease-out); }
+	#demo-contact[open]::backdrop { animation: veil .28s ease-out; }
+	[role="radiogroup"] label, main summary, main li > a, footer nav a {
+		transition: color .2s, translate .32s var(--ease-out);
+	}
+	:is(a.rounded-full, a.page-btn, #demo a, #modules button, dialog a) {
+		transition: scale .24s, translate .24s, box-shadow .24s, background-color .25s, color .25s;
+	}
+	a span[aria-hidden="true"] { transition: translate .3s var(--ease-out); }
+	:is(a.rounded-full, a.page-btn, #demo a, #modules button, dialog a):active { scale: .97; }
+
+	#demo.bg-action {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+	}
+	#demo.bg-action::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: radial-gradient(closest-side, rgb(133 182 255 / .28), transparent) no-repeat;
+		background-size: 100% 160%;
+		background-position: center;
+		translate: calc(var(--pointer-x, 0) * 100%) calc(var(--pointer-y, 0) * 100%);
+		transition: translate .55s ease-out;
+	}
+
+	.demo-preview .page-dashboard > div > div:has(img) {
+		animation: rise-in .55s var(--ease-out) .32s backwards;
+	}
+	.demo-preview .page-dashboard > div > div:nth-child(3) { animation-delay: .42s; }
+	.demo-preview .page-dashboard > div > div:nth-child(4) { animation-delay: .52s; }
+
+	@supports (interpolate-size: allow-keywords) {
+		main details::details-content {
+			interpolate-size: allow-keywords;
+			height: 0;
+			overflow: clip;
+			transition: height .32s var(--ease-out), content-visibility .32s allow-discrete;
+		}
+		main details[open]::details-content { height: auto; }
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		#property-tools li a svg, header details a svg:first-child {
+			transition: transform .32s var(--ease-out);
+		}
+		header details a:hover svg:first-child {
+			transform: scale(1.12);
+		}
+		#property-tools li a:hover svg {
+			transform: rotate(-8deg) scale(1.12);
+		}
+		:is(a.rounded-full, a.page-btn, #demo a, #modules button, dialog a):hover {
+			translate: 0 -3px;
+			box-shadow: 0 9px 20px -8px rgb(16 27 49 / .35);
+		}
+		a:hover span[aria-hidden="true"] { translate: 3px -2px; }
+		[role="radiogroup"] label:hover, main summary:hover, main li > a:hover, footer nav a:hover {
+			translate: 4px 0;
+		}
+	}
+}

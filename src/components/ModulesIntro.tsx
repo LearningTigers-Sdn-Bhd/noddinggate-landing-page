@@ -58,7 +58,7 @@ function BookingPreview() {
 					<span className="font-semibold">Stay details <span className="ml-1 text-xs font-normal text-[#c1ceeb]">(example)</span></span>
 					<span className="text-[#c1ceeb]">Unit {active.unit}</span>
 				</div>
-				<div className="flex flex-1 flex-col justify-center py-5">
+				<div key={active.unit} className="flex flex-1 flex-col justify-center py-5">
 					<p className="text-2xl font-semibold tracking-tight">{active.guest}</p>
 					<p className="mt-1 text-[#c1ceeb]">
 						{11 + active.start}–{11 + active.start + active.nights} May · {active.nights} nights
