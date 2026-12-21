@@ -1,96 +1,46 @@
-import { PageHero } from './PageHero';
-
-const factors = [
-	{
-		title: 'Unit count',
-		body: 'The number of units and properties you manage is the first thing that shapes a quote.',
-	},
-	{
-		title: 'Modules you need',
-		body: 'Bookings, channel sync, guest messages, check-in, payments or owner reporting, depending on your operation.',
-	},
-	{
-		title: 'Team access',
-		body: 'Whether staff need their own logins and assigned tasks or roles.',
-	},
-	{
-		title: 'Setup needs',
-		body: 'What has to move from your current tools, spreadsheets or chat threads.',
-	},
-];
-
-const nextSteps = [
-	{
-		title: 'Book a demo',
-		body: 'Tell us your unit count and the parts of the day that take the most time.',
-	},
-	{
-		title: 'Walk through your setup',
-		body: 'We look at the modules that fit and confirm what connects for your listings.',
-	},
-	{
-		title: 'Get a written quote',
-		body: 'Pricing follows the walkthrough, with the scope written down before you commit.',
-	},
+const steps = [
+	['Share your setup', 'Tell us how many units you manage, who needs access and which tools you’d like to see.'],
+	['Walk through a booking', 'We’ll follow a stay from enquiry to checkout, check your listing connections and discuss what to bring over from your current tools.'],
+	['Review your quote', 'You’ll get a written quote covering the units, modules, team access and setup we discussed.'],
 ];
 
 export function PricingContent() {
 	return (
 		<>
-			<PageHero
-				design="swiss"
-				demoHref="/demo#demo"
-				label="Pricing"
-				title="Pricing that fits the units you run"
-				subhead="We quote after a walkthrough. Price depends on the size of your operation and the modules you need, so the quote matches your setup."
-				secondary={{ href: '/#modules', text: "See what's inside" }}
-			/>
-
-			<section aria-labelledby="factors-title" className="border-y border-ink/10 bg-white">
-				<div className="mx-auto grid max-w-[1160px] gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12 lg:py-16">
-					<h2
-						id="factors-title"
-						className="font-display text-[clamp(1.8rem,3.2vw,2.4rem)] font-extrabold leading-tight tracking-[-0.02em]"
-					>
-						What changes the price
-					</h2>
-					<div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
-						{factors.map((factor) => (
-							<div key={factor.title} className="border-t border-ink/10 pt-4">
-								<h3 className="font-display text-lg font-extrabold">{factor.title}</h3>
-								<p className="mt-2 max-w-[46ch] text-[15px] leading-relaxed text-ink-muted">
-									{factor.body}
-								</p>
-							</div>
-						))}
+			<section aria-labelledby="pricing-title" className="grid min-h-[calc(100dvh-4.25rem)] grid-rows-[1fr_auto] md:min-h-[calc(100dvh-5.25rem)] md:grid-cols-[48%_52%] md:grid-rows-1">
+				<div className="relative min-h-24 md:min-h-32">
+					<img src="/roommah-blue-hour.webp" width="1920" height="1280" alt="" fetchPriority="high"
+						className="absolute inset-0 size-full object-cover object-[87%_62%]" />
+				</div>
+				<div className="mx-5 self-center [@media(max-height:640px)]:py-3 py-[clamp(1.5rem,5dvh,4rem)] md:ml-[6vw] md:mr-[max(1.25rem,50vw-38rem)]">
+					<p className="mb-4 text-sm font-medium text-action">Roommah pricing</p>
+					<h1 id="pricing-title" className="editorial text-[clamp(2.65rem,11vw,4rem)] md:text-[clamp(3rem,min(6.5vw,11dvh),6.5rem)]">
+						Pricing for the way you host
+					</h1>
+					<p className="mt-5 max-w-[39ch] leading-relaxed text-ink-muted lg:text-xl">
+						Your quote depends on how many units you manage, the tools you use and who needs access. We’ll confirm the price in writing after your walkthrough.
+					</p>
+					<div className="mt-6 flex flex-wrap items-center gap-x-6 max-[360px]:gap-x-3 max-[360px]:text-xs text-sm font-medium">
+						<a href="#demo" className="inline-flex min-h-11 items-center gap-3 rounded-full bg-action px-5 hover:bg-action-deep">Book a demo <span aria-hidden="true">↘</span></a>
+						<a href="#quote" className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">How it works</a>
 					</div>
 				</div>
 			</section>
-
-			<section aria-labelledby="next-title" className="mx-auto max-w-[1160px] px-5 py-14 sm:px-8 lg:py-16">
-				<h2
-					id="next-title"
-					className="font-display text-[clamp(1.8rem,3.2vw,2.4rem)] font-extrabold leading-tight tracking-[-0.02em]"
-				>
-					What happens next
-				</h2>
-				<ol className="mt-8 grid gap-8 md:grid-cols-3">
-					{nextSteps.map((step, index) => (
-						<li key={step.title} className="border-t border-ink/15 pt-4">
-							<span aria-hidden="true" className="font-display text-2xl font-extrabold text-ink-muted">
-								{String(index + 1).padStart(2, '0')}
-							</span>
-							<h3 className="mt-2 font-display text-lg font-extrabold">{step.title}</h3>
-							<p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-ink-muted">{step.body}</p>
-						</li>
-					))}
-				</ol>
-				<a
-					href="/demo"
-					className="mt-8 inline-flex min-h-12 items-center rounded-full bg-action px-6 text-base font-bold text-ink transition-colors hover:bg-action-deep"
-				>
-					Book a demo
-				</a>
+			<section id="quote" aria-labelledby="quote-title" className="bg-lilac">
+				<div className="wrap grid gap-10 py-16 lg:grid-cols-[1fr_1.15fr] lg:gap-24 lg:py-24">
+					<h2 id="quote-title" className="editorial">How we put your quote together</h2>
+					<ol className="divide-y divide-ink/15">
+						{steps.map(([title, body], i) => (
+							<li key={title} className="grid grid-cols-[auto_1fr] gap-6 py-7 first:pt-0 last:pb-0">
+								<span aria-hidden="true" className="editorial text-4xl text-action">0{i + 1}</span>
+								<div>
+									<h3 className="text-2xl font-medium tracking-tight">{title}</h3>
+									<p className="mt-2 max-w-[48ch] leading-relaxed text-ink-muted">{body}</p>
+								</div>
+							</li>
+						))}
+					</ol>
+				</div>
 			</section>
 		</>
 	);

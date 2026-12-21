@@ -7,7 +7,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 	const base = home ? '' : '/';
 	return (
 		<footer className="border-t border-ink/10 bg-paper">
-			<div className="wrap grid grid-cols-2 gap-x-5 gap-y-8 pt-12 sm:pt-16 md:grid-cols-[2fr_1fr_1fr_auto]">
+			<div className="wrap grid grid-cols-2 gap-x-5 gap-y-8 pt-12 sm:pt-16 md:grid-cols-[2fr_1fr_1fr]">
 				<div className="col-span-full md:col-span-1">
 					<a className="inline-flex min-h-11 items-center" href="/" aria-label="Roommah home">
 						<Wordmark />
@@ -28,11 +28,13 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 					<a href={`${base}#how-it-works`} className={footerLink}>How it works</a>
 					<a href="/pricing" className={footerLink}>Pricing</a>
 				</nav>
-				<a href="/demo" className="col-span-full inline-flex min-h-11 items-center gap-3 md:col-span-1 self-start justify-self-start rounded-full bg-action px-5 text-sm font-medium hover:bg-action-deep">
-					Book a demo <span aria-hidden="true">↗</span>
-				</a>
 			</div>
-			<div className="mt-6 bg-[#143883] mix-blend-multiply [mask-image:linear-gradient(transparent,black_7%)]">
+			<div className="wrap pt-6">
+				<p className="border-t border-ink/15 py-5 text-center text-sm text-ink-muted">
+					© {new Date().getFullYear()} Roommah. All rights reserved.
+				</p>
+			</div>
+			<div className="bg-[#143883] mix-blend-multiply [mask-image:linear-gradient(transparent,black_7%)]">
 				<img src="/roommah-marina.webp" alt="" width="2172" height="724" loading="lazy"
 					className="block h-auto min-h-40 w-full object-cover object-[30%_center] mix-blend-screen" />
 			</div>

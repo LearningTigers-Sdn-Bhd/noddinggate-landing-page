@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { SiteFooter } from '../components/SiteFooter';
+import { SiteHeader } from '../components/SiteHeader';
+import { DemoBanner } from '../components/DemoBanner';
 import { PricingContent } from '../components/PricingContent';
 ---
 
@@ -8,8 +10,10 @@ import { PricingContent } from '../components/PricingContent';
 	title="Pricing | Roommah"
 	description="See what shapes a Roommah quote: unit count, modules and team access. Book a demo to get pricing for your setup."
 >
+	<SiteHeader />
 	<main id="main">
 		<PricingContent />
+		<DemoBanner topic="Roommah pricing" description="Get in touch by WhatsApp or email to arrange a walkthrough and request a written quote." />
 	</main>
 	<SiteFooter />
 </Layout>
