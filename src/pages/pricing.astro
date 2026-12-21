@@ -4,15 +4,20 @@ import { SiteFooter } from '../components/SiteFooter';
 import { SiteHeader } from '../components/SiteHeader';
 import { DemoBanner } from '../components/DemoBanner';
 import { PricingContent } from '../components/PricingContent';
+import { ProductFaq } from '../components/ProductSections';
+import { pricingFaqs } from '../data/faqs';
+import { faqPageJsonLd } from '../data/products';
 ---
 
 <Layout
 	title="Pricing | Roommah"
 	description="See what shapes a Roommah quote: unit count, modules and team access. Book a demo to get pricing for your setup."
+	jsonLd={faqPageJsonLd(pricingFaqs)}
 >
 	<SiteHeader />
 	<main id="main">
 		<PricingContent />
+		<ProductFaq faqs={pricingFaqs} editorial />
 		<DemoBanner topic="Roommah pricing" description="Get in touch by WhatsApp or email to arrange a walkthrough and request a written quote." />
 	</main>
 	<SiteFooter />

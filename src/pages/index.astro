@@ -10,18 +10,22 @@ import { HowItWorks } from '../components/HowItWorks';
 import { Setups } from '../components/Setups';
 import { DemoBanner } from '../components/DemoBanner';
 import { SiteFooter } from '../components/SiteFooter';
+import { ProductFaq } from '../components/ProductSections';
+import { homeFaqs } from '../data/faqs';
+import { faqPageJsonLd } from '../data/products';
 ---
 
 <Layout
 	title="Roommah | Homestay, Airbnb & Vacation Rental Software"
 	description="Bookings, channels, check-in, messaging and payments for homestay and Airbnb operators. Book a demo."
-	jsonLd={{
+	jsonLd={[faqPageJsonLd(homeFaqs), {
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
 		name: 'Roommah',
 		url: Astro.site!.href,
 		logo: new URL('/apple-touch-icon.png', Astro.site).href,
-	}}
+		description: homeFaqs[0].answer,
+	}]}
 >
 	<Welcome />
 	<script is:inline>
@@ -66,6 +70,7 @@ import { SiteFooter } from '../components/SiteFooter';
 		</div>
 		<HowItWorks />
 		<Setups />
+		<ProductFaq faqs={homeFaqs} editorial />
 		<DemoBanner description="Tell us how many units you run and what takes up most of your day. We’ll walk you through Roommah using your setup." />
 	</main>
 	<SiteFooter home />
