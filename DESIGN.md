@@ -2,6 +2,8 @@
 
 A host between arrivals should be able to recognise their situation, see the relevant screen and find the demo button with one thumb. Write to “you” about “your place”. Lead with a task, such as “Who’s arriving tonight?” Explain industry terms on first use.
 
+The Solutions menu lists published pages in three columns for Homestay, Airbnb and Vacation rental. On smaller screens these groups expand inside the main menu.
+
 ## Identity
 
 Follow roommah-go’s public Welcome page. Use its wordmark, cinematic courtyard hero, and apartment and terrace photography. Pair self-hosted Geist with Iowan Old Style or Georgia for editorial headings. Use cream #FAF6EE, navy #101B31, cobalt #2549D8 and pale blue #EAF0FF. Use a 1216px home content width and 12px cards.
@@ -10,7 +12,7 @@ All 24 routes from `SEO.md` are built: home, `/pricing`, `/demo` and 21 product 
 
 ## Layout and interactions
 
-The Property menu links to each audience’s system page. Open it on hover or by keyboard. On mobile, the menu button also exposes the section links and pricing.
+All seven links in each group use the same styling and cobalt line icons. Highlight a row only on hover or keyboard focus. Open it on hover or by keyboard. On mobile, the menu button also exposes the section links and pricing.
 
 - **Home** opens with a short promise and three visible choices ordered Homestay owner, Airbnb host, Property manager. Each link describes a different task. Group the interactive booking calendar and property directory on one full-width pale blue background. Follow with a four-step walkthrough showing the same suite in a unit profile, monthly calendar, guest thread and owner report, three selectable host scenarios with photography and a cobalt enquiry banner. Use native radio groups for both selectors and keep example data clearly labelled. Until international pages launch, offer a clearly labelled demo link for that audience.
 - **Homestay** pages use a unique panoramic photograph for each workflow below the headline and actions. **Airbnb** pages use a full-height Swiss split hero with individual photos flush to the right edge, header and bottom. Each walkthrough illustrates one hosting workflow across four views. Use property details, hospitality tasks and guest experiences instead of repeated phone portraits. Feature previews, selectable guest conversations and a side-by-side comparison precede the shared closing sections. Each links to the six other Airbnb tools. Pricing retains its Swiss layout with terrace photography. All seven homestay pages pair four steps with interactive phone previews tailored to the product, followed by features, a host scenario and a comparison table. Use dedicated WebP assets from `public/homestay/` for each feature, walkthrough and unit thumbnail. Use the shared FAQ and related links sections. Link “More tools for homestay hosts” to the other six homestay pages only, with the shared demo banner below.

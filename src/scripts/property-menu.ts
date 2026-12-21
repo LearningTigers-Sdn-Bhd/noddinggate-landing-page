@@ -3,17 +3,22 @@ for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-property
 	let hovering = false;
 
 	menu.addEventListener('pointerenter', event => {
-		if (event.pointerType !== 'mouse' || !matchMedia('(min-width: 48rem)').matches) return;
+		if (event.pointerType !== 'mouse' || menu.dataset.propertyMenu !== 'desktop') return;
 		hovering = !menu.open;
 		menu.open = true;
 	});
 	menu.addEventListener('pointerleave', event => {
 		if (event.pointerType !== 'mouse') return;
+		if (!menu.matches(':focus-within') || (hovering && document.activeElement === trigger)) {
+			menu.open = false;
+		}
 		hovering = false;
-		if (!menu.matches(':focus-within')) menu.open = false;
 	});
 	trigger.addEventListener('click', event => {
 		if (hovering && event.detail > 0) event.preventDefault();
+		hovering = false;
+	});
+	menu.addEventListener('keydown', () => {
 		hovering = false;
 	});
 	document.addEventListener('keydown', event => {
