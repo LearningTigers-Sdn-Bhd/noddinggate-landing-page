@@ -3,12 +3,12 @@ import type { Faq } from './products';
 // Keep answers within the claims allowed by DECISIONS.md: no prices, free offers or named channels.
 export const homeFaqs: Faq[] = [
 	{
-		question: 'What is Roommah?',
-		answer: 'Roommah is software for homestay, Airbnb and vacation rental operators. It keeps bookings, guest messages, check-in and payments in one place.',
+		question: 'What is NoddingGate?',
+		answer: 'NoddingGate is software for homestay, Airbnb and vacation rental operators. It keeps bookings, guest messages, check-in and payments in one place.',
 	},
 	{
-		question: 'Who is Roommah for?',
-		answer: 'Roommah is for independent hosts and whole-unit rental teams: homestay owners, Airbnb hosts and property managers running units for several owners.',
+		question: 'Who is NoddingGate for?',
+		answer: 'NoddingGate is for independent hosts and whole-unit rental teams: homestay owners, Airbnb hosts and property managers running units for several owners.',
 	},
 	{
 		question: 'Can I run it from my phone?',
@@ -20,14 +20,14 @@ export const homeFaqs: Faq[] = [
 	},
 	{
 		question: 'How do I get started?',
-		answer: 'Book a demo by WhatsApp or email. Tell us how many units you run, and we will walk you through Roommah using your setup.',
+		answer: 'Book a demo by WhatsApp or email. Tell us how many units you run, and we will walk you through NoddingGate using your setup.',
 	},
 ];
 
 export const pricingFaqs: Faq[] = [
 	{
-		question: 'How much does Roommah cost?',
-		answer: 'Roommah is priced by quote. The price depends on how many units you manage, the tools you use and who needs access, and is confirmed in writing after your walkthrough.',
+		question: 'How much does NoddingGate cost?',
+		answer: 'NoddingGate is priced by quote. The price depends on how many units you manage, the tools you use and who needs access, and is confirmed in writing after your walkthrough.',
 	},
 	{
 		question: 'What does the quote cover?',

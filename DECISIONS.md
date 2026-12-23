@@ -14,7 +14,7 @@ All seven items remain open. Record the decision, reviewer, evidence link and re
 
 ## Release dependencies
 
-Use dedicated Roommah hosting, domain email, theme, analytics, tag manager, pixels, chat, Search Console, images and structured data. Check quote and invoice branding and confirm the correct legal entity in the footer. Confirm demo delivery, consent text and production domain before launch.
+Use dedicated NoddingGate hosting, domain email, theme, analytics, tag manager, pixels, chat, Search Console, images and structured data. Check quote and invoice branding and confirm the correct legal entity in the footer. Confirm demo delivery, consent text and production domain before launch.
 
 ## Outside the 24 routes
 

@@ -38,7 +38,7 @@ export function Setups() {
 	return (
 		<section id="setups" aria-labelledby="setups-title" className="bg-white py-14 lg:py-24">
 			<div className="wrap">
-				<h2 id="setups-title" className="editorial">Three ways hosts use Roommah</h2>
+				<h2 id="setups-title" className="editorial">Three ways hosts use NoddingGate</h2>
 				<div role="radiogroup" aria-label="Host type" className="mt-8 grid grid-cols-3 md:grid-cols-[auto_auto_auto_1fr] md:gap-x-10">
 					{setups.map((setup, index) => (
 						<div className="group contents" key={setup.id}>
@@ -47,7 +47,7 @@ export function Setups() {
 								{setup.audience}
 							</label>
 							<article id={setup.id} className="col-span-full row-start-2 hidden items-center gap-7 border-t border-ink/15 pt-8 group-has-checked:grid md:grid-cols-2 md:gap-12 lg:gap-20 lg:pt-12">
-								<img src={'/roommah-' + setup.photo + '.webp'} alt="" width="1448" height="1086" loading="lazy"
+								<img src={'/noddinggate-' + setup.photo + '.webp'} alt="" width="1448" height="1086" loading="lazy"
 									className="aspect-video w-full object-cover md:aspect-auto md:h-0 md:min-h-full lg:min-h-[28rem]" />
 								<div className="max-w-[55ch]">
 									<p className="editorial text-5xl text-action lg:text-7xl">{setup.count}</p>

@@ -36,7 +36,7 @@ const caption = 'mt-1 text-sm text-ink-muted';
 function UnitProfile() {
 	return (
 		<>
-			<img alt="" src="/roommah-terrace.webp" width="940" height="1410" loading="lazy"
+			<img alt="" src="/noddinggate-terrace.webp" width="940" height="1410" loading="lazy"
 				className="mb-5 h-40 w-full rounded-lg object-cover object-[50%_57%] lg:h-44" />
 			<h3 className={heading}>Terrace suite</h3>
 			<p className={caption}>Unit A · 2 guests</p>
@@ -93,7 +93,7 @@ function ArrivalThread() {
 	return (
 		<>
 			<div className="flex items-center gap-3 border-b border-ink/10 pb-5">
-				<img src="/roommah-terrace.webp" width="48" height="48" loading="lazy" alt="" className="size-12 rounded-lg object-cover" />
+				<img src="/noddinggate-terrace.webp" width="48" height="48" loading="lazy" alt="" className="size-12 rounded-lg object-cover" />
 				<div>
 					<h3 className="text-lg font-semibold tracking-tight">Terrace suite</h3>
 					<p className="text-xs text-ink-muted">12–15 May · 2 guests</p>
@@ -160,7 +160,7 @@ export function HowItWorks() {
 						<div id={'step-' + index} className="col-span-full row-start-4 hidden md:col-span-1 place-items-center rounded-2xl bg-[#dce6fa] p-3 group-has-checked:grid sm:p-6 md:col-start-2 md:row-start-1 md:row-end-5 md:mt-0 lg:min-h-[34rem] lg:p-10">
 							<div className="w-full max-w-[29rem] overflow-hidden rounded-xl bg-white text-sm leading-relaxed shadow-[0_16px_36px_-18px_#203b7755] ring-1 ring-ink/5">
 								<div className="flex items-center justify-between border-b border-ink/10 px-4 py-4 sm:px-6">
-									<div className="text-action [&>span]:w-24"><Wordmark /></div>
+									<div className="[&>span]:w-28"><Wordmark /></div>
 									<span className="text-xs text-ink-muted">Example view</span>
 								</div>
 								<div className="min-h-[24.25rem] p-4 sm:min-h-[25.25rem] sm:p-6">

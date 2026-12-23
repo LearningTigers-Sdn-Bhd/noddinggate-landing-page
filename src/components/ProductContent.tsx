@@ -79,7 +79,7 @@ export function ProductHero({ product }: { product: Product }) {
 				</div>
 			</div>
 			<div className="relative min-h-48 md:min-h-[min(8rem,15svh)]">
-				<img src={product.heroPhoto ?? '/roommah-courtyard.webp'} alt="" width="1242" height="615" fetchPriority="high"
+				<img src={product.heroPhoto ?? '/noddinggate-courtyard.webp'} alt="" width="1242" height="615" fetchPriority="high"
 					className="absolute inset-0 size-full object-cover"
 					style={{ objectPosition: product.family === 'Smart lock' ? '68% 50%' : product.family === 'Messaging' ? '50% 78%' : 'center' }} />
 			</div>

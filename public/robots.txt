@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://roommah.com/sitemap.xml
+Sitemap: https://noddinggate.com/sitemap.xml

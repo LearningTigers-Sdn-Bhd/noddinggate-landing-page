@@ -34,7 +34,7 @@ function Workspace({ index }: { index: number }) {
 	return (
 		<div className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-xl shadow-ink/5">
 			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-4 py-5 sm:px-8">
-				<span className="[&>span]:w-24"><Wordmark /></span>
+				<span className="[&>span]:w-28"><Wordmark /></span>
 				<p className="text-sm text-ink-muted">{['14–20 Sep', '3 conversations', 'Saved replies', 'September'][index]}</p>
 			</div>
 			<div className="grid items-center gap-3 px-4 py-4 text-xs text-ink-muted sm:grid-cols-[30%_1fr] sm:px-8">
@@ -227,9 +227,9 @@ export function AirbnbManagement({ product }: { product: Product }) {
 			<section aria-labelledby="comparison-title" className="wrap py-12 md:py-16 lg:py-24">
 				<h2 id="comparison-title" className="editorial mb-7 md:mb-10 max-w-3xl">{comparison.heading}</h2>
 				<div className="grid gap-6 md:grid-cols-2">
-					{(['without', 'withRoommah'] as const).map(key => (
+					{(['without', 'withNoddingGate'] as const).map(key => (
 						<div key={key} className={`p-6 lg:p-9 ${key === 'without' ? 'bg-white' : 'bg-lilac'}`}>
-							<h3 className="mb-5 text-2xl font-medium tracking-tight">{key === 'without' ? 'Without Roommah' : 'With Roommah'}</h3>
+							<h3 className="mb-5 text-2xl font-medium tracking-tight">{key === 'without' ? 'Without NoddingGate' : 'With NoddingGate'}</h3>
 							<dl>
 								{comparison.rows.map(row => (
 									<div key={row.topic} className="grid gap-1 border-t border-ink/15 py-4 last:pb-0 lg:grid-cols-[6rem_1fr]">

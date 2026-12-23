@@ -5,7 +5,7 @@ import { productList } from '../data/products';
 export const GET: APIRoute = ({ site }) => {
 	const link = (title: string, path: string, note: string) => `- [${title}](${new URL(path, site).href}): ${note}`;
 	const text = [
-		'# Roommah',
+		'# NoddingGate',
 		`> ${homeFaqs[0].answer}`,
 		'## Main pages',
 		[

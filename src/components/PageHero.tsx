@@ -57,7 +57,7 @@ export function PageHero(props: HeroProps) {
 					</div>
 				</div>
 				{props.design === 'product' ? <Dashboard panel={props.panel} /> : (
-					<img className="page-photo" src={design === 'swiss' ? '/roommah-terrace.webp' : '/roommah-courtyard.webp'}
+					<img className="page-photo" src={design === 'swiss' ? '/noddinggate-terrace.webp' : '/noddinggate-courtyard.webp'}
 						width={design === 'swiss' ? 940 : 1920} height={design === 'swiss' ? 1410 : 1280}
 						alt="" fetchPriority="high" />
 				)}

@@ -126,9 +126,9 @@ export function VacationRental({ product }: { product: Product }) {
 						<div key={row.topic} className="border-t border-ink/20 py-5">
 							<h3 className="mb-3 text-xl font-medium tracking-tight">{row.topic}</h3>
 							<div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:gap-6">
-								<p className="text-ink-muted"><span className="sr-only">Before Roommah. </span>{row.without}</p>
+								<p className="text-ink-muted"><span className="sr-only">Before NoddingGate. </span>{row.without}</p>
 								<span className="hidden text-action sm:block" aria-hidden="true">→</span>
-								<p className="font-medium text-action"><span className="sr-only">With Roommah. </span>{row.withRoommah}</p>
+								<p className="font-medium text-action"><span className="sr-only">With NoddingGate. </span>{row.withNoddingGate}</p>
 							</div>
 						</div>
 					))}

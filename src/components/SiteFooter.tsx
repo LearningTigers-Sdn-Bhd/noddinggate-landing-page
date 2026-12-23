@@ -9,7 +9,7 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 		<footer className="border-t border-ink/10 bg-paper">
 			<div className="wrap grid grid-cols-2 gap-x-5 gap-y-8 pt-12 sm:pt-16 md:grid-cols-[2fr_1fr_1fr]">
 				<div className="col-span-full md:col-span-1">
-					<a className="inline-flex min-h-11 items-center" href="/" aria-label="Roommah home">
+					<a className="inline-flex min-h-11 items-center" href="/" aria-label="NoddingGate home">
 						<Wordmark />
 					</a>
 					<p className="mt-2 max-w-[33ch] leading-relaxed text-ink-muted">
@@ -31,12 +31,12 @@ export function SiteFooter({ home = false }: { home?: boolean }) {
 			</div>
 			<div className="wrap pt-6">
 				<p className="border-t border-ink/15 py-5 text-center text-sm text-ink-muted">
-					© {new Date().getFullYear()} Roommah. All rights reserved.
+					© {new Date().getFullYear()} NoddingGate. All rights reserved.
 				</p>
 			</div>
 			<div data-sketch className="overflow-clip">
 				<div className="bg-[#143883] mix-blend-multiply [mask-image:linear-gradient(transparent,black_7%)]">
-					<img src="/roommah-marina.webp" alt="" width="2172" height="724" loading="lazy"
+					<img src="/noddinggate-marina.webp" alt="" width="2172" height="724" loading="lazy"
 						className="block h-auto min-h-40 w-full object-cover object-[30%_center] mix-blend-screen" />
 				</div>
 			</div>

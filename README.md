@@ -1,4 +1,4 @@
-# Roommah landing page
+# NoddingGate landing page
 
 ![Astro 7](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-20232A?logo=react)
@@ -7,7 +7,7 @@
 ![Bun](https://img.shields.io/badge/Bun-F9F1E1?logo=bun&logoColor=111111)
 ![Static HTML](https://img.shields.io/badge/Output-static_HTML-2549D8)
 
-Roommah’s public website helps homestay owners, Airbnb hosts and vacation rental teams explore property management software and request a walkthrough. This repository contains the marketing site. Its calendars, conversations and reports use sample data.
+NoddingGate’s public website helps homestay owners, Airbnb hosts and vacation rental teams explore property management software and request a walkthrough. This repository contains the marketing site. Its calendars, conversations and reports use sample data.
 
 [Quick start](#quick-start) · [Site map](#site-map) · [Demo enquiries](#demo-enquiries) · [Development](#development) · [Deployment](#deployment)
 
@@ -16,8 +16,8 @@ Roommah’s public website helps homestay owners, Airbnb hosts and vacation rent
 Install [Node.js](https://nodejs.org/) **22.23.4 or newer** and [Bun](https://bun.sh/). The Node requirement is declared in [package.json](package.json).
 
 ```sh
-git clone https://github.com/LearningTigers-Sdn-Bhd/rommah-landing-page.git
-cd rommah-landing-page
+git clone <repository-url> noddinggate-landing-page
+cd noddinggate-landing-page
 bun install --frozen-lockfile
 bun run dev --background
 ```
@@ -107,7 +107,7 @@ For Git deployments, connect the repository in Workers Builds and use these sett
 
 | Setting | Value |
 | --- | --- |
-| Worker name | `roommah-landing-page` (must match `wrangler.jsonc`) |
+| Worker name | `noddinggate-landing-page` (must match `wrangler.jsonc`) |
 | Production branch | `main` |
 | Root directory | Repository root |
 | Build command | `bun run build` |
@@ -115,7 +115,7 @@ For Git deployments, connect the repository in Workers Builds and use these sett
 
 Add `PUBLIC_DEMO_WHATSAPP` or `PUBLIC_DEMO_EMAIL` to the **build variables** when available. Rebuild and deploy after changes. Runtime variables cannot change the generated contact links. See [Demo enquiries](#demo-enquiries).
 
-Check the Worker preview URL before attaching `roommah.com` as a custom domain in Cloudflare. The repository does not change DNS or bind production routes.
+Check the Worker preview URL before attaching `noddinggate.com` as a custom domain in Cloudflare. The repository does not change DNS or bind production routes.
 
 ### Other static hosts
 
@@ -126,7 +126,7 @@ Use the repository root as the working directory.
 | Install | `bun install --frozen-lockfile` |
 | Build | `bun run build` |
 | Publish directory | `dist/` |
-| Canonical origin | `https://roommah.com` in [astro.config.mjs](astro.config.mjs) |
+| Canonical origin | `https://noddinggate.com` in [astro.config.mjs](astro.config.mjs) |
 
 Before publishing, run a production build and preview it locally. Check the following items.
 
@@ -136,4 +136,4 @@ Before publishing, run a production build and preview it locally. Check the foll
 - Confirm the public enquiry destinations and review the generated message drafts.
 - Confirm product availability, pricing language and business contact details before launch.
 
-![Roommah waterfront illustration](public/roommah-marina.webp)
+![NoddingGate waterfront illustration](public/noddinggate-marina.webp)

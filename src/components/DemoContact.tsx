@@ -19,8 +19,8 @@ function ContactIcon({ channel }: { channel: 'whatsapp' | 'email' }) {
 	);
 }
 
-export function DemoContact({ topic = 'Roommah', banner = false }: { topic?: string; banner?: boolean }) {
-	const body = encodeURIComponent(`Hi Roommah! I'm interested in ${topic}. Could we arrange a demo?`);
+export function DemoContact({ topic = 'NoddingGate', banner = false }: { topic?: string; banner?: boolean }) {
+	const body = encodeURIComponent(`Hi NoddingGate! I'm interested in ${topic}. Could we arrange a demo?`);
 	const channels = [
 		{ channel: 'whatsapp', label: 'WhatsApp us', href: phone && /^[1-9]\d{6,14}$/.test(phone) ? `https://wa.me/${phone}?text=${body}` : null },
 		{ channel: 'email', label: 'Email us', href: email && /^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(email) ? `mailto:${email}?subject=${encodeURIComponent('Demo enquiry — ' + topic)}&body=${body}` : null },

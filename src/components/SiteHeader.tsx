@@ -92,7 +92,7 @@ export function SiteHeader({ home = false, overlay = home, integrated = false, d
 	return (
 		<header className={overlay ? "home-nav fixed inset-x-0 top-0 z-30" : integrated ? undefined : "sticky top-0 z-30 bg-paper"}>
 			<div className="wrap relative flex min-h-17 items-center justify-between gap-2 md:min-h-21">
-				<a href="/" aria-label="Roommah home" className="inline-flex min-h-11 items-center rounded-lg max-[390px]:[&>span]:w-24">
+				<a href="/" aria-label="NoddingGate home" className="inline-flex min-h-11 items-center rounded-lg max-[390px]:[&>span]:w-26">
 					<Wordmark />
 				</a>
 				<nav aria-label="Main" className="order-last flex items-center gap-4 lg:order-none xl:gap-7">

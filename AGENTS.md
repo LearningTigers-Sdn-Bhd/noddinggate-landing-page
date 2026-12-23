@@ -1,6 +1,6 @@
-# Working on Roommah.com
+# Working on NoddingGate.com
 
-This Astro site helps independent hosts and rental teams choose software and book a demo. Keep public copy, UI and infrastructure specific to Roommah. Use Bun and commit bun.lock with dependency changes. Keep the site static by default, with browser scripts only for interactions that need them.
+This Astro site helps independent hosts and rental teams choose software and book a demo. Keep public copy, UI and infrastructure specific to NoddingGate. Use Bun and commit bun.lock with dependency changes. Keep the site static by default, with browser scripts only for interactions that need them.
 
 ## React landing pages
 

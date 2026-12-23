@@ -1,4 +1,4 @@
-# Roommah design direction
+# NoddingGate design direction
 
 A host between arrivals should be able to recognise their situation, see the relevant screen and find the demo button with one thumb. Write to “you” about “your place”. Lead with a task, such as “Who’s arriving tonight?” Explain industry terms on first use.
 
@@ -6,13 +6,13 @@ The Solutions menu lists published pages in three columns for Homestay, Airbnb a
 
 ## Identity
 
-Follow roommah-go’s public Welcome page. Use its wordmark, cinematic courtyard hero, and apartment and terrace photography. Pair self-hosted Geist with Iowan Old Style or Georgia for editorial headings. Use cream #FAF6EE, navy #101B31, cobalt #2549D8 and pale blue #EAF0FF. Use a 1216px home content width and 12px cards.
+Follow the NoddingGate app’s public Welcome page. Use the supplied NoddingGate logos: `noddinggate-logo-on-light.png` on light backgrounds, `noddinggate-logo-on-dark.png` on dark ones, and the double-d gate icon as the favicon. Follow its cinematic courtyard hero, and apartment and terrace photography. Pair self-hosted Geist with Iowan Old Style or Georgia for editorial headings. Use cream #FAF6EE, navy #101B31, cobalt #2549D8 and pale blue #EAF0FF. Use a 1216px home content width and 12px cards.
 
 All 24 routes from `SEO.md` are built: home, `/pricing`, `/demo` and 21 product pages across Waves 1 to 3, linked from the home module list and reciprocal Also see links. Product pages use an illustrative "Today" style panel marked as an illustrative view in place of screenshots. Wave 3 capability wording stays provisional until confirmed against `DECISIONS.md`.
 
 ## Layout and interactions
 
-On the first homepage visit per tab and on homepage reloads, the house mark’s cobalt door swings open onto the courtyard. Pair the mark with a randomly chosen short greeting, avoiding consecutive repeats. Skip the entrance for section links, reduced motion and user input. Keep the page accessible without scripts or storage.
+On the first homepage visit per tab and on homepage reloads, the NoddingGate mark appears with the courtyard showing through its arch, then the view expands. Pair the mark with a randomly chosen short greeting, avoiding consecutive repeats. Skip the entrance for section links, reduced motion and user input. Keep the page accessible without scripts or storage.
 
 Motion follows the reading order. Airbnb photos enter from the right and pricing from the left. Hero photos settle within 850 ms and stay still. Reveal content on viewport entry using opacity and transforms, staggering groups by up to 195 ms. In-page links jump directly to their targets. The footer sketch rises each time it re-enters the viewport. Other reveals play once; content already on screen at load is not re-animated, and changing a walkthrough or stay animates its new content. The demo banner responds to mouse movement. Keep content visible without scripts and skip these effects when reduced motion is requested.
 
@@ -26,7 +26,7 @@ All seven links in each group use the same styling and cobalt line icons. Highli
 - **Conversion** uses “Book a demo” as the filled action and “See pricing” as the outline. Standalone headers stay sticky without separators. The homepage keeps its height when the colour changes on scroll. The header scrolls to #demo, using /demo#demo from pricing. Other demo links open a contact dialog with page-specific WhatsApp and email drafts. Keep /demo as the standalone fallback.
 - **Responsive** starts with one column and 20px gutters. Try two columns at 768px and three at 1024px when content fits. Keep reading order intact. Avoid swipe-only cards and horizontal overflow. Use stable viewport heights for phone heroes so browser controls do not shift the page. Below 768px, show the four homepage and homestay steps in a two-column grid with the selected description and preview underneath. Put demo contact options before the illustrative dashboard. Keep touch targets at least 44px high and shorten mobile section reveals by 20%.
 
-The shared footer groups Property and Explore links above a full-width ink-blue waterfront engraving of contemporary villas and apartments in `public/roommah-marina.webp`. The original coastal SVG and footer are archived in `drafts/footer-coastal/`.
+The shared footer groups Property and Explore links above a full-width ink-blue waterfront engraving of contemporary villas and apartments in `public/noddinggate-marina.webp`. The original coastal SVG and footer are archived in `drafts/footer-coastal/`.
 
 ## Review
 

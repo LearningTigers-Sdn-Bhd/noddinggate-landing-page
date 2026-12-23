@@ -1,6 +1,6 @@
 # Search strategy and route register
 
-Source snapshot from Keyword map.csv and the Roommah outlines, 18 December 2026. The 24 routes comprise seven product families across three audiences, home and two shared conversion pages. Status describes editorial preparation only. Monthly searches are unknown for every row.
+Source snapshot from Keyword map.csv and the NoddingGate outlines, 18 December 2026. The 24 routes comprise seven product families across three audiences, home and two shared conversion pages. Status describes editorial preparation only. Monthly searches are unknown for every row.
 
 | Audience | Search language | Example to develop |
 | --- | --- | --- |
@@ -26,9 +26,9 @@ Home routes all three audiences. Keep international pages free of Malaysian tax 
 ## Publication checks
 
 - Use the exact flat paths below. Product titles start with the primary phrase and stay under 60 characters. Keep descriptions under 155 characters with one benefit and one action. Home uses a brand-led title. Revise draft headings and descriptions that miss these rules.
-- Give every live page its own absolute canonical on the confirmed Roommah domain. Use Roommah organisation details for SoftwareApplication markup. Validate rendered structured data against visible facts.
+- Give every live page its own absolute canonical on the confirmed NoddingGate domain. Use NoddingGate organisation details for SoftwareApplication markup. Validate rendered structured data against visible facts.
 - Link every live wave from the home cards, module grid or conversion actions. Link guides and tools back to the relevant product using its primary phrase. Check for orphan pages and broken links.
-- Publish one XML sitemap of indexable URLs in Roommah’s Search Console. Add reciprocal hreflang only for actual translations when /ms/ launches. Test mobile Core Web Vitals.
+- Publish one XML sitemap of indexable URLs in NoddingGate’s Search Console. Add reciprocal hreflang only for actual translations when /ms/ launches. Test mobile Core Web Vitals.
 - `/llms.txt` is generated from the published product list and the home and pricing FAQs (`src/data/faqs.ts`).
 - Wave 1 includes shared conversions. Wave 2 follows the corresponding live Wave 1 pages. Wave 3 requires expanded briefs and confirmed features. See [decisions](DECISIONS.md) for dependencies.
 

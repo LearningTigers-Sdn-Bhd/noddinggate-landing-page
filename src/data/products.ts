@@ -44,7 +44,7 @@ export type Product = {
 	steps: { title: string; body: string }[];
 	features: { title: string; body: string }[];
 	scenario: { label: string; heading: string; paragraphs: string[] };
-	comparison: { heading: string; intro: string; rows: { topic: string; without: string; withRoommah: string }[] };
+	comparison: { heading: string; intro: string; rows: { topic: string; without: string; withNoddingGate: string }[] };
 	faqs: Faq[];
 	alsoSee: ProductLink[];
 };
@@ -92,7 +92,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/homestay/system-hero.webp',
 		audience: 'Homestay',
 		family: 'System',
-		seoTitle: 'Homestay Management System | Roommah',
+		seoTitle: 'Homestay Management System | NoddingGate',
 		metaDescription:
 			'Manage bookings, guests, check-in and payments for your homestay in one system. Book a demo.',
 		h1: 'The homestay management system you can run from your phone',
@@ -166,17 +166,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Calendar',
 					without: 'Dates spread across chats, a notebook and memory.',
-					withRoommah: 'One calendar shows every stay and the next arrival.',
+					withNoddingGate: 'One calendar shows every stay and the next arrival.',
 				},
 				{
 					topic: 'Guest details',
 					without: 'Names and registration notes in old messages.',
-					withRoommah: 'Guest records stay attached to the booking.',
+					withNoddingGate: 'Guest records stay attached to the booking.',
 				},
 				{
 					topic: 'Payments',
 					without: 'Reminders sent by hand with no shared status.',
-					withRoommah: 'Deposits and balances sit on the booking.',
+					withNoddingGate: 'Deposits and balances sit on the booking.',
 				},
 			],
 		},
@@ -209,7 +209,7 @@ export const products: Record<ProductSlug, Product> = {
 		path: '/airbnb-management-software',
 		audience: 'Airbnb',
 		family: 'System',
-		seoTitle: 'Airbnb Management Software for Hosts | Roommah',
+		seoTitle: 'Airbnb Management Software for Hosts | NoddingGate',
 		metaDescription:
 			'Keep Airbnb listings, guest messages and payouts in one dashboard instead of separate apps. Book a demo.',
 		heroPhoto: '/airbnb/hero.webp',
@@ -285,17 +285,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Messages',
 					without: 'A separate thread per listing and repeated typing.',
-					withRoommah: 'One inbox with saved replies for repeat questions.',
+					withNoddingGate: 'One inbox with saved replies for repeat questions.',
 				},
 				{
 					topic: 'Calendar',
 					without: 'Switching screens to check each listing.',
-					withRoommah: 'Every listing on one calendar.',
+					withNoddingGate: 'Every listing on one calendar.',
 				},
 				{
 					topic: 'Income',
 					without: 'Payout emails pieced together at month end.',
-					withRoommah: 'Income for each listing in one view.',
+					withNoddingGate: 'Income for each listing in one view.',
 				},
 			],
 		},
@@ -313,12 +313,12 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Is connecting software safe for my account?',
 				answer:
-					'Keep your login credentials private and use only the access the platform allows. Ask during your demo which permissions Roommah needs and how to remove access later.',
+					'Keep your login credentials private and use only the access the platform allows. Ask during your demo which permissions NoddingGate needs and how to remove access later.',
 			},
 			{
 				question: "How is this different from Airbnb's own tools?",
 				answer:
-					"Airbnb's own tools cover your Airbnb activity, while Roommah is meant to bring multiple listings and booking sources into one view. Confirm the channels and features you need during the demo.",
+					"Airbnb's own tools cover your Airbnb activity, while NoddingGate is meant to bring multiple listings and booking sources into one view. Confirm the channels and features you need during the demo.",
 			},
 		],
 		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-management-software'),
@@ -329,7 +329,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/homestay/channel-hero.webp',
 		audience: 'Homestay',
 		family: 'Channel manager',
-		seoTitle: 'Homestay Channel Manager | Roommah',
+		seoTitle: 'Homestay Channel Manager | NoddingGate',
 		metaDescription:
 			'Keep availability and rates on one calendar across the channels you connect. Book a demo.',
 		h1: 'Homestay channel manager: one calendar for every place you list',
@@ -364,13 +364,13 @@ export const products: Record<ProductSlug, Product> = {
 			},
 			{
 				title: 'Check one calendar',
-				body: 'Review bookings and blocks in Roommah, and confirm update timing for each connected channel.',
+				body: 'Review bookings and blocks in NoddingGate, and confirm update timing for each connected channel.',
 			},
 		],
 		features: [
 			{
 				title: 'Two-way calendar sync',
-				body: 'Availability changes in Roommah go to connected channels, and bookings from those channels land back on the Roommah calendar.',
+				body: 'Availability changes in NoddingGate go to connected channels, and bookings from those channels land back on the NoddingGate calendar.',
 			},
 			{
 				title: 'Rates and minimum-stay rules',
@@ -393,8 +393,8 @@ export const products: Record<ProductSlug, Product> = {
 			label: 'Example setup: five-unit homestay on two channels',
 			heading: 'The same weekend, seen once',
 			paragraphs: [
-				'A guest books two nights on one platform while the owner is out. The dates show as held on the Roommah calendar, so the same unit does not also take a direct request for that weekend.',
-				'When a rate changes for the long weekend, the owner edits it once in Roommah and checks the connected channels after the update. The calendar stays the place where every booking is confirmed.',
+				'A guest books two nights on one platform while the owner is out. The dates show as held on the NoddingGate calendar, so the same unit does not also take a direct request for that weekend.',
+				'When a rate changes for the long weekend, the owner edits it once in NoddingGate and checks the connected channels after the update. The calendar stays the place where every booking is confirmed.',
 			],
 		},
 		comparison: {
@@ -404,17 +404,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Availability',
 					without: 'Edited by hand on each platform.',
-					withRoommah: 'One calendar feeds the channels you connect.',
+					withNoddingGate: 'One calendar feeds the channels you connect.',
 				},
 				{
 					topic: 'Rates',
 					without: 'Repeated on every platform and easy to miss one.',
-					withRoommah: 'Rate and stay rules set in one place.',
+					withNoddingGate: 'Rate and stay rules set in one place.',
 				},
 				{
 					topic: 'Double bookings',
 					without: 'Spotted only when a guest messages.',
-					withRoommah: 'Overlapping dates show on the same calendar.',
+					withNoddingGate: 'Overlapping dates show on the same calendar.',
 				},
 			],
 		},
@@ -432,7 +432,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Can I keep my existing listings?',
 				answer:
-					'You keep your listings on the platforms you already use and connect them to Roommah. Setup maps each listing to the right unit so the calendar stays accurate.',
+					'You keep your listings on the platforms you already use and connect them to NoddingGate. Setup maps each listing to the right unit so the calendar stays accurate.',
 			},
 			{
 				question: 'What if I only list on two platforms?',
@@ -448,7 +448,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/airbnb/channel-hero.webp',
 		audience: 'Airbnb',
 		family: 'Channel manager',
-		seoTitle: 'Airbnb Channel Manager | Roommah',
+		seoTitle: 'Airbnb Channel Manager | NoddingGate',
 		metaDescription:
 			'Connect your Airbnb listings with the other channels you use and keep calendars aligned. Book a demo.',
 		h1: 'Airbnb channel manager',
@@ -471,7 +471,7 @@ export const products: Record<ProductSlug, Product> = {
 		steps: [
 			{
 				title: 'Connect your Airbnb calendar',
-				body: 'Link your Airbnb listing to Roommah and confirm the access needed for your account.',
+				body: 'Link your Airbnb listing to NoddingGate and confirm the access needed for your account.',
 			},
 			{
 				title: 'Connect other channels',
@@ -505,7 +505,7 @@ export const products: Record<ProductSlug, Product> = {
 			},
 			{
 				title: 'Works alongside Airbnb',
-				body: 'Roommah sits beside your Airbnb account; you do not have to move your listing off Airbnb to use it.',
+				body: 'NoddingGate sits beside your Airbnb account; you do not have to move your listing off Airbnb to use it.',
 			},
 		],
 		scenario: {
@@ -523,17 +523,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Calendar',
 					without: 'Airbnb and other channels checked in separate tabs.',
-					withRoommah: 'Bookings from connected channels on one calendar.',
+					withNoddingGate: 'Bookings from connected channels on one calendar.',
 				},
 				{
 					topic: 'Rates',
 					without: 'Edited platform by platform.',
-					withRoommah: 'Rates and minimum stays set in one place.',
+					withNoddingGate: 'Rates and minimum stays set in one place.',
 				},
 				{
 					topic: 'Policies',
 					without: 'Remembered from the booking source.',
-					withRoommah: 'Channel terms shown beside the booking.',
+					withNoddingGate: 'Channel terms shown beside the booking.',
 				},
 			],
 		},
@@ -541,12 +541,12 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Does a channel manager change my Airbnb listing?',
 				answer:
-					'Your Airbnb listing stays on Airbnb; Roommah connects to its calendar and booking details. Confirm the exact access needed during setup.',
+					'Your Airbnb listing stays on Airbnb; NoddingGate connects to its calendar and booking details. Confirm the exact access needed during setup.',
 			},
 			{
 				question: 'Can I keep Airbnb as my main channel?',
 				answer:
-					'Yes. Roommah works alongside Airbnb rather than replacing it, so Airbnb can stay your primary source of bookings.',
+					'Yes. NoddingGate works alongside Airbnb rather than replacing it, so Airbnb can stay your primary source of bookings.',
 			},
 			{
 				question: 'What gets synced and what stays manual?',
@@ -556,7 +556,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'How do I disconnect?',
 				answer:
-					'Disconnection is handled in your Roommah setup, and Airbnb access can be revoked from your Airbnb account as well. Ask the team to show the steps for your account during the demo.',
+					'Disconnection is handled in your NoddingGate setup, and Airbnb access can be revoked from your Airbnb account as well. Ask the team to show the steps for your account during the demo.',
 			},
 		],
 		alsoSee: airbnbLinks.filter(link => link.slug !== 'airbnb-channel-manager'),
@@ -567,12 +567,12 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/homestay/booking-hero.webp',
 		audience: 'Homestay',
 		family: 'Booking',
-		seoTitle: 'Homestay Booking Engine | Roommah',
+		seoTitle: 'Homestay Booking Engine | NoddingGate',
 		metaDescription:
 			'Take bookings on your own website and through WhatsApp with one live calendar. Book a demo.',
 		h1: 'Homestay booking engine for your own website and WhatsApp',
 		subhead:
-			'Add a booking widget to the site you have, or start with a simple page Roommah prepares, and keep every booking on the same calendar.',
+			'Add a booking widget to the site you have, or start with a simple page NoddingGate prepares, and keep every booking on the same calendar.',
 		panel: {
 			title: 'Booking request',
 			rows: [
@@ -642,17 +642,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Requests',
 					without: 'Messages at all hours with dates retyped by hand.',
-					withRoommah: 'One booking form or chat flow with details captured.',
+					withNoddingGate: 'One booking form or chat flow with details captured.',
 				},
 				{
 					topic: 'Calendar',
 					without: 'Direct bookings added manually and easy to forget.',
-					withRoommah: 'Confirmed dates sit on the live calendar.',
+					withNoddingGate: 'Confirmed dates sit on the live calendar.',
 				},
 				{
 					topic: 'Deposits',
 					without: 'Payment links sent by hand and checked later.',
-					withRoommah: 'Payment status shown against the booking.',
+					withNoddingGate: 'Payment status shown against the booking.',
 				},
 			],
 		},
@@ -660,7 +660,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Do I need a website?',
 				answer:
-					'You can add a booking widget to a site you already have, or use a ready homestay site prepared in Roommah. If you only take bookings in chat, ask about the WhatsApp flow during your demo.',
+					'You can add a booking widget to a site you already have, or use a ready homestay site prepared in NoddingGate. If you only take bookings in chat, ask about the WhatsApp flow during your demo.',
 			},
 			{
 				question: 'Can guests pay a deposit?',
@@ -686,7 +686,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/airbnb/direct-hero.webp',
 		audience: 'Airbnb',
 		family: 'Booking',
-		seoTitle: 'Direct Booking Website for Airbnb Hosts | Roommah',
+		seoTitle: 'Direct Booking Website for Airbnb Hosts | NoddingGate',
 		metaDescription:
 			'Add a direct booking page for your own audience while keeping Airbnb and direct stays on one calendar. Book a demo.',
 		h1: 'Direct booking website for Airbnb hosts',
@@ -761,17 +761,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Bookings',
 					without: 'All reservations depend on platform search and fees.',
-					withRoommah: 'A direct page sits beside Airbnb for your own audience.',
+					withNoddingGate: 'A direct page sits beside Airbnb for your own audience.',
 				},
 				{
 					topic: 'Availability',
 					without: 'Direct stays tracked separately and easy to double book.',
-					withRoommah: 'Both calendars share the same dates.',
+					withNoddingGate: 'Both calendars share the same dates.',
 				},
 				{
 					topic: 'Repeat guests',
 					without: 'Past guests hard to reach again.',
-					withRoommah: 'Direct guest details kept in one list.',
+					withNoddingGate: 'Direct guest details kept in one list.',
 				},
 			],
 		},
@@ -779,7 +779,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Do I have to leave Airbnb?',
 				answer:
-					'No. Many hosts add a direct page alongside Airbnb, and their Airbnb listings stay live. Roommah is meant to keep both calendars aligned.',
+					'No. Many hosts add a direct page alongside Airbnb, and their Airbnb listings stay live. NoddingGate is meant to keep both calendars aligned.',
 			},
 			{
 				question: 'How do guests find my site?',
@@ -789,7 +789,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Can I use my own domain?',
 				answer:
-					'Domain setup depends on the website tools you choose, so ask the team what is supported during your demo. You can start with a Roommah page or connect it to your own site.',
+					'Domain setup depends on the website tools you choose, so ask the team what is supported during your demo. You can start with a NoddingGate page or connect it to your own site.',
 			},
 			{
 				question: 'How are payments handled?',
@@ -810,7 +810,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/vacation/coast.webp',
 		audience: 'Vacation rental',
 		family: 'System',
-		seoTitle: 'Vacation Rental Software for Property Managers | Roommah',
+		seoTitle: 'Vacation Rental Software for Property Managers | NoddingGate',
 		metaDescription:
 			'Reservations, channels, guest messaging and owner reporting for vacation rental operators. Book a demo.',
 		h1: 'Vacation rental software built for growing portfolios',
@@ -889,17 +889,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Reservations',
 					without: 'Spreadsheet updates across separate calendars.',
-					withRoommah: 'One portfolio calendar across every unit.',
+					withNoddingGate: 'One portfolio calendar across every unit.',
 				},
 				{
 					topic: 'Guest messages',
 					without: 'Replies handled unit by unit by whoever has the phone.',
-					withRoommah: 'Conversations attached to each booking for the team.',
+					withNoddingGate: 'Conversations attached to each booking for the team.',
 				},
 				{
 					topic: 'Owner reports',
 					without: 'Numbers copied by hand at month end.',
-					withRoommah: 'Reports filtered by property and owner.',
+					withNoddingGate: 'Reports filtered by property and owner.',
 				},
 			],
 		},
@@ -907,7 +907,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'What is the difference between a PMS and a channel manager?',
 				answer:
-					'A property management system runs the day to day: reservations, guests, tasks and reports. A channel manager connects listings to booking channels; Roommah brings both together, and the demo shows which parts fit your portfolio.',
+					'A property management system runs the day to day: reservations, guests, tasks and reports. A channel manager connects listings to booking channels; NoddingGate brings both together, and the demo shows which parts fit your portfolio.',
 			},
 			{
 				question: 'How many properties can I add?',
@@ -933,7 +933,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/vacation/channels-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Channel manager',
-		seoTitle: 'Vacation Rental Channel Manager | Roommah',
+		seoTitle: 'Vacation Rental Channel Manager | NoddingGate',
 		metaDescription:
 			'Keep availability, rates and content aligned across the channels you connect for every property. Book a demo.',
 		h1: 'Vacation rental channel manager',
@@ -956,7 +956,7 @@ export const products: Record<ProductSlug, Product> = {
 		steps: [
 			{
 				title: 'Connect your channels',
-				body: 'Confirm which channels are available for your markets and link them to Roommah.',
+				body: 'Confirm which channels are available for your markets and link them to NoddingGate.',
 			},
 			{
 				title: 'Map every property',
@@ -978,7 +978,7 @@ export const products: Record<ProductSlug, Product> = {
 			},
 			{
 				title: 'Two-way calendar sync',
-				body: 'Keep availability aligned between Roommah and each connected channel so bookings flow back to one calendar.',
+				body: 'Keep availability aligned between NoddingGate and each connected channel so bookings flow back to one calendar.',
 			},
 			{
 				title: 'Per-channel rate markups',
@@ -1008,17 +1008,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Rates',
 					without: 'Set one property at a time on each channel.',
-					withRoommah: 'Master rates with per-channel markups.',
+					withNoddingGate: 'Master rates with per-channel markups.',
 				},
 				{
 					topic: 'Calendar',
 					without: 'Separate calendar screens per platform.',
-					withRoommah: 'One property calendar across connected channels.',
+					withNoddingGate: 'One property calendar across connected channels.',
 				},
 				{
 					topic: 'Bulk changes',
 					without: 'Repeated edits across every listing.',
-					withRoommah: 'Updates applied across a group of properties.',
+					withNoddingGate: 'Updates applied across a group of properties.',
 				},
 			],
 		},
@@ -1036,12 +1036,12 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'How are cancellations kept consistent?',
 				answer:
-					'Each channel can have its own cancellation policy, and Roommah keeps the policy next to the booking so your team applies the right one. Ask how automated updates are handled for each connection.',
+					'Each channel can have its own cancellation policy, and NoddingGate keeps the policy next to the booking so your team applies the right one. Ask how automated updates are handled for each connection.',
 			},
 			{
 				question: 'Can I migrate from another channel manager?',
 				answer:
-					'You can rebuild your property and channel setup in Roommah, and the team can walk through the steps during your demo. Plan the switch for a quiet period so calendars are checked before peak dates.',
+					'You can rebuild your property and channel setup in NoddingGate, and the team can walk through the steps during your demo. Plan the switch for a quiet period so calendars are checked before peak dates.',
 			},
 		],
 		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-channel-manager'),
@@ -1052,7 +1052,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/vacation/website-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Booking',
-		seoTitle: 'Vacation Rental Website Builder | Roommah',
+		seoTitle: 'Vacation Rental Website Builder | NoddingGate',
 		metaDescription:
 			'Launch a branded direct booking website with a booking engine linked to your live calendar. Book a demo.',
 		h1: 'Vacation rental website builder for direct bookings',
@@ -1087,7 +1087,7 @@ export const products: Record<ProductSlug, Product> = {
 			},
 			{
 				title: 'Publish on your domain',
-				body: 'Share the site on a Roommah address or connect your own domain.',
+				body: 'Share the site on a NoddingGate address or connect your own domain.',
 			},
 		],
 		features: [
@@ -1127,17 +1127,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Site build',
 					without: 'A generic builder disconnected from your calendar.',
-					withRoommah: 'Templates, property pages and booking engine in one setup.',
+					withNoddingGate: 'Templates, property pages and booking engine in one setup.',
 				},
 				{
 					topic: 'Bookings',
 					without: 'Direct requests typed into the portfolio by hand.',
-					withRoommah: 'Direct bookings appear on the live calendar.',
+					withNoddingGate: 'Direct bookings appear on the live calendar.',
 				},
 				{
 					topic: 'Guest search',
 					without: 'One long page for every property.',
-					withRoommah: 'Filters and a page per property.',
+					withNoddingGate: 'Filters and a page per property.',
 				},
 			],
 		},
@@ -1171,7 +1171,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/homestay/arrival-hero.webp',
 		audience: 'Homestay',
 		family: 'Self check-in',
-		seoTitle: 'Homestay Self Check-In | Roommah',
+		seoTitle: 'Homestay Self Check-In | NoddingGate',
 		metaDescription:
 			'Share arrival steps, collect guest registration and send access details before the guest reaches the door. Book a demo.',
 		h1: 'Self check-in for homestays, without waiting at the door',
@@ -1243,17 +1243,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Arrival steps',
 					without: 'Typed out again for every guest.',
-					withRoommah: 'Saved per unit and sent from the booking thread.',
+					withNoddingGate: 'Saved per unit and sent from the booking thread.',
 				},
 				{
 					topic: 'Registration',
 					without: 'Completed on paper at the door.',
-					withRoommah: 'Collected before the guest arrives.',
+					withNoddingGate: 'Collected before the guest arrives.',
 				},
 				{
 					topic: 'Access rules',
 					without: 'Explained again in chat or at the gate.',
-					withRoommah: 'Condo and strata notes live with the arrival steps.',
+					withNoddingGate: 'Condo and strata notes live with the arrival steps.',
 				},
 			],
 		},
@@ -1261,7 +1261,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Is ID capture required?',
 				answer:
-					'Whether you need to collect ID depends on your local rules and guest registration process, so check those requirements first. Roommah can collect the details you choose during setup, and the team confirms how during your demo.',
+					'Whether you need to collect ID depends on your local rules and guest registration process, so check those requirements first. NoddingGate can collect the details you choose during setup, and the team confirms how during your demo.',
 			},
 			{
 				question: 'Can guests arrive late?',
@@ -1287,7 +1287,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/airbnb/arrival-hero.webp',
 		audience: 'Airbnb',
 		family: 'Self check-in',
-		seoTitle: 'Airbnb Self Check-In | Roommah',
+		seoTitle: 'Airbnb Self Check-In | NoddingGate',
 		metaDescription:
 			'Set up self check-in for your Airbnb guests with arrival steps, entry method checks and backup plans. Book a demo.',
 		h1: 'Airbnb self check-in',
@@ -1353,17 +1353,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Entry instructions',
 					without: 'Written again for each guest.',
-					withRoommah: 'Saved per listing and sent before arrival.',
+					withNoddingGate: 'Saved per listing and sent before arrival.',
 				},
 				{
 					topic: 'Door codes',
 					without: 'One number shared all season.',
-					withRoommah: 'A code per booking where your lock supports it.',
+					withNoddingGate: 'A code per booking where your lock supports it.',
 				},
 				{
 					topic: 'When something fails',
 					without: 'Improvised on the phone at night.',
-					withRoommah: 'Backup route written down before the stay.',
+					withNoddingGate: 'Backup route written down before the stay.',
 				},
 			],
 		},
@@ -1397,7 +1397,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/vacation/checkin-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Self check-in',
-		seoTitle: 'Vacation Rental Self Check-In Software | Roommah',
+		seoTitle: 'Vacation Rental Self Check-In Software | NoddingGate',
 		metaDescription:
 			'Manage self check-in across every property with guest guides, arrival status and team alerts. Book a demo.',
 		h1: 'Self check-in for vacation rentals',
@@ -1460,17 +1460,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Guest guides',
 					without: 'Instructions stored in listings and old messages.',
-					withRoommah: 'One guide per property attached to each stay.',
+					withNoddingGate: 'One guide per property attached to each stay.',
 				},
 				{
 					topic: 'Arrival status',
 					without: 'Staff calling each other to check who arrived.',
-					withRoommah: 'One arrival list across properties.',
+					withNoddingGate: 'One arrival list across properties.',
 				},
 				{
 					topic: 'Team alerts',
 					without: 'Cleaners guessing when a unit is ready.',
-					withRoommah: 'Alerts sent to the assigned team member where configured.',
+					withNoddingGate: 'Alerts sent to the assigned team member where configured.',
 				},
 			],
 		},
@@ -1504,7 +1504,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/homestay/lock-hero.webp',
 		audience: 'Homestay',
 		family: 'Smart lock',
-		seoTitle: 'Homestay Smart Lock | Roommah',
+		seoTitle: 'Homestay Smart Lock | NoddingGate',
 		metaDescription:
 			'Connect supported smart locks to your homestay setup for booking codes and cleaner access. Book a demo.',
 		h1: 'Homestay smart lock setup that works with your system',
@@ -1567,17 +1567,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Guest codes',
 					without: 'One code shared with everyone.',
-					withRoommah: 'A code per booking where your lock supports it.',
+					withNoddingGate: 'A code per booking where your lock supports it.',
 				},
 				{
 					topic: 'Staff access',
 					without: 'A spare key passed around or the guest code reused.',
-					withRoommah: 'Separate windows or codes for cleaners.',
+					withNoddingGate: 'Separate windows or codes for cleaners.',
 				},
 				{
 					topic: 'Lock checks',
 					without: 'Finding a flat battery at the door.',
-					withRoommah: 'Battery and connectivity status where the brand reports it.',
+					withNoddingGate: 'Battery and connectivity status where the brand reports it.',
 				},
 			],
 		},
@@ -1611,7 +1611,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/airbnb/lock-hero.webp',
 		audience: 'Airbnb',
 		family: 'Smart lock',
-		seoTitle: 'Smart Lock for Airbnb | Roommah',
+		seoTitle: 'Smart Lock for Airbnb | NoddingGate',
 		metaDescription:
 			'Give each Airbnb booking its own door code, with separate access for cleaners and co-hosts. Book a demo.',
 		h1: 'Smart locks for Airbnb stays',
@@ -1674,17 +1674,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Door codes',
 					without: 'One permanent code reused for every stay.',
-					withRoommah: 'A new code per booking where supported.',
+					withNoddingGate: 'A new code per booking where supported.',
 				},
 				{
 					topic: 'Timing',
 					without: 'Codes working before cleaning is finished or after checkout.',
-					withRoommah: 'Access windows set around check-in and check-out.',
+					withNoddingGate: 'Access windows set around check-in and check-out.',
 				},
 				{
 					topic: 'Backup access',
 					without: 'Improvised on the phone.',
-					withRoommah: 'A backup code or route planned before arrival.',
+					withNoddingGate: 'A backup code or route planned before arrival.',
 				},
 			],
 		},
@@ -1718,7 +1718,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/vacation/locks-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Smart lock',
-		seoTitle: 'Vacation Rental Smart Lock | Roommah',
+		seoTitle: 'Vacation Rental Smart Lock | NoddingGate',
 		metaDescription:
 			'Manage smart lock access across vacation rental properties with booking-based codes and audit trails. Book a demo.',
 		h1: 'Smart lock integration for vacation rentals',
@@ -1781,17 +1781,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Access across properties',
 					without: 'Separate lock apps and shared codes.',
-					withRoommah: 'Supported locks organised by property in one setup.',
+					withNoddingGate: 'Supported locks organised by property in one setup.',
 				},
 				{
 					topic: 'Staff entry',
 					without: 'Keys passed between cleaners and contractors.',
-					withRoommah: 'Time-limited staff windows where supported.',
+					withNoddingGate: 'Time-limited staff windows where supported.',
 				},
 				{
 					topic: 'Disputes',
 					without: 'No record of who entered or when.',
-					withRoommah: 'Access events where the lock brand reports them.',
+					withNoddingGate: 'Access events where the lock brand reports them.',
 				},
 			],
 		},
@@ -1825,7 +1825,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/homestay/chat-hero.webp',
 		audience: 'Homestay',
 		family: 'Messaging',
-		seoTitle: 'WhatsApp for Homestay | Roommah',
+		seoTitle: 'WhatsApp for Homestay | NoddingGate',
 		metaDescription:
 			'Take booking requests and answer guest questions in WhatsApp, then keep each stay on one calendar. Book a demo.',
 		h1: 'WhatsApp booking for homestays, answered in one chat',
@@ -1888,17 +1888,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Requests',
 					without: 'Dates in chat and a booking written down later.',
-					withRoommah: 'Request details captured and dates held on one calendar.',
+					withNoddingGate: 'Request details captured and dates held on one calendar.',
 				},
 				{
 					topic: 'Replies',
 					without: 'Typed from scratch for every guest.',
-					withRoommah: 'Saved replies for common questions.',
+					withNoddingGate: 'Saved replies for common questions.',
 				},
 				{
 					topic: 'Handover',
 					without: 'The owner is the only one who can answer.',
-					withRoommah: 'Conversations passed to the person who needs to decide.',
+					withNoddingGate: 'Conversations passed to the person who needs to decide.',
 				},
 			],
 		},
@@ -1921,7 +1921,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Do guests need a different number?',
 				answer:
-					'Guests message the WhatsApp number you connect to Roommah, where WhatsApp booking is available for your account. Confirm the number and setup during your demo.',
+					'Guests message the WhatsApp number you connect to NoddingGate, where WhatsApp booking is available for your account. Confirm the number and setup during your demo.',
 			},
 		],
 		alsoSee: otherHomestayTools('homestay-whatsapp-booking'),
@@ -1932,7 +1932,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/airbnb/messages-hero.webp',
 		audience: 'Airbnb',
 		family: 'Messaging',
-		seoTitle: 'Airbnb Automated Messages | Roommah',
+		seoTitle: 'Airbnb Automated Messages | NoddingGate',
 		metaDescription:
 			'Save replies for booking, check-in and checkout questions and send them from one Airbnb message inbox. Book a demo.',
 		h1: 'Airbnb automated messages',
@@ -1995,17 +1995,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Arrival messages',
 					without: 'Written and sent by hand each day.',
-					withRoommah: 'Templates ready for booking, check-in and checkout where enabled.',
+					withNoddingGate: 'Templates ready for booking, check-in and checkout where enabled.',
 				},
 				{
 					topic: 'Consistency',
 					without: 'Steps forgotten on busy days.',
-					withRoommah: 'The same checked message goes to every guest.',
+					withNoddingGate: 'The same checked message goes to every guest.',
 				},
 				{
 					topic: 'Reviews',
 					without: 'Request remembered late or not at all.',
-					withRoommah: 'A review request prepared for after checkout.',
+					withNoddingGate: 'A review request prepared for after checkout.',
 				},
 			],
 		},
@@ -2023,7 +2023,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'How do I pause one?',
 				answer:
-					'Each template can be turned off or edited in your Roommah setup. Pause a template before changing your check-in process or house rules.',
+					'Each template can be turned off or edited in your NoddingGate setup. Pause a template before changing your check-in process or house rules.',
 			},
 			{
 				question: 'When do messages send?',
@@ -2039,7 +2039,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/vacation/messaging-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Messaging',
-		seoTitle: 'Vacation Rental Guest Messaging Software | Roommah',
+		seoTitle: 'Vacation Rental Guest Messaging Software | NoddingGate',
 		metaDescription:
 			'Bring guest messages from your channels into one shared inbox with saved replies and team access. Book a demo.',
 		h1: 'Guest messaging for vacation rentals',
@@ -2101,17 +2101,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Inbox',
 					without: 'Messages on several platforms and personal phones.',
-					withRoommah: 'Supported channels feed one shared inbox.',
+					withNoddingGate: 'Supported channels feed one shared inbox.',
 				},
 				{
 					topic: 'Handovers',
 					without: 'The next shift asks what was promised.',
-					withRoommah: 'Threads and notes stay with the guest record.',
+					withNoddingGate: 'Threads and notes stay with the guest record.',
 				},
 				{
 					topic: 'Replies',
 					without: 'Each person wording answers differently.',
-					withRoommah: 'Saved answers and reviewed AI drafts.',
+					withNoddingGate: 'Saved answers and reviewed AI drafts.',
 				},
 			],
 		},
@@ -2145,7 +2145,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/homestay/owners-hero.webp',
 		audience: 'Homestay',
 		family: 'Property manager',
-		seoTitle: 'Homestay Management Company Software | Roommah',
+		seoTitle: 'Homestay Management Company Software | NoddingGate',
 		metaDescription:
 			'Software for homestay management companies with revenue splits, owner statements and per-owner calendars. Book a demo.',
 		h1: 'Homestay management company software for shared portfolios',
@@ -2208,17 +2208,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Revenue splits',
 					without: 'Calculated by hand in a separate sheet.',
-					withRoommah: 'Share rules attached to each owner and unit, where configured.',
+					withNoddingGate: 'Share rules attached to each owner and unit, where configured.',
 				},
 				{
 					topic: 'Owner updates',
 					without: 'Assembled from several sources when asked.',
-					withRoommah: 'Monthly statements and per-owner calendars in one place.',
+					withNoddingGate: 'Monthly statements and per-owner calendars in one place.',
 				},
 				{
 					topic: 'Expenses',
 					without: 'Mixed costs with no clear owner.',
-					withRoommah: 'Costs allocated before statements go out.',
+					withNoddingGate: 'Costs allocated before statements go out.',
 				},
 			],
 		},
@@ -2252,7 +2252,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/airbnb/cohost-hero.webp',
 		audience: 'Airbnb',
 		family: 'Property manager',
-		seoTitle: 'Airbnb Co-Host Software | Roommah',
+		seoTitle: 'Airbnb Co-Host Software | NoddingGate',
 		metaDescription:
 			"Software for co-hosts managing other owners' Airbnb listings with roles, calendars and payout records. Book a demo.",
 		h1: "Airbnb co-host software",
@@ -2315,17 +2315,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Listings',
 					without: 'A separate account and login per owner.',
-					withRoommah: 'Managed listings grouped by owner in one dashboard.',
+					withNoddingGate: 'Managed listings grouped by owner in one dashboard.',
 				},
 				{
 					topic: 'Tasks and messages',
 					without: 'Spread across personal chats for each owner.',
-					withRoommah: 'Attached to the listing and booking they belong to.',
+					withNoddingGate: 'Attached to the listing and booking they belong to.',
 				},
 				{
 					topic: 'Payouts',
 					without: 'Remembered from notes and messages.',
-					withRoommah: 'A record per owner where configured.',
+					withNoddingGate: 'A record per owner where configured.',
 				},
 			],
 		},
@@ -2333,12 +2333,12 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: "Can I manage listings on owners' accounts?",
 				answer:
-					'Roommah is designed to organise the listings you are authorised to manage, and the team confirms the access model during your demo. Agree permissions with each owner before connecting their listings.',
+					'NoddingGate is designed to organise the listings you are authorised to manage, and the team confirms the access model during your demo. Agree permissions with each owner before connecting their listings.',
 			},
 			{
 				question: 'How do payouts reach me?',
 				answer:
-					'Payouts and fees are arranged between you and each owner; Roommah can keep a record of the agreed amount, where that field is configured. Confirm what payout records your setup needs during your demo.',
+					'Payouts and fees are arranged between you and each owner; NoddingGate can keep a record of the agreed amount, where that field is configured. Confirm what payout records your setup needs during your demo.',
 			},
 			{
 				question: 'Who owns the guest list?',
@@ -2359,7 +2359,7 @@ export const products: Record<ProductSlug, Product> = {
 		heroPhoto: '/vacation/operations-hero.webp',
 		audience: 'Vacation rental',
 		family: 'Property manager',
-		seoTitle: 'Vacation Rental Property Management Software | Roommah',
+		seoTitle: 'Vacation Rental Property Management Software | NoddingGate',
 		metaDescription:
 			'Property management software for vacation rental companies with owner portals, team roles and portfolio reporting. Book a demo.',
 		h1: 'Vacation rental property management software',
@@ -2422,17 +2422,17 @@ export const products: Record<ProductSlug, Product> = {
 				{
 					topic: 'Owner reporting',
 					without: 'Updates assembled by hand when an owner asks.',
-					withRoommah: 'Reports by property and owner in one view.',
+					withNoddingGate: 'Reports by property and owner in one view.',
 				},
 				{
 					topic: 'Team roles',
 					without: 'Every person sees everything or shares a login.',
-					withRoommah: 'Roles limit access to what each person needs.',
+					withNoddingGate: 'Roles limit access to what each person needs.',
 				},
 				{
 					topic: 'Operations',
 					without: 'Tasks and guest notes in separate chats.',
-					withRoommah: 'Tasks and conversations attached to the property.',
+					withNoddingGate: 'Tasks and conversations attached to the property.',
 				},
 			],
 		},
@@ -2455,7 +2455,7 @@ export const products: Record<ProductSlug, Product> = {
 			{
 				question: 'Do you migrate our existing portfolio?',
 				answer:
-					'You can set up properties, owners and channel mappings in Roommah, and the team can outline the process during your demo. Plan the move for a quieter period so calendars are checked first.',
+					'You can set up properties, owners and channel mappings in NoddingGate, and the team can outline the process during your demo. Plan the move for a quieter period so calendars are checked first.',
 			},
 		],
 		alsoSee: vacationLinks.filter(link => link.slug !== 'vacation-rental-property-management-software'),

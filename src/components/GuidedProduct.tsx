@@ -94,8 +94,8 @@ function HomestaySections({ product }: { product: Product }) {
 					<thead>
 						<tr>
 							<th scope="col" className="hidden w-1/5 text-base font-medium md:table-cell">Task</th>
-							<th scope="col" className="py-4 pr-3 font-medium">Without Roommah</th>
-							<th scope="col" className="bg-lilac p-4 font-medium text-action sm:px-8">With Roommah</th>
+							<th scope="col" className="py-4 pr-3 font-medium">Without NoddingGate</th>
+							<th scope="col" className="bg-lilac p-4 font-medium text-action sm:px-8">With NoddingGate</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -103,7 +103,7 @@ function HomestaySections({ product }: { product: Product }) {
 							<tr key={row.topic} className="border-t border-ink/15 align-top">
 								<th scope="row" className="hidden py-6 font-medium md:table-cell">{row.topic}</th>
 								<td className="py-5 pr-3 text-ink-muted md:py-6 sm:pr-8">{row.without}</td>
-								<td className="bg-lilac px-3 py-5 sm:px-8 md:py-6">{row.withRoommah}</td>
+								<td className="bg-lilac px-3 py-5 sm:px-8 md:py-6">{row.withNoddingGate}</td>
 							</tr>
 						))}
 					</tbody>

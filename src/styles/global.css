@@ -60,6 +60,14 @@ h2.editorial {
 	color: white;
 }
 
+.wordmark {
+	background: url('/noddinggate-logo-on-light.png') center / contain no-repeat;
+}
+
+:is(.home-nav:not([data-scrolled]), .cinematic header, .page-dashboard aside) .wordmark {
+	background-image: url('/noddinggate-logo-on-dark.png');
+}
+
 .home-nav {
 	color: var(--color-paper);
 }

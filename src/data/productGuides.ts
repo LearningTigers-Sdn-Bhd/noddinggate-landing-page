@@ -37,7 +37,7 @@ export const guides: Record<GuideSlug, Guide> = {
 			{ label: 'Channels', icon: 'link', title: 'Listing connections', visual: 'channels',
 				rows: [['Channel A', 'Connected'], ['Channel B', 'In review'], ['Property', 'Terrace suite']], note: 'Confirm supported channels and update timing during setup.' },
 			{ label: 'Units', icon: 'unit', title: 'Terrace suite', visual: '/homestay/studio.webp',
-				rows: [['Roommah', 'Unit 1'], ['Channel A', 'Terrace suite'], ['Channel B', 'Garden terrace']], note: 'Both listing names refer to the same unit.' },
+				rows: [['NoddingGate', 'Unit 1'], ['Channel A', 'Terrace suite'], ['Channel B', 'Garden terrace']], note: 'Both listing names refer to the same unit.' },
 			{ label: 'Rates', icon: 'card', title: 'Weekend rates', visual: { month: 'December', start: 18 },
 				rows: [['Nightly rate', 'RM 320'], ['Minimum stay', '2 nights'], ['Applies to', 'Unit 1']], note: 'Review the rate and stay rules for each channel.' },
 			{ label: 'Calendar', icon: 'calendar', title: 'Unit 1 · December', visual: { month: 'December', start: 18 },

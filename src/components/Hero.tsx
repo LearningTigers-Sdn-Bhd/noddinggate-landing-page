@@ -35,10 +35,10 @@ export function Hero() {
 				<h2 className="editorial max-w-[16ch] self-end">
 					Start with the <em className="text-action">place you run</em>
 				</h2>
-				<img src="/roommah-terrace.webp" alt="" width="940" height="1410" loading="lazy"
+				<img src="/noddinggate-terrace.webp" alt="" width="940" height="1410" loading="lazy"
 					className="hidden h-0 min-h-full w-full object-cover md:row-span-2 md:block" />
 				<div className="grid gap-7 lg:grid-cols-[.9fr_1.1fr] lg:gap-10">
-					<img src="/roommah-apartment.webp" alt="" width="1440" height="960" loading="lazy"
+					<img src="/noddinggate-apartment.webp" alt="" width="1440" height="960" loading="lazy"
 						className="aspect-[16/9] w-full object-cover md:hidden lg:block lg:h-0 lg:min-h-full" />
 					<ul className="divide-y divide-ink/15 border-y border-ink/15 text-sm">
 						{routerCards.map((card) => (

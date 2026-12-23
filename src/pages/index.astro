@@ -16,12 +16,12 @@ import { faqPageJsonLd } from '../data/products';
 ---
 
 <Layout
-	title="Roommah | Homestay, Airbnb & Vacation Rental Software"
+	title="NoddingGate | Homestay, Airbnb & Vacation Rental Software"
 	description="Bookings, channels, check-in, messaging and payments for homestay and Airbnb operators. Book a demo."
 	jsonLd={[faqPageJsonLd(homeFaqs), {
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
-		name: 'Roommah',
+		name: 'NoddingGate',
 		url: Astro.site!.href,
 		logo: new URL('/apple-touch-icon.png', Astro.site).href,
 		description: homeFaqs[0].answer,
@@ -33,7 +33,7 @@ import { faqPageJsonLd } from '../data/products';
 			if (location.hash || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
 			try {
 				const navigation = performance.getEntriesByType('navigation')[0];
-				const previous = sessionStorage.getItem('roommah-welcome');
+				const previous = sessionStorage.getItem('noddinggate-welcome');
 				if (navigation?.type !== 'reload' && previous) return;
 
 				const greetings = [
@@ -45,7 +45,7 @@ import { faqPageJsonLd } from '../data/products';
 				].filter(message => message !== previous);
 				const greeting = greetings[Math.floor(Math.random() * greetings.length)];
 				document.querySelector('[data-greeting]').textContent = greeting;
-				sessionStorage.setItem('roommah-welcome', greeting);
+				sessionStorage.setItem('noddinggate-welcome', greeting);
 			} catch { return; }
 
 			const root = document.documentElement;
@@ -71,7 +71,7 @@ import { faqPageJsonLd } from '../data/products';
 		<HowItWorks />
 		<Setups />
 		<ProductFaq faqs={homeFaqs} editorial />
-		<DemoBanner description="Tell us how many units you run and what takes up most of your day. We’ll walk you through Roommah using your setup." />
+		<DemoBanner description="Tell us how many units you run and what takes up most of your day. We’ll walk you through NoddingGate using your setup." />
 	</main>
 	<SiteFooter home />
 </Layout>

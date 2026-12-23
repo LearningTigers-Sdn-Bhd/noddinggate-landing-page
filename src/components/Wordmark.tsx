@@ -1,7 +1,7 @@
 export function Wordmark() {
 	return (
-		<span className="block aspect-[660/118] w-32 bg-current mask-[url(/roommah-wordmark.png)] mask-contain mask-center mask-no-repeat sm:w-36">
-			<span className="sr-only">roommah</span>
+		<span className="wordmark block aspect-[900/216] w-36 sm:w-44">
+			<span className="sr-only">NoddingGate</span>
 		</span>
 	);
 }

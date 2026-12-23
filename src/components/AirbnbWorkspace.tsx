@@ -113,7 +113,7 @@ export function ToolWorkspace({ tool, index }: Props) {
 	return (
 		<div className="overflow-hidden rounded-2xl border border-ink/10 bg-white shadow-xl shadow-ink/5">
 			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-4 py-5 text-sm sm:px-8">
-				<div className="flex items-center gap-5"><span className="[&>span]:w-24"><Wordmark /></span>{tool.name}</div>
+				<div className="flex items-center gap-5"><span className="[&>span]:w-28"><Wordmark /></span>{tool.name}</div>
 				<span className="text-ink-muted">{tool.stages[index].status}</span>
 			</div>
 			<div className="grid items-center p-4 sm:min-h-80 sm:p-8"><Stage tool={tool} index={index} /></div>

@@ -15,11 +15,11 @@ const portfolio = product.audience === 'Vacation rental';
 const softwareJsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'SoftwareApplication',
-	name: 'Roommah',
+	name: 'NoddingGate',
 	applicationCategory: 'BusinessApplication',
 	description: product.metaDescription,
 	url: new URL(`/${product.slug}`, Astro.site).href,
-	publisher: { '@type': 'Organization', name: 'Roommah', url: Astro.site!.href },
+	publisher: { '@type': 'Organization', name: 'NoddingGate', url: Astro.site!.href },
 };
 ---
 

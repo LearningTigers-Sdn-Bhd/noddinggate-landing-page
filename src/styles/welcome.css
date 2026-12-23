@@ -10,13 +10,13 @@
 		color: var(--color-ink);
 		animation: welcome-out .18s ease-in .75s forwards;
 	}
-	.welcome-house, .welcome-door, .welcome > span {
+	.welcome-gate, .welcome > span {
 		position: absolute;
 		left: 50%;
 		translate: -50% 0;
 	}
-	.welcome-house {
-		top: calc(50% - 108px);
+	.welcome-gate {
+		top: calc(50% - 116px);
 		width: 128px;
 		animation: welcome-in .4s var(--ease-out) backwards;
 	}
@@ -28,27 +28,7 @@
 		letter-spacing: -.025em;
 		animation: welcome-in .42s var(--ease-out) .1s backwards;
 	}
-	.welcome-door {
-		top: calc(50% - 52px);
-		width: 40px;
-		height: 56px;
-		border-radius: 20px 20px 0 0;
-		background: var(--color-action);
-		transform-origin: left;
-		animation: welcome-in .4s var(--ease-out) backwards, open-door .42s ease-in .42s forwards;
-	}
-	.welcome-door::after {
-		content: "";
-		position: absolute;
-		right: 6px;
-		top: 30px;
-		width: 5px;
-		height: 5px;
-		background: var(--color-paper);
-		border-radius: 50%;
-	}
-
-	/* The actual courtyard is behind the door. No second image or loading gate. */
+	/* The actual courtyard shows through the gate. No second image or loading gate. */
 	[data-welcome] .home-hero {
 		animation: welcome-photo .18s ease-out .24s backwards,
 			enter-courtyard .68s cubic-bezier(.65,0,.18,1) .78s backwards;
@@ -69,10 +49,7 @@
 @keyframes welcome-out {
 	to { opacity: 0; visibility: hidden; }
 }
-@keyframes open-door {
-	to { transform: perspective(160px) rotateY(-90deg); }
-}
 @keyframes enter-courtyard {
-	from { clip-path: inset(calc(50dvh - 52px) calc(50% - 20px) calc(100% - 50dvh - 4px) round 20px 20px 0 0); }
+	from { clip-path: inset(calc(50dvh - 106px) calc(50% - 54px) calc(100% - 50dvh - 4px) calc(50% - 5px) round 29px 29px 0 0); }
 	to { clip-path: inset(0 round 0); }
 }

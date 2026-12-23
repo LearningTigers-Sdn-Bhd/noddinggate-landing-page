@@ -6,7 +6,7 @@ Adapted from the 18 December 2026 outlines. All headings, descriptions, capabili
 
 ### `/`
 
-- **Title** — Roommah | Homestay, Airbnb & Vacation Rental Software
+- **Title** — NoddingGate | Homestay, Airbnb & Vacation Rental Software
 - **H1** — Run your homestay, Airbnb or vacation rental from one place
 - **Meta** — Bookings, channels, check-in, messaging and payments for homestay and Airbnb operators. Book a free demo.
 - **Sections** — three router cards (homestay owner, Airbnb host, property manager) · module grid linking to each product page · how it works in four steps · one customer scenario per router card · direct enquiry links
@@ -14,7 +14,7 @@ Adapted from the 18 December 2026 outlines. All headings, descriptions, capabili
 
 ### `/homestay-management-system`
 
-- **Title** — Homestay Management System | Roommah
+- **Title** — Homestay Management System | NoddingGate
 - **H1** — The homestay management system you can run from your phone
 - **Meta** — Manage bookings, guests, check-in and payments for your homestay in one system, with WhatsApp built in. Book a demo.
 - **Problem strip** — bookings buried in chat threads · a calendar kept in a notebook · chasing deposits by hand
@@ -24,7 +24,7 @@ Adapted from the 18 December 2026 outlines. All headings, descriptions, capabili
 
 ### `/airbnb-management-software`
 
-- **Title** — Airbnb Management Software for Hosts | Roommah
+- **Title** — Airbnb Management Software for Hosts | NoddingGate
 - **H1** — Airbnb management software for hosts
 - **Meta** — Sync calendars, automate guest messages and track payouts across your Airbnb listings. Book a free demo.
 - **Problem strip** — juggling several listings in the app · repeating the same guest replies · no single view of income
@@ -34,7 +34,7 @@ Adapted from the 18 December 2026 outlines. All headings, descriptions, capabili
 
 ### `/homestay-channel-manager`
 
-- **Title** — Homestay Channel Manager | Roommah
+- **Title** — Homestay Channel Manager | NoddingGate
 - **H1** — One calendar for every platform your homestay is listed on
 - **Meta** — Sync availability and rates across Airbnb, Booking.com, Agoda and more, and stop double bookings.
 - **Problem strip** — a booking on one platform, a vacancy on another · updating rates three times
@@ -51,7 +51,7 @@ Adapted from the 18 December 2026 outlines. All headings, descriptions, capabili
 
 ### `/homestay-booking-engine`
 
-- **Title** — Homestay Booking Engine & Website | Roommah
+- **Title** — Homestay Booking Engine & Website | NoddingGate
 - **H1** — Take homestay bookings on your own website and through WhatsApp
 - **Meta** — A booking widget and WhatsApp booking for your homestay, linked to your live calendar and payments.
 - **Sections** — booking widget on an existing page · a ready homestay site for owners without one · WhatsApp booking flow · online payments (list live gateways only) · automatic calendar update
@@ -59,7 +59,7 @@ Adapted from the 18 December 2026 outlines. All headings, descriptions, capabili
 
 ### `/airbnb-direct-booking-website`
 
-- **Title** — Direct Booking Website for Airbnb Hosts | Roommah
+- **Title** — Direct Booking Website for Airbnb Hosts | NoddingGate
 - **H1** — Let past guests and your own audience book you directly
 - **Meta** — Add a direct booking channel next to Airbnb. Own your guest list and keep more of each booking.
 - **Sections** — why add a direct channel next to Airbnb · fee comparison box (sourced and dated) · building a repeat-guest list · one calendar so Airbnb and direct never clash
@@ -78,7 +78,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/vacation-rental-software`
 
-- **Title** — Vacation Rental Software for Property Managers | Roommah
+- **Title** — Vacation Rental Software for Property Managers | NoddingGate
 - **H1** — Vacation rental software built for growing portfolios
 - **Meta** — Reservations, channels, guest messaging and owner reporting for short-term rental operators. Book a demo.
 - **Problem strip** — scaling past a spreadsheet · inconsistent guest communication across units · slow owner reporting
@@ -88,7 +88,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/vacation-rental-channel-manager`
 
-- **Title** — Vacation Rental Channel Manager | Roommah
+- **Title** — Vacation Rental Channel Manager | NoddingGate
 - **H1** — Distribute every property to every booking channel from one calendar
 - **Meta** — Sync availability, rates and content across Airbnb, Vrbo, Booking.com and more, in real time.
 - **Sections** — channel list (live ones only, with Vrbo and Expedia included only if connected) · two-way sync · per-channel rate markups · bulk updates across many properties · setup for a portfolio
@@ -96,7 +96,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/vacation-rental-website-builder`
 
-- **Title** — Vacation Rental Website Builder | Roommah
+- **Title** — Vacation Rental Website Builder | NoddingGate
 - **H1** — Launch a direct booking website for your vacation rentals
 - **Meta** — A branded website with a built-in booking engine and payments, linked to your live calendar.
 - **Sections** — templates and branding · booking engine and payments · multi-property search and filters · own domain · search visibility for listings
@@ -106,7 +106,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/homestay-self-check-in`
 
-- **Draft title** — homestay self check-in | Roommah
+- **Draft title** — homestay self check-in | NoddingGate
 - **Draft H1** — Self check-in for homestays, without waiting at the door
 - **Focus** — Guest registration and ID capture · arrival instructions by WhatsApp · condo and strata access rules
 - **FAQ seeds** — Is ID capture required? Can guests arrive late? What if the code fails?
@@ -114,7 +114,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/airbnb-self-check-in`
 
-- **Draft title** — Airbnb self check-in | Roommah
+- **Draft title** — Airbnb self check-in | NoddingGate
 - **Draft H1** — Set up Airbnb self check-in that works every time
 - **Focus** — Choosing keypad, smart lock or lockbox · a unique access code per booking · backup entry method
 - **FAQ seeds** — Which method do guests prefer? How do codes reach guests? What about early arrivals?
@@ -122,7 +122,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/vacation-rental-self-check-in`
 
-- **Draft title** — vacation rental self check-in software | Roommah
+- **Draft title** — vacation rental self check-in software | NoddingGate
 - **Draft H1** — Self check-in software for vacation rental portfolios
 - **Focus** — Digital guest guide · check-in status across properties · team alerts on arrival
 - **FAQ seeds** — How do I scale check-in past ten units? Can I verify guest identity remotely?
@@ -130,7 +130,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/homestay-smart-lock`
 
-- **Draft title** — homestay smart lock | Roommah
+- **Draft title** — homestay smart lock | NoddingGate
 - **Draft H1** — Smart locks that work with your homestay system
 - **Focus** — Lock brands that connect (live ones only) · install guide · battery and offline behaviour
 - **FAQ seeds** — Which locks are supported? Does it work without internet? Who installs it?
@@ -138,7 +138,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/smart-lock-for-airbnb`
 
-- **Draft title** — smart lock for Airbnb | Roommah
+- **Draft title** — smart lock for Airbnb | NoddingGate
 - **Draft H1** — Smart lock for Airbnb: a new door code for every booking
 - **Focus** — Automatic code per reservation · separate codes for cleaners and co-hosts · code timing around check-in and check-out
 - **FAQ seeds** — When does a code activate? Can I issue a backup code? How do I handle extended stays?
@@ -146,7 +146,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/vacation-rental-smart-lock`
 
-- **Draft title** — smart lock for vacation rentals | Roommah
+- **Draft title** — smart lock for vacation rentals | NoddingGate
 - **Draft H1** — Smart lock integration for vacation rentals
 - **Focus** — Supported international lock brands · property-level access rules · audit trail
 - **FAQ seeds** — Which brands connect? Can I manage locks across many properties?
@@ -154,7 +154,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/homestay-whatsapp-booking`
 
-- **Draft title** — WhatsApp for homestay | Roommah
+- **Draft title** — WhatsApp for homestay | NoddingGate
 - **Draft H1** — Take bookings and answer guests in WhatsApp
 - **Focus** — Booking in chat · AI replies to common questions · handover to the owner
 - **FAQ seeds** — Can the AI take a booking? What languages? What if it cannot answer?
@@ -162,7 +162,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/airbnb-automated-messages`
 
-- **Draft title** — Airbnb automated messages | Roommah
+- **Draft title** — Airbnb automated messages | NoddingGate
 - **Draft H1** — Airbnb automated messages that sound like you
 - **Focus** — Triggers tied to booking, check-in and checkout · template library · review requests
 - **FAQ seeds** — Do automated messages break Airbnb rules? Can I personalise them? How do I pause one?
@@ -170,7 +170,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/vacation-rental-guest-messaging`
 
-- **Draft title** — vacation rental guest messaging software | Roommah
+- **Draft title** — vacation rental guest messaging software | NoddingGate
 - **Draft H1** — Guest messaging software for vacation rental teams
 - **Focus** — Unified inbox across channels · AI drafts and replies · multilingual support
 - **FAQ seeds** — How many channels feed the inbox? Can staff share conversations?
@@ -178,7 +178,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/homestay-management-company-software`
 
-- **Draft title** — homestay management company software | Roommah
+- **Draft title** — homestay management company software | NoddingGate
 - **Draft H1** — Software for homestay management companies
 - **Focus** — Revenue split with unit owners · monthly owner statements · per-owner calendars
 - **FAQ seeds** — How is profit sharing calculated? Can owners log in? How are expenses allocated?
@@ -186,7 +186,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/airbnb-co-host-software`
 
-- **Draft title** — Airbnb co-host software | Roommah
+- **Draft title** — Airbnb co-host software | NoddingGate
 - **Draft H1** — Co-host software for managing other people’s Airbnb listings
 - **Focus** — Co-host permissions and access · handling payouts · one dashboard across owners
 - **FAQ seeds** — Can I manage listings on owners’ accounts? How do payouts reach me?
@@ -194,7 +194,7 @@ Shared demo page. Explain what the host will see, then offer WhatsApp and email 
 
 ### `/vacation-rental-property-management-software`
 
-- **Draft title** — vacation rental property management software | Roommah
+- **Draft title** — vacation rental property management software | NoddingGate
 - **Draft H1** — Property management software for vacation rental companies
 - **Focus** — Owner portal and reporting · team roles · portfolio performance view
 - **FAQ seeds** — Can owners see live bookings? How do I report by property?

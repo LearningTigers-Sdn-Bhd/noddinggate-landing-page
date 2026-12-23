@@ -9,11 +9,11 @@ export function PricingContent() {
 		<>
 			<section aria-labelledby="pricing-title" className="grid min-h-[calc(100svh-4.25rem)] grid-rows-[1fr_auto] md:min-h-[calc(100svh-5.25rem)] md:grid-cols-[48%_52%] md:grid-rows-1">
 				<div data-enter="left" className="relative min-h-52 md:min-h-32">
-					<img src="/roommah-blue-hour.webp" width="1920" height="1280" alt="" fetchPriority="high"
+					<img src="/noddinggate-blue-hour.webp" width="1920" height="1280" alt="" fetchPriority="high"
 						className="absolute inset-0 size-full object-cover object-[87%_62%]" />
 				</div>
 				<div className="mx-5 self-center [@media(max-height:640px)]:py-3 py-[clamp(1.5rem,5svh,4rem)] md:ml-[6vw] md:mr-[max(1.25rem,50vw-38rem)]">
-					<p className="mb-4 text-sm font-medium text-action">Roommah pricing</p>
+					<p className="mb-4 text-sm font-medium text-action">NoddingGate pricing</p>
 					<h1 id="pricing-title" className="editorial text-[clamp(2.65rem,11vw,4rem)] md:text-[clamp(3rem,min(6.5vw,11svh),6.5rem)]">
 						Pricing for the way you host
 					</h1>

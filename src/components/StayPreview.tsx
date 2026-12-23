@@ -188,7 +188,7 @@ export function StayPreview({ index, slug }: { index: number; slug: GuideSlug })
 						</svg>
 					</div>
 					<div className="flex items-center justify-between px-5 pt-2 pb-4">
-						<span className="[&>span]:w-24"><Wordmark /></span>
+						<span className="[&>span]:w-28"><Wordmark /></span>
 						<span className="text-xs font-medium text-ink-muted">{screen.label}</span>
 					</div>
 					<div className="min-h-[27rem] px-4 pb-4">{'View' in screen ? <screen.View /> : <ExampleScreen example={screen} />}</div>

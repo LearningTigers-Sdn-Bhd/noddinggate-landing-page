@@ -14,7 +14,7 @@ export function DemoPageIntro() {
 				Book a demo
 			</h1>
 			<p className="mt-5 max-w-[44ch] text-lg leading-[1.6] text-ink">
-				See Roommah with your own units, not a sample account. Tell us what you run and we will walk
+				See NoddingGate with your own units, not a sample account. Tell us what you run and we will walk
 				through the workflow that matters to you.
 			</p>
 		</div>

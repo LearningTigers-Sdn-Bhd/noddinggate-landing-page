@@ -33,7 +33,7 @@ function BookingPreview() {
 				{stays.map((stay, index) => (
 					<div key={stay.unit} className="grid grid-cols-[22%_1fr] border-t border-ink/10">
 						<div className="flex items-center justify-center gap-3 text-xs font-medium sm:text-sm">
-							<img src={'/roommah-' + stay.photo + '.webp'} alt="" width="48" height="40" loading="lazy"
+							<img src={'/noddinggate-' + stay.photo + '.webp'} alt="" width="48" height="40" loading="lazy"
 								className="hidden h-10 w-12 rounded object-cover sm:block" />
 							Unit {stay.unit}
 						</div>
