@@ -42,19 +42,23 @@ The homepage includes an interactive booking calendar, a directory filtered by a
 
 ## Demo enquiries
 
-Set one or both variables in a local `.env` file or the hosting provider’s **build environment**. Replace the example values before deploying.
+Set these variables in a local `.env.development` file (read only by the dev server, so a local address never reaches a production build) or the hosting provider’s **build environment**. Replace the example values before deploying.
 
 ```dotenv
+PUBLIC_ENQUIRY_URL=http://localhost:8000/api/noddinggate/enquiries
 PUBLIC_DEMO_WHATSAPP=12025550123
 PUBLIC_DEMO_EMAIL=demo@example.com
 ```
 
 | Variable | Format | Result |
 | --- | --- | --- |
+| `PUBLIC_ENQUIRY_URL` | Estatell enquiry endpoint. Production is `https://estatell.com/api/noddinggate/enquiries` | Shows the enquiry form on `/demo` and links to it from every contact panel |
 | `PUBLIC_DEMO_WHATSAPP` | International number with country code, digits only | Opens WhatsApp with a draft message |
 | `PUBLIC_DEMO_EMAIL` | Public enquiry inbox | Opens the visitor’s email client with a draft subject and message |
 
-[DemoContact](src/components/DemoContact.tsx) displays the configured channels. When neither is valid, enquiries are marked unavailable. The visitor sends the message from their chosen app. The site has no form backend.
+[DemoContact](src/components/DemoContact.tsx) displays the configured channels. When none is valid, enquiries are marked unavailable. For WhatsApp and email, the visitor sends the message from their chosen app.
+
+[EnquiryForm](src/components/EnquiryForm.tsx) posts to Estatell, which saves the enquiry with the source label NoddingGate and emails the sales inbox. Admins read it at `/admin/enquiries` in Estatell. The option values in [enquiry.ts](src/data/enquiry.ts) must match Estatell’s `ContactEnquiry*` enums. Deploy the Estatell change before setting the production URL. Use a local Estatell for test submissions.
 
 These values appear in the generated HTML. Use business contact details only. Never put secrets in `PUBLIC_` variables. Restart the development server or rebuild after changing them.
 
@@ -113,7 +117,7 @@ For Git deployments, connect the repository in Workers Builds and use these sett
 | Build command | `bun run build` |
 | Deploy command | `bunx wrangler deploy` |
 
-Add `PUBLIC_DEMO_WHATSAPP` or `PUBLIC_DEMO_EMAIL` to the **build variables** when available. Rebuild and deploy after changes. Runtime variables cannot change the generated contact links. See [Demo enquiries](#demo-enquiries).
+Add `PUBLIC_ENQUIRY_URL`, `PUBLIC_DEMO_WHATSAPP` or `PUBLIC_DEMO_EMAIL` to the **build variables** when available. Rebuild and deploy after changes. Runtime variables cannot change the generated contact links. See [Demo enquiries](#demo-enquiries).
 
 Check the Worker preview URL before attaching `noddinggate.com` as a custom domain in Cloudflare. The repository does not change DNS or bind production routes.
 

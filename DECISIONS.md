@@ -14,7 +14,7 @@ All seven items remain open. Record the decision, reviewer, evidence link and re
 
 ## Release dependencies
 
-Use dedicated NoddingGate hosting, domain email, theme, analytics, tag manager, pixels, chat, Search Console, images and structured data. Check quote and invoice branding and confirm the correct legal entity in the footer. Confirm demo delivery, consent text and production domain before launch.
+Use dedicated NoddingGate hosting, domain email, theme, analytics, tag manager, pixels, chat, Search Console, images and structured data. Check quote and invoice branding and confirm the correct legal entity in the footer. Confirm demo delivery, consent text and production domain before launch. The enquiry form stores contact details in Estatell, but its consent line names only NoddingGate and the site has no privacy policy to link. Settle both before turning the form on.
 
 ## Outside the 24 routes
 

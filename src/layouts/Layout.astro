@@ -70,9 +70,11 @@ const ogImage = new URL('/og.jpg', Astro.site).href;
 			const dialog = document.querySelector<HTMLDialogElement>('#demo-contact')!;
 			dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
 			dialog.addEventListener('click', event => {
-				if (event.target === dialog) dialog.close();
+				// On /demo itself the form link only changes the hash, so close the dialog to show the form.
+				if (event.target === dialog || (event.target as Element).closest('a[href^="/demo"]')) dialog.close();
 			});
-			for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="/demo"]')) {
+			// The header button goes to the demo page. Other demo links open the dialog.
+			for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href="/demo"]:not(header a)')) {
 				link.setAttribute('aria-haspopup', 'dialog');
 				link.addEventListener('click', event => {
 					if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

@@ -72,7 +72,7 @@ Shared pricing page. Decide between a quote request and approved tiers. Explain 
 
 ### `/demo`
 
-Shared demo page. Explain what the host will see, then offer WhatsApp and email enquiries.
+Shared demo page. Explain what the host will see, then offer the enquiry form beside the next steps, WhatsApp and email.
 
 ## Wave 2
 

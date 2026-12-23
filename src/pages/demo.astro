@@ -4,31 +4,35 @@ import { products } from '../data/products';
 import Layout from '../layouts/Layout.astro';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
-import { DemoPageIntro, DemoDetails } from '../components/DemoPageIntro';
+import { DemoPageIntro, DemoNextSteps, DemoDetails } from '../components/DemoPageIntro';
 import { DemoContact } from '../components/DemoContact';
+import { EnquiryForm } from '../components/EnquiryForm';
+import { countryOptions, enquiryUrl } from '../data/enquiry';
 ---
 
 <Layout
 	title="Book a Demo | NoddingGate"
-	description="Book a NoddingGate walkthrough for your homestay, Airbnb or vacation rental. Enquire by WhatsApp or email."
+	description="Book a NoddingGate walkthrough for your homestay, Airbnb or vacation rental. Tell us about your units and get a written quote."
 >
 	<SiteHeader />
 	<main id="main">
-		<section id="demo" aria-labelledby="demo-title" class="demo-hero grid items-center bg-lilac md:min-h-[calc(100svh-5.25rem)]">
-			<div
-				class="wrap grid gap-7 py-10 md:grid-cols-2 md:items-center md:gap-6 md:py-6 lg:gap-16"
-			>
-				<div class="contents md:block">
+		<section id="demo" aria-labelledby="demo-title" class="demo-screen grid bg-lilac lg:min-h-[calc(100svh-5.25rem)] lg:items-center">
+			<div class="wrap grid items-start gap-6 py-8 sm:gap-8 sm:py-10 lg:items-center lg:py-[clamp(1rem,4svh,3.5rem)] lg:grid-cols-[5fr_7fr] lg:gap-16">
+				<div class="contents lg:block lg:space-y-[clamp(1.25rem,4svh,2.5rem)]">
 					<DemoPageIntro />
-					<div class="demo-preview order-last md:mt-8">
-						<Dashboard panel={products['homestay-management-system'].panel} />
+					<div class="order-last space-y-10 lg:space-y-[clamp(1.25rem,4svh,2.5rem)]">
+						<DemoNextSteps />
+						<DemoContact form={false} />
 					</div>
 				</div>
-				<DemoContact />
+				{enquiryUrl && <EnquiryForm client:load countries={countryOptions()} />}
 			</div>
 		</section>
-		<div class="wrap py-14">
+		<div class="wrap grid items-center gap-10 py-14 md:grid-cols-2 lg:gap-16">
 			<DemoDetails />
+			<div class="demo-preview">
+				<Dashboard panel={products['homestay-management-system'].panel} />
+			</div>
 		</div>
 	</main>
 	<SiteFooter />

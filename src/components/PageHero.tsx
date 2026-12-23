@@ -35,7 +35,6 @@ type HeroProps = {
 	label?: string;
 	secondary?: { href: string; text: string };
 	home?: boolean;
-	demoHref?: string;
 } & (
 	| { design: 'product'; panel: Product['panel'] }
 	| { design: 'swiss' | 'cinematic'; panel?: Product['panel'] }
@@ -45,7 +44,7 @@ export function PageHero(props: HeroProps) {
 	const { design, title, subhead, label, home, secondary = { href: '/pricing', text: 'See pricing' } } = props;
 	return (
 		<section className={'page-hero ' + design + (home ? ' home-hero' : '')} aria-labelledby="page-title">
-			{!home && <SiteHeader integrated demoHref={props.demoHref} />}
+			{!home && <SiteHeader integrated />}
 			<div className="page-body wrap">
 				<div className="page-copy">
 					{label && <p className="page-label">{label}</p>}

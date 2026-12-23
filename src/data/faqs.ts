@@ -20,7 +20,7 @@ export const homeFaqs: Faq[] = [
 	},
 	{
 		question: 'How do I get started?',
-		answer: 'Book a demo by WhatsApp or email. Tell us how many units you run, and we will walk you through NoddingGate using your setup.',
+		answer: 'Book a demo with the form on the demo page, or contact us directly. Tell us how many units you run, and we will walk you through NoddingGate using your setup.',
 	},
 ];
 
@@ -35,7 +35,7 @@ export const pricingFaqs: Faq[] = [
 	},
 	{
 		question: 'How do I get a quote?',
-		answer: 'Book a demo by WhatsApp or email. We follow a stay from enquiry to checkout with you, then send a written quote.',
+		answer: 'Send your details with the form on the demo page, or contact us directly. We follow a stay from enquiry to checkout with you, then send a written quote.',
 	},
 	{
 		question: 'What should I have ready for the demo?',

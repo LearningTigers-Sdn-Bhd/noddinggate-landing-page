@@ -70,6 +70,13 @@
 .page-dashboard aside > span:nth-child(2) { background: #ffffff24; border-radius: .5rem; }
 @media (max-width: 767px) {
 	.page-hero header .page-btn { padding-inline: .75rem; white-space: nowrap; }
+}
+@media (width < 40rem) {
+	/* Drawn at 40px, but the tap area stays 44px. */
+	.page-hero header .page-btn { position: relative; min-height: 2.5rem; font-size: .8125rem; }
+	.page-hero header .page-btn::before { content: ''; position: absolute; inset: -2px 0; }
+}
+@media (max-width: 767px) {
 	.page-dashboard aside { display: none; }
 	.swiss .page-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(12svh, 1fr); gap: 1.25rem; }
 	.swiss .page-photo { min-height: 100%; object-position: center 58%; }
@@ -98,16 +105,27 @@
 
 .page-hero.home-hero { grid-template-rows: 1fr; padding-top: 5.25rem; }
 .home-nav:not([data-scrolled]) .bg-action { background: var(--color-paper); color: var(--color-ink); }
-@media (max-height: 660px) and (min-width: 768px) {
-	.demo-hero > div { padding-block: .5rem; gap: .75rem; }
-	.demo-hero h1 { font-size: 2rem; }
-	.demo-hero p { font-size: .9375rem; margin-top: .5rem; line-height: 1.4; }
-	.demo-preview { display: none; }
-}
 .demo-preview .page-dashboard { height: auto; border-radius: 1rem; }
 .demo-preview aside { display: none; }
 .demo-preview .page-dashboard > div { padding: 1rem; }
 .demo-preview .page-dashboard img { width: 3rem; height: 2.5rem; }
 @media (max-height: 740px) {
 	.product .page-body { gap: 2.5svh; padding-top: 1rem; }
+}
+/* Laptop screens: tighten the enquiry form so its tallest step still fits under the header. */
+@media (min-width: 64rem) and (max-height: 860px) {
+	.demo-screen form { gap: 1rem; padding-block: 1.25rem; }
+	.demo-screen form fieldset { min-height: 19rem; }
+	.demo-screen form fieldset .grid { row-gap: .625rem; }
+	.demo-screen form fieldset label:has(> input) { padding-block: .25rem; }
+	.demo-screen form :is(input:not([type="checkbox"]), button, fieldset label:has(> input)) { min-height: 2.75rem; }
+	.demo-screen form fieldset label[for] { margin-bottom: .25rem; }
+	.demo-screen form h2 { margin-top: .75rem; font-size: 1.5rem; }
+	.demo-screen form p { margin-bottom: .5rem; }
+	.demo-screen form textarea { padding-block: .5rem; }
+	.demo-screen h1 { font-size: 3rem; }
+	.demo-screen h1 + p { margin-top: .75rem; font-size: 1rem; }
+	.demo-screen .wrap > div li + li { margin-top: .625rem; }
+	.demo-screen .wrap > div li p { line-height: 1.45; }
+	.demo-screen a { min-height: 2.75rem; }
 }

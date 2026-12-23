@@ -80,7 +80,7 @@ function SolutionsMenu() {
 const navLink =
 	'inline-flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline';
 
-export function SiteHeader({ home = false, overlay = home, integrated = false, demoHref = '#demo' }: { home?: boolean; overlay?: boolean; integrated?: boolean; demoHref?: string }) {
+export function SiteHeader({ home = false, overlay = home, integrated = false }: { home?: boolean; overlay?: boolean; integrated?: boolean }) {
 	const base = home ? '' : '/';
 	const links = (
 		<>
@@ -122,8 +122,8 @@ export function SiteHeader({ home = false, overlay = home, integrated = false, d
 					</details>
 				</nav>
 				<a
-					href={demoHref}
-					className={integrated ? "page-btn max-lg:ml-auto" : "max-lg:ml-auto inline-flex min-h-11 items-center rounded-full bg-action px-3 text-sm font-medium sm:px-5 transition-colors hover:bg-action-deep"}
+					href="/demo"
+					className={integrated ? "page-btn max-lg:ml-auto" : "max-lg:ml-auto relative inline-flex min-h-10 items-center rounded-full bg-action px-3.5 text-[.8125rem] font-medium max-sm:before:absolute max-sm:before:inset-x-0 max-sm:before:-inset-y-0.5 sm:min-h-11 sm:px-5 sm:text-sm transition-colors hover:bg-action-deep"}
 				>
 					Book a demo
 				</a>
