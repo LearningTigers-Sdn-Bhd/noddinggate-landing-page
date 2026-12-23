@@ -12,7 +12,7 @@ All 24 routes from `SEO.md` are built: home, `/pricing`, `/demo` and 21 product 
 
 ## Layout and interactions
 
-On the first homepage visit per tab and on homepage reloads, the NoddingGate mark appears with the courtyard showing through its arch, then the view expands. Pair the mark with a randomly chosen short greeting, avoiding consecutive repeats. Skip the entrance for section links, reduced motion and user input. Keep the page accessible without scripts or storage.
+On the first homepage visit per tab and on homepage reloads, the NoddingGate mark appears on cream, its orange arch draws in, then the courtyard opens from the space under the arch. Pair the mark with one of ten warm greetings, chosen at random without consecutive repeats. Keep greetings to five words or fewer. Skip the entrance for section links, reduced motion and user input. Keep the page accessible without scripts or storage.
 
 Motion follows the reading order. Airbnb photos enter from the right and pricing from the left. Hero photos settle within 850 ms and stay still. Reveal content on viewport entry using opacity and transforms, staggering groups by up to 195 ms. In-page links jump directly to their targets. The footer sketch rises each time it re-enters the viewport. Other reveals play once; content already on screen at load is not re-animated, and changing a walkthrough or stay animates its new content. The demo banner responds to mouse movement. Keep content visible without scripts and skip these effects when reduced motion is requested.
 

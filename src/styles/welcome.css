@@ -17,20 +17,27 @@
 	}
 	.welcome-gate {
 		top: calc(50% - 116px);
+		/* Centre the visual weight, not the box: the arch makes the mark heavier on the right. */
+		margin-left: -11px;
 		width: 128px;
 		animation: welcome-in .4s var(--ease-out) backwards;
 	}
+	.welcome-arch {
+		stroke-dasharray: 1;
+		animation: draw-arch .42s var(--ease-out) .18s backwards;
+	}
 	.welcome > span {
 		top: calc(50% + 24px);
-		width: calc(100% - 32px);
+		width: min(24ch, 100% - 32px);
+		text-wrap: balance;
 		text-align: center;
 		font: italic clamp(1.5rem, 6vw, 2.125rem)/1.2 "Iowan Old Style", Georgia, serif;
 		letter-spacing: -.025em;
 		animation: welcome-in .42s var(--ease-out) .1s backwards;
 	}
-	/* The actual courtyard shows through the gate. No second image or loading gate. */
+	/* The actual courtyard opens from the space under the arch. No second image or loading gate. */
 	[data-welcome] .home-hero {
-		animation: welcome-photo .18s ease-out .24s backwards,
+		animation: welcome-photo .12s ease-out .78s backwards,
 			enter-courtyard .68s cubic-bezier(.65,0,.18,1) .78s backwards;
 	}
 	[data-welcome] .home-hero .page-photo { animation-delay: .78s; }
@@ -46,10 +53,13 @@
 @keyframes welcome-in {
 	from { opacity: 0; transform: translateY(10px); }
 }
+@keyframes draw-arch {
+	from { stroke-dashoffset: 1; }
+}
 @keyframes welcome-out {
 	to { opacity: 0; visibility: hidden; }
 }
 @keyframes enter-courtyard {
-	from { clip-path: inset(calc(50dvh - 106px) calc(50% - 54px) calc(100% - 50dvh - 4px) calc(50% - 5px) round 29px 29px 0 0); }
+	from { clip-path: inset(calc(50dvh - 106px) calc(50% - 43px) calc(100% - 50dvh + 50px) calc(50% - 16px) round 29px 29px 0 0); }
 	to { clip-path: inset(0 round 0); }
 }

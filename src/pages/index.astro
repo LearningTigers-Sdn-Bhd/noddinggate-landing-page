@@ -20,6 +20,12 @@ import { faqPageJsonLd } from '../data/products';
 	description="Bookings, channels, check-in, messaging and payments for homestay and Airbnb operators. Book a demo."
 	jsonLd={[faqPageJsonLd(homeFaqs), {
 		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: 'NoddingGate',
+		alternateName: ['Nodding Gate', Astro.site!.hostname],
+		url: Astro.site!.href,
+	}, {
+		'@context': 'https://schema.org',
 		'@type': 'Organization',
 		name: 'NoddingGate',
 		url: Astro.site!.href,
@@ -40,8 +46,13 @@ import { faqPageJsonLd } from '../data/products';
 					'Come on in.',
 					'Make yourself at home.',
 					'Glad you’re here.',
-					'Our door is open.',
+					'The gate is open.',
 					'So nice to see you.',
+					'The kettle’s on.',
+					'Kick off your shoes.',
+					'We saved you a seat.',
+					'Stay a while.',
+					'Your room is ready.',
 				].filter(message => message !== previous);
 				const greeting = greetings[Math.floor(Math.random() * greetings.length)];
 				document.querySelector('[data-greeting]').textContent = greeting;
